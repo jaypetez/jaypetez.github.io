@@ -146,30 +146,40 @@ describe('post figure markup', () => {
   it.each(files)('%s captions every figure and labels every drawing', (file) => {
     const raw = readFileSync(join(BLOG_DIR, file), 'utf8');
     const opens = raw.match(/<figure>/g)?.length ?? 0;
-    const captions = raw.match(/<figcaption>/g)?.length ?? 0;
-    // A screenshot or a clip of something real is also a drawing, as long as
-    // it says what it shows: an image with alt text, a video with controls.
-    const drawings =
-      (raw.match(/<pre role="img"/g)?.length ?? 0) +
-      (raw.match(/<svg role="img"/g)?.length ?? 0) +
-      (raw.match(/<img [^>]*alt="[^"]{20,}"/g)?.length ?? 0) +
-      (raw.match(/<video\b[^>]*\scontrols[\s>]/g)?.length ?? 0);
+    const blocks = [...raw.matchAll(/<figure>([\s\S]*?)<\/figure>/g)].map((m) => m[1]!);
     const bare = raw.match(/<pre(?! role="img")/g)?.length ?? 0;
 
-    expect(captions, 'every figure needs a caption').toBe(opens);
-    expect(drawings, 'every figure needs one labelled drawing').toBe(opens);
+    expect(blocks.length, 'every <figure> needs a closing tag').toBe(opens);
+    blocks.forEach((block, i) => {
+      // A screenshot or a clip of something real is also a drawing, as long as
+      // it says what it shows: an image with alt text, a video with controls.
+      // Counted per figure, so a labelled image elsewhere can't stand in for a
+      // figure that has nothing in it.
+      const drawings =
+        (block.match(/<pre role="img"/g)?.length ?? 0) +
+        (block.match(/<svg role="img"/g)?.length ?? 0) +
+        (block.match(/<img\b[^>]*\salt="[^"]{20,}"/g)?.length ?? 0) +
+        (block.match(/<video\b[^>]*\scontrols[\s>]/g)?.length ?? 0);
+      expect(block.match(/<figcaption>/g)?.length ?? 0, `figure ${i + 1} needs one caption`).toBe(
+        1,
+      );
+      expect(drawings, `figure ${i + 1} needs one labelled drawing`).toBe(1);
+    });
     // A raw <pre> outside a figure would render as an unlabelled code block.
     expect(bare, 'raw <pre> outside a figure').toBe(0);
   });
 
   it.each(files)('%s gives every image and video what it needs to load well', (file) => {
     const raw = readFileSync(join(BLOG_DIR, file), 'utf8');
-    for (const [tag] of raw.matchAll(/<img [^>]*>/g)) {
+    // A markdown image gets none of the attributes below, so images are HTML.
+    expect(raw, 'markdown image syntax').not.toMatch(/!\[[^\]]*\]\(/);
+    for (const [tag] of raw.matchAll(/<img\b[^>]*>/g)) {
       // Dimensions reserve the space, so the text does not jump as it loads.
-      expect(tag, 'image without width and height').toMatch(/\swidth="\d+"[\s\S]*\sheight="\d+"/);
+      expect(tag, 'image without a width').toMatch(/\swidth="\d+"/);
+      expect(tag, 'image without a height').toMatch(/\sheight="\d+"/);
       expect(tag, 'image that loads before it is needed').toMatch(/\sloading="lazy"/);
     }
-    for (const [tag] of raw.matchAll(/<video [^>]*>/g)) {
+    for (const [tag] of raw.matchAll(/<video\b[^>]*>/g)) {
       // Nothing plays or downloads until the reader asks for it, and a screen
       // reader hears what the clip shows.
       expect(tag, 'video that autoplays').not.toMatch(/\sautoplay[\s>=]/);
