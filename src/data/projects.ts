@@ -126,7 +126,7 @@ export const projects: readonly Project[] = [
   {
     name: 'byrdman',
     description:
-      "A one-thumb platformer for Android about a round bird who can't quite fly. Agents write the code; the writeup covers how I keep them honest.",
+      "A one-thumb platformer for Android about a round bird who can't quite fly. Written almost entirely by agents, under a review loop with teeth.",
     language: 'Android',
     license: CLOSED_SOURCE,
     status: 'active',

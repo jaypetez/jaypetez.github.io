@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import axe from 'axe-core';
+import { isOpen, projects } from '../../src/data/projects';
 
 /**
  * Assertions against the real built output. Requires `npm run build` first —
@@ -101,8 +102,11 @@ describe('build output', () => {
       /<meta property="og:image" content="https:\/\/jaypetez\.github\.io\/work\/byrdman\/share\.jpg"/,
     );
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
+    expect(html).toContain('<meta property="og:image:width" content="1200"');
+    expect(html).toContain('<meta property="og:image:height" content="630"');
+    expect(html).toContain('<meta property="og:image:type" content="image/jpeg"');
     // The code is private, so the page never points at a repository.
-    expect(html).not.toMatch(/github\.com\/jaypetez\/byrdman/);
+    expect(html).not.toMatch(/github\.com\/[^"]*byrdman/i);
     expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
   });
 
@@ -150,13 +154,10 @@ describe('build output', () => {
       languages: Record<string, { page_count: number }>;
     };
     const pages = Object.values(entry.languages).reduce((sum, l) => sum + l.page_count, 0);
-    // The +2 is the About page and the Work list; project pages are under /work/.
-    const projectPages = existsSync(join(DIST, 'work'))
-      ? readdirSync(join(DIST, 'work')).filter((d) =>
-          existsSync(join(DIST, 'work', d, 'index.html')),
-        )
-      : [];
-    expect(projectPages).toEqual(['byrdman']);
+    // The +2 is the About page and the Work list. Each project page named in
+    // projects.ts is indexed too, and must have been built.
+    const projectPages = projects.flatMap((p) => (!isOpen(p) && p.page ? [p.page] : []));
+    for (const page of projectPages) expect(resolveInDist(page), page).not.toBeNull();
     expect(pages).toBe(POST_SLUGS.length + 2 + projectPages.length);
   });
 

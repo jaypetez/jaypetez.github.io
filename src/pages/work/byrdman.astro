@@ -18,6 +18,8 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
   description="Byrdman is a one-thumb platformer for Android about a round bird who can't quite fly. Tap to jump, swipe to slide and throw, and earn every star."
   image={{
     src: '/work/byrdman/share.jpg',
+    width: 1200,
+    height: 630,
     alt: 'The Byrdman title screen: the game’s name in big white letters over a pixel-art bird in a red scarf, with a Play button below.',
   }}
 >
@@ -36,14 +38,22 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
       <li>Closed source</li>
     </ul>
 
-    <img
-      class="hero"
-      src="/work/byrdman/title.webp"
-      width="880"
-      height="420"
-      fetchpriority="high"
-      alt="The word BYRDMAN in big white letters above a yellow pixel-art bird in a red scarf, standing in front of a pale line of trees."
-    />
+    <figure class="lead">
+      <video
+        controls
+        muted
+        playsinline
+        preload="none"
+        width="1280"
+        height="576"
+        poster={`${MEDIA}/autopilot-poster.webp`}
+        src={`${MEDIA}/autopilot-run.mp4`}
+        aria-label="Twenty seconds of play: the yellow bird runs right across grassy steps and floating brick ledges by a lake at sunset, jumping gaps and spikes and collecting coins."
+      ></video>
+      <figcaption>
+        Twenty seconds of an early stage, played by the game&rsquo;s own demo mode.
+      </figcaption>
+    </figure>
 
     <h2>How it plays</h2>
     <p>
@@ -75,28 +85,24 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
     </p>
 
     <figure>
-      <video
-        controls
-        muted
-        playsinline
-        preload="none"
-        width="1280"
-        height="576"
-        poster={`${MEDIA}/autopilot-poster.webp`}
-        src={`${MEDIA}/autopilot-run.mp4`}
-        aria-label="Twenty seconds of play: the yellow bird runs right across grass and brick ledges by a lake at sunset, jumping gaps and spikes and collecting coins."
-      ></video>
+      <img
+        src={`${MEDIA}/meadow-jump.webp`}
+        width="1200"
+        height="540"
+        loading="lazy"
+        alt="The yellow bird mid-jump over a short sprout on a grassy meadow, with a row of coins ahead, three hearts in the top corner and the word DEMO under the stage name."
+      />
       <figcaption>
-        Twenty seconds of an early stage, played by the game&rsquo;s own demo mode.
+        Mid-jump in a meadow. &ldquo;DEMO&rdquo; in the corner means the demo mode is playing.
       </figcaption>
     </figure>
 
     <h2>What&rsquo;s in it</h2>
     <p>
-      Worlds of hand-built stages, each one ending in a boss that only seeds can hurt. Springs,
-      updrafts, crumbling platforms, saws and swinging maces to read at speed, and critters that can
-      all be beaten with a seed or simply dodged. Power-ups along the way: a shield, a coin magnet,
-      rapid fire and an extra heart.
+      Hand-built stages, and at the end of every world a boss that only seeds can hurt. Springs,
+      updrafts, crumbling platforms, saws and swinging maces to read at speed, and critters you can
+      dodge or, nearly all of them, knock out with a seed. Power-ups along the way: a shield, a coin
+      magnet, rapid fire and an extra heart.
     </p>
     <p>
       When you want something other than the next stage, there&rsquo;s an Endless run that keeps
@@ -106,36 +112,27 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
 
     <figure>
       <img
-        src={`${MEDIA}/meadow-jump.webp`}
-        width="1200"
-        height="540"
-        loading="lazy"
-        alt="The yellow bird mid-jump over a short sprout on a grassy meadow, with a row of coins ahead and three hearts in the top corner."
-      />
-      <figcaption>A meadow stage, mid-jump.</figcaption>
-    </figure>
-
-    <figure>
-      <img
         src={`${MEDIA}/lake-steps.webp`}
         width="1200"
         height="540"
         loading="lazy"
-        alt="The bird running toward a staircase of brick ledges beside a lake at sunset, with coins placed along the steps."
+        alt="The bird running toward a staircase of grass-topped dirt steps beside a lake at sunset, with coins placed along the steps."
       />
-      <figcaption>Brick steps by the lake at sunset.</figcaption>
+      <figcaption>Grassy steps by a lake at sunset.</figcaption>
     </figure>
 
-    <h2>How it&rsquo;s made</h2>
+    <p class="closing">Byrdman is in development for Android.</p>
+
+    <h2>For developers</h2>
     <p>
-      Byrdman is closed source, so there&rsquo;s no repository to link. Agents write nearly all of
-      its code, under a review loop that every change has to get through. I wrote about that loop in{' '}
+      Agents write nearly all of Byrdman&rsquo;s code, under a review loop that every change has to
+      get through. I wrote about that loop in{' '}
       <a href={byrdman.writeup}>Agents write my game. Every review thread gets an answer.</a>
     </p>
     <p class="credits">
-      Tiles and enemies use Kenney&rsquo;s Pixel Platformer pack, and the music is chiptune from
-      artists on OpenGameArt, all released into the public domain. Byrdman himself is original pixel
-      art.
+      Tiles and many of the critters come from Kenney&rsquo;s Pixel Platformer pack, and the music
+      and sound effects from Kenney and artists on OpenGameArt, all released into the public domain.
+      Byrdman himself is original pixel art, along with much of what you meet later on.
     </p>
   </div>
 </BaseLayout>
@@ -170,10 +167,14 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
     list-style: none;
   }
 
-  .hero {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--color-border);
+  /* The clip is the hook, so it comes straight after the facts. */
+  .lead {
+    margin-top: var(--space-4);
+  }
+
+  .closing {
+    margin-block: var(--space-6) var(--space-4);
+    font-size: var(--text-xl);
   }
 
   /* Each gesture and what it does, side by side from 30rem and stacked on a

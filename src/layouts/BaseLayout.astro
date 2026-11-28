@@ -19,7 +19,7 @@ interface Props {
    * A root-relative image for link previews, on pages that will be shared on
    * their own (a project's page, say). Without one, previews stay text-only.
    */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 const { title, description, type = 'website', width = 'default', image } = Astro.props;
@@ -48,6 +48,13 @@ const fullTitle = title === SITE_NAME ? title : `${title} — ${SITE_NAME}`;
       <>
         <meta property="og:image" content={new URL(image.src, Astro.site).href} />
         <meta property="og:image:alt" content={image.alt} />
+        <meta property="og:image:width" content={String(image.width)} />
+        <meta property="og:image:height" content={String(image.height)} />
+        <meta
+          property="og:image:type"
+          content={image.src.endsWith('.png') ? 'image/png' : 'image/jpeg'}
+        />
+        <meta name="twitter:image:alt" content={image.alt} />
       </>
     )}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
