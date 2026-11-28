@@ -43,6 +43,11 @@ describe('Nav', () => {
     expect(html).toMatch(/href="\/writing\/"[^>]*aria-current="page"/);
   });
 
+  it('files a project page under /work/ under Work', async () => {
+    const html = await renderAt('/work/byrdman/');
+    expect(html).toMatch(/href="\/"[^>]*aria-current="page"/);
+  });
+
   it('does not treat every route as home just because home is "/"', async () => {
     const html = await renderAt('/about/');
     expect(html).not.toMatch(/href="\/"[^>]*aria-current="page"/);

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import axe from 'axe-core';
+import { isOpen, projects } from '../../src/data/projects';
 
 /**
  * Assertions against the real built output. Requires `npm run build` first —
@@ -45,6 +46,7 @@ const STATIC_PAGES: readonly (readonly [string, string])[] = [
   ['writing index', 'writing/index.html'],
   ['topics index', 'writing/topics/index.html'],
   ['about', 'about/index.html'],
+  ['work: byrdman', 'work/byrdman/index.html'],
   ['search', 'search/index.html'],
   ['404', '404.html'],
 ];
@@ -92,6 +94,22 @@ describe('build output', () => {
     expect(existsSync(join(DIST, file))).toBe(true);
   });
 
+  it('gives the closed-source game a page that can be shared, and nothing to clone', () => {
+    const html = read('work/byrdman/index.html');
+    // This is the link that goes out when the game is marketed: a large
+    // preview image, absolute so a crawler on another site can fetch it.
+    expect(html).toMatch(
+      /<meta property="og:image" content="https:\/\/jaypetez\.github\.io\/work\/byrdman\/share\.jpg"/,
+    );
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
+    expect(html).toContain('<meta property="og:image:width" content="1200"');
+    expect(html).toContain('<meta property="og:image:height" content="630"');
+    expect(html).toContain('<meta property="og:image:type" content="image/jpeg"');
+    // The code is private, so the page never points at a repository.
+    expect(html).not.toMatch(/github\.com\/[^"]*byrdman/i);
+    expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+  });
+
   it('emits the feed and sitemap', () => {
     expect(existsSync(join(DIST, 'rss.xml'))).toBe(true);
     expect(existsSync(join(DIST, 'sitemap-index.xml'))).toBe(true);
@@ -130,13 +148,17 @@ describe('build output', () => {
     expect(sitemap).not.toContain('https://jaypetez.github.io/search/');
   });
 
-  it('builds a search index covering every essay, the About page, and the Work list', () => {
+  it('builds a search index covering every essay, the About page, the Work list, and project pages', () => {
     expect(existsSync(join(DIST, 'pagefind', 'pagefind.js'))).toBe(true);
     const entry = JSON.parse(read('pagefind/pagefind-entry.json')) as {
       languages: Record<string, { page_count: number }>;
     };
     const pages = Object.values(entry.languages).reduce((sum, l) => sum + l.page_count, 0);
-    expect(pages).toBe(POST_SLUGS.length + 2);
+    // The +2 is the About page and the Work list. Each project page named in
+    // projects.ts is indexed too, and must have been built.
+    const projectPages = projects.flatMap((p) => (!isOpen(p) && p.page ? [p.page] : []));
+    for (const page of projectPages) expect(resolveInDist(page), page).not.toBeNull();
+    expect(pages).toBe(POST_SLUGS.length + 2 + projectPages.length);
   });
 
   it('loads the search script once on /search/, where the form appears twice', () => {

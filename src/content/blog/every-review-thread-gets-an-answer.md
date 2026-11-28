@@ -143,7 +143,7 @@ because a game that can trigger a seizure has a bug no review should have to
 catch.
 
 <figure>
-<img src="/writing/every-review-thread-gets-an-answer/lake-steps.webp" width="1200" height="540" loading="lazy" alt="The bird running toward a staircase of brick ledges beside a lake at sunset, with coins placed along the steps and a pit just behind it.">
+<img src="/writing/every-review-thread-gets-an-answer/lake-steps.webp" width="1200" height="540" loading="lazy" alt="The bird running toward a staircase of grass-topped dirt steps beside a lake at sunset, with coins placed along the steps and a pit just behind it.">
 <figcaption>Another early stage, on a separate run. Render tests check frames like this one for the things a person would spot at a glance.</figcaption>
 </figure>
 

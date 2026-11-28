@@ -16,7 +16,8 @@ const links = [
 const path = Astro.url.pathname;
 
 function isCurrent(href: string): boolean {
-  if (href === '/') return path === '/';
+  // A project's own page under /work/ belongs to the Work list on the home page.
+  if (href === '/') return path === '/' || path.startsWith('/work/');
   return path === href || path.startsWith(href);
 }
 ---

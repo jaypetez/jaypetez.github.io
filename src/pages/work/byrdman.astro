@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, type ClosedProject } from '../../data/projects';
+import '../../styles/prose.css';
+
+/**
+ * Byrdman's own page: the public face of a closed-source game, written to be
+ * the link that goes out when the game is shared. A high-level overview with
+ * gameplay and screenshots, no code and no repository. The screenshots and
+ * the clip are the ones the essay uses, so there is one copy of each.
+ */
+const byrdman = projects.find((p) => p.name === 'byrdman') as ClosedProject;
+const MEDIA = '/writing/every-review-thread-gets-an-answer';
+---
+
+<BaseLayout
+  title="Byrdman"
+  description="Byrdman is a one-thumb platformer for Android about a round bird who can't quite fly. Tap to jump, swipe to slide and throw, and earn every star."
+  image={{
+    src: '/work/byrdman/share.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'The Byrdman title screen: the game’s name in big white letters over a pixel-art bird in a red scarf, with a Play button below.',
+  }}
+>
+  <div class="wrap prose" data-pagefind-body>
+    <p class="label crumb">
+      <a href="/#project-byrdman">Work</a>
+    </p>
+    <h1>Byrdman</h1>
+    <p class="lede serif">
+      A one-thumb platformer about a round bird in a red scarf who can&rsquo;t quite fly. He runs on
+      his own. You decide when he jumps.
+    </p>
+    <ul class="label facts">
+      <li>Android</li>
+      <li>In development</li>
+      <li>Closed source</li>
+    </ul>
+
+    <figure class="lead">
+      <video
+        controls
+        muted
+        playsinline
+        preload="none"
+        width="1280"
+        height="576"
+        poster={`${MEDIA}/autopilot-poster.webp`}
+        src={`${MEDIA}/autopilot-run.mp4`}
+        aria-label="Twenty seconds of play: the yellow bird runs right across grassy steps and floating brick ledges by a lake at sunset, jumping gaps and spikes and collecting coins."
+      ></video>
+      <figcaption>
+        Twenty seconds of an early stage, played by the game&rsquo;s own demo mode.
+      </figcaption>
+    </figure>
+
+    <h2>How it plays</h2>
+    <p>
+      Byrdman runs right, always. Everything you do is a tap or a swipe with one thumb, so it plays
+      on a bus with the phone in one hand.
+    </p>
+    <dl class="controls">
+      <div>
+        <dt>Tap</dt>
+        <dd>Jump. Hold it for a higher one.</dd>
+      </div>
+      <div>
+        <dt>Tap again in the air</dt>
+        <dd>Double jump.</dd>
+      </div>
+      <div>
+        <dt>Swipe down</dt>
+        <dd>Slide under low ceilings, or drop fast from the air.</dd>
+      </div>
+      <div>
+        <dt>Swipe right</dt>
+        <dd>Throw a seed at whatever is in the way.</dd>
+      </div>
+    </dl>
+    <p>
+      You get three hearts and checkpoint flags, and the jumps forgive you for being a little early
+      or a little late. Every stage has three stars to earn: one for reaching the flag, one for
+      finding all three hidden big coins, and one for getting there without losing a heart.
+    </p>
+
+    <figure>
+      <img
+        src={`${MEDIA}/meadow-jump.webp`}
+        width="1200"
+        height="540"
+        loading="lazy"
+        alt="The yellow bird mid-jump over a short sprout on a grassy meadow, with a row of coins ahead, three hearts in the top corner and the word DEMO under the stage name."
+      />
+      <figcaption>
+        Mid-jump in a meadow. &ldquo;DEMO&rdquo; in the corner means the demo mode is playing.
+      </figcaption>
+    </figure>
+
+    <h2>What&rsquo;s in it</h2>
+    <p>
+      Hand-built stages, and at the end of every world a boss that only seeds can hurt. Springs,
+      updrafts, crumbling platforms, saws and swinging maces to read at speed, and critters you can
+      dodge or, nearly all of them, knock out with a seed. Power-ups along the way: a shield, a coin
+      magnet, rapid fire and an extra heart.
+    </p>
+    <p>
+      When you want something other than the next stage, there&rsquo;s an Endless run that keeps
+      speeding up, a daily challenge that is the same course on every phone that day, and a calmer
+      Zen mode.
+    </p>
+
+    <figure>
+      <img
+        src={`${MEDIA}/lake-steps.webp`}
+        width="1200"
+        height="540"
+        loading="lazy"
+        alt="The bird running toward a staircase of grass-topped dirt steps beside a lake at sunset, with coins placed along the steps."
+      />
+      <figcaption>Grassy steps by a lake at sunset.</figcaption>
+    </figure>
+
+    <p class="closing">Byrdman is in development for Android.</p>
+
+    <h2>For developers</h2>
+    <p>
+      Agents write nearly all of Byrdman&rsquo;s code, under a review loop that every change has to
+      get through. I wrote about that loop in{' '}
+      <a href={byrdman.writeup}>Agents write my game. Every review thread gets an answer.</a>
+    </p>
+    <p class="credits">
+      Tiles and many of the critters come from Kenney&rsquo;s Pixel Platformer pack, and the music
+      and sound effects from Kenney and artists on OpenGameArt, all released into the public domain.
+      Byrdman himself is original pixel art, along with much of what you meet later on.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap {
+    padding-block: var(--space-8);
+  }
+
+  .crumb {
+    margin-bottom: var(--space-2);
+  }
+
+  h1 {
+    font-size: var(--text-display);
+  }
+
+  .lede {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-xl);
+  }
+
+  /* Facts about the game, spaced rather than joined by separators, the same
+     shape as the metadata under a row in the Work list. */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: var(--space-2) 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The clip is the hook, so it comes straight after the facts. */
+  .lead {
+    margin-top: var(--space-4);
+  }
+
+  .closing {
+    margin-block: var(--space-6) var(--space-4);
+    font-size: var(--text-xl);
+  }
+
+  /* Each gesture and what it does, side by side from 30rem and stacked on a
+     narrow phone. */
+  .controls {
+    margin-block: var(--space-3);
+  }
+
+  .controls div {
+    padding-block: var(--space-1);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .controls div:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .controls dt {
+    font-family: var(--face-sans);
+    font-weight: 600;
+  }
+
+  .controls dd {
+    margin: 0;
+  }
+
+  @media (min-width: 30rem) {
+    .controls div {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--space-2);
+      align-items: baseline;
+    }
+  }
+
+  .credits {
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+</style>
