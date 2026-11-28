@@ -1,5 +1,5 @@
 ---
-import type { Project } from '../data/projects';
+import { isOpen, projectHref, type Project } from '../data/projects';
 
 interface Props {
   project: Project;
@@ -25,7 +25,8 @@ const STATUS_LABEL = {
 <article class="row" id={`project-${project.name}`}>
   <div class="gutter">
     <h3>
-      <a href={project.repo} rel="noopener">
+      {/* A repository is outbound; a closed project's writeup is on this site. */}
+      <a href={projectHref(project)} rel={isOpen(project) ? 'noopener' : undefined}>
         {project.name}
       </a>
     </h3>

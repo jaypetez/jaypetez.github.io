@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { LICENSES, projects, STATUSES } from '../../src/data/projects';
+import {
+  CLOSED_SOURCE,
+  isOpen,
+  LICENSES,
+  projects,
+  STATUSES,
+  type ClosedProject,
+} from '../../src/data/projects';
+
+const open = projects.filter(isOpen);
+const closed = projects.filter((p): p is ClosedProject => !isOpen(p));
 
 describe('projects data', () => {
-  it('lists every public project', () => {
+  it('lists every project', () => {
     expect(projects.map((p) => p.name)).toEqual([
       'ideaforge',
       'glean',
@@ -10,6 +20,7 @@ describe('projects data', () => {
       'stride',
       'sidekick',
       'famlobster',
+      'byrdman',
       'agent-gpu',
       'gbrain-copilot',
     ]);
@@ -22,11 +33,29 @@ describe('projects data', () => {
   it.each(projects.map((p) => [p.name, p] as const))('%s has required fields', (_name, project) => {
     expect(project.name).toMatch(/^[a-z0-9-]+$/);
     expect(project.language.length).toBeGreaterThan(0);
-    expect(LICENSES).toContain(project.license);
+    expect([...LICENSES, CLOSED_SOURCE]).toContain(project.license);
     expect(STATUSES).toContain(project.status);
   });
 
-  it.each(projects.map((p) => [p.name, p] as const))(
+  it('marks exactly the projects without a repository as closed source', () => {
+    // byrdman's code stays private, so the essay about it is the link.
+    expect(closed.map((p) => p.name)).toEqual(['byrdman']);
+    for (const project of open) expect(LICENSES).toContain(project.license);
+  });
+
+  it.each(closed.map((p) => [p.name, p] as const))(
+    '%s links to its writeup on this site, and claims nothing it cannot show',
+    (_name, project) => {
+      expect(project.license).toBe(CLOSED_SOURCE);
+      expect(project.repo).toBeUndefined();
+      // Root-relative with a trailing slash, like every internal link; the
+      // built-output test then fails the build if the essay does not exist.
+      expect(project.writeup).toMatch(/^\/writing\/[a-z0-9-]+\/$/);
+      expect(project.stars, 'stars are a GitHub number').toBeUndefined();
+    },
+  );
+
+  it.each(open.map((p) => [p.name, p] as const))(
     '%s repo URL points at the right owner over https',
     (_name, project) => {
       const url = new URL(project.repo);
