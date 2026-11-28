@@ -1,9 +1,13 @@
 /**
- * The public projects listed on the home page.
+ * The projects listed on the home page.
  *
  * Hand-curated on purpose: descriptions here are edited for the page rather than
  * pulled from the GitHub API at build time, so the copy stays tight and in my
  * voice. Every field is asserted by tests/unit/projects.test.ts.
+ *
+ * Most are open source and link to their repository. A closed-source project
+ * has no repository to link, so it links to the essay that writes it up
+ * instead, and says "Closed source" where the licence would go.
  */
 
 export const LICENSES = ['MIT', 'Apache-2.0'] as const;
@@ -16,16 +20,16 @@ export type License = (typeof LICENSES)[number];
 export const STATUSES = ['active', 'maintained', 'experimental', 'archived'] as const;
 export type Status = (typeof STATUSES)[number];
 
-export interface Project {
+/** What a closed-source project shows in place of a licence. */
+export const CLOSED_SOURCE = 'Closed source';
+
+interface ProjectBase {
   /** Repository name, used verbatim as the display label. */
   readonly name: string;
   /** One or two sentences saying what it actually does. */
   readonly description: string;
   readonly language: string;
-  readonly license: License;
   readonly status: Status;
-  /** Canonical repository URL. */
-  readonly repo: string;
   /** Optional hosted documentation, shown as a secondary link. */
   readonly docs?: string;
   /** Optional hosted build of the thing itself, shown as a "try it" link. */
@@ -33,6 +37,28 @@ export interface Project {
   /** Omitted when zero — an unadorned "0" is noise, not information. */
   readonly stars?: number;
 }
+
+export interface OpenProject extends ProjectBase {
+  readonly license: License;
+  /** Canonical repository URL. */
+  readonly repo: string;
+  readonly writeup?: never;
+}
+
+export interface ClosedProject extends ProjectBase {
+  readonly license: typeof CLOSED_SOURCE;
+  readonly repo?: never;
+  /** Root-relative path of the essay about it, which the name links to. */
+  readonly writeup: string;
+}
+
+export type Project = OpenProject | ClosedProject;
+
+export const isOpen = (project: Project): project is OpenProject => project.repo !== undefined;
+
+/** Where the project's name links: its repository, or its writeup. */
+export const projectHref = (project: Project): string =>
+  isOpen(project) ? project.repo : project.writeup;
 
 export const projects: readonly Project[] = [
   {
@@ -90,6 +116,15 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/famlobster',
+  },
+  {
+    name: 'byrdman',
+    description:
+      "A one-thumb platformer for Android about a round bird who can't quite fly. Agents write the code, and the writeup covers how I keep them honest.",
+    language: 'Android',
+    license: CLOSED_SOURCE,
+    status: 'active',
+    writeup: '/writing/every-review-thread-gets-an-answer/',
   },
   {
     name: 'agent-gpu',

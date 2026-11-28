@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import ProjectRow from '../../src/components/ProjectRow.astro';
-import { projects, type Project } from '../../src/data/projects';
+import { isOpen, projects, type Project } from '../../src/data/projects';
 
 let container: AstroContainer;
 
@@ -11,10 +11,11 @@ beforeAll(async () => {
 
 const render = (project: Project) => container.renderToString(ProjectRow, { props: { project } });
 
-const glean = projects.find((p) => p.name === 'glean')!;
+const glean = projects.filter(isOpen).find((p) => p.name === 'glean')!;
 const agentGpu = projects.find((p) => p.name === 'agent-gpu')!;
 const sidekick = projects.find((p) => p.name === 'sidekick')!;
 const ideaforge = projects.find((p) => p.name === 'ideaforge')!;
+const byrdman = projects.find((p) => p.name === 'byrdman')!;
 
 describe('ProjectRow', () => {
   it('renders the name, description, and metadata', async () => {
@@ -59,6 +60,14 @@ describe('ProjectRow', () => {
     expect(await render(glean)).toMatch(/class="label status"[^>]*>Active</);
     const maintained = projects.find((p) => p.status === 'maintained')!;
     expect(await render(maintained)).toContain('>Maintained<');
+  });
+
+  it('links a closed-source project to its writeup, inside the site', async () => {
+    const html = await render(byrdman);
+    expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+    expect(html).toContain('>Closed source<');
+    expect(html).not.toContain('github.com');
+    expect(html).not.toMatch(/rel="noopener"/);
   });
 
   it('carries the id the stack map links to', async () => {

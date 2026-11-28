@@ -256,7 +256,8 @@ describe('internal links and assets all resolve', () => {
 
   it.each(pages.map((p) => [p] as const))('%s has no dead internal links', (page) => {
     const html = read(page);
-    const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]!);
+    // poster counts too: a video's still is fetched like any other src.
+    const refs = [...html.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map((m) => m[1]!);
     const internal = refs.filter((ref) => ref.startsWith('/'));
 
     expect(internal.length, `${page} links to nothing internal`).toBeGreaterThan(0);

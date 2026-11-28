@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -146,14 +146,66 @@ describe('post figure markup', () => {
   it.each(files)('%s captions every figure and labels every drawing', (file) => {
     const raw = readFileSync(join(BLOG_DIR, file), 'utf8');
     const opens = raw.match(/<figure>/g)?.length ?? 0;
-    const captions = raw.match(/<figcaption>/g)?.length ?? 0;
-    const drawings =
-      (raw.match(/<pre role="img"/g)?.length ?? 0) + (raw.match(/<svg role="img"/g)?.length ?? 0);
+    const blocks = [...raw.matchAll(/<figure>([\s\S]*?)<\/figure>/g)].map((m) => m[1]!);
     const bare = raw.match(/<pre(?! role="img")/g)?.length ?? 0;
 
-    expect(captions, 'every figure needs a caption').toBe(opens);
-    expect(drawings, 'every figure needs one labelled drawing').toBe(opens);
+    expect(blocks.length, 'every <figure> needs a closing tag').toBe(opens);
+    blocks.forEach((block, i) => {
+      // A screenshot or a clip of something real is also a drawing, as long as
+      // it says what it shows: an image with alt text, a video with controls.
+      // Counted per figure, so a labelled image elsewhere can't stand in for a
+      // figure that has nothing in it.
+      const drawings =
+        (block.match(/<pre role="img"/g)?.length ?? 0) +
+        (block.match(/<svg role="img"/g)?.length ?? 0) +
+        (block.match(/<img\b[^>]*\salt="[^"]{20,}"/g)?.length ?? 0) +
+        (block.match(/<video\b[^>]*\scontrols[\s>]/g)?.length ?? 0);
+      expect(block.match(/<figcaption>/g)?.length ?? 0, `figure ${i + 1} needs one caption`).toBe(
+        1,
+      );
+      expect(drawings, `figure ${i + 1} needs one labelled drawing`).toBe(1);
+    });
     // A raw <pre> outside a figure would render as an unlabelled code block.
     expect(bare, 'raw <pre> outside a figure').toBe(0);
   });
+
+  it.each(files)('%s gives every image and video what it needs to load well', (file) => {
+    const raw = readFileSync(join(BLOG_DIR, file), 'utf8');
+    // A markdown image gets none of the attributes below, so images are HTML.
+    expect(raw, 'markdown image syntax').not.toMatch(/!\[[^\]]*\]\(/);
+    for (const [tag] of raw.matchAll(/<img\b[^>]*>/g)) {
+      // Dimensions reserve the space, so the text does not jump as it loads.
+      expect(tag, 'image without a width').toMatch(/\swidth="\d+"/);
+      expect(tag, 'image without a height').toMatch(/\sheight="\d+"/);
+      expect(tag, 'image that loads before it is needed').toMatch(/\sloading="lazy"/);
+    }
+    for (const [tag] of raw.matchAll(/<video\b[^>]*>/g)) {
+      // Nothing plays or downloads until the reader asks for it, and a screen
+      // reader hears what the clip shows.
+      expect(tag, 'video that autoplays').not.toMatch(/\sautoplay[\s>=]/);
+      expect(tag, 'video that preloads').toMatch(/\spreload="none"/);
+      expect(tag, 'video without a poster').toMatch(/\sposter="\/[^"]+"/);
+      expect(tag, 'video without a label').toMatch(/\saria-label="[^"]{40,}"/);
+    }
+  });
+});
+
+describe('post media files', () => {
+  const MEDIA_DIR = join(process.cwd(), 'public/writing');
+  const LIMIT = 5 * 1024 * 1024;
+  const media = existsSync(MEDIA_DIR)
+    ? readdirSync(MEDIA_DIR, { recursive: true, encoding: 'utf8' })
+        .map((path) => join(MEDIA_DIR, path))
+        .filter((path) => statSync(path).isFile())
+    : [];
+
+  // The first binaries in the repository. Pages serves them as they are, so
+  // nothing in the build stops a careless export from shipping 40 MB.
+  it.each(media.map((path) => [relative(process.cwd(), path), path] as const))(
+    '%s is a web format under 5 MB',
+    (_name, path) => {
+      expect(path).toMatch(/\.(webp|png|jpg|mp4|webm)$/);
+      expect(statSync(path).size).toBeLessThanOrEqual(LIMIT);
+    },
+  );
 });

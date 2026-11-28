@@ -104,6 +104,22 @@
   color: var(--color-muted);
 }
 
+/* A screenshot or a clip of something real. It fills the measure rather than
+   shrinking to fit, keeps its own aspect ratio from the width and height
+   attributes, and sits on a hairline so a pale frame does not dissolve into
+   the page. */
+.prose figure:has(> img, > video) {
+  width: 100%;
+}
+
+.prose figure img,
+.prose figure video {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
 /* A chart is the one figure that can't be drawn in characters. It is inline
    SVG rather than an image so its marks take the same tokens as everything
    else and follow the theme toggle and the print sheet. The SVG carries no
