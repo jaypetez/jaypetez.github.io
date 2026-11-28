@@ -62,9 +62,11 @@ describe('ProjectRow', () => {
     expect(await render(maintained)).toContain('>Maintained<');
   });
 
-  it('links a closed-source project to its writeup, inside the site', async () => {
+  it('links a closed-source project to its own page, with the writeup beside it', async () => {
     const html = await render(byrdman);
+    expect(html).toMatch(/<h3[^>]*>\s*<a href="\/work\/byrdman\/"/);
     expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+    expect(html).toContain('>How it&rsquo;s built<');
     expect(html).toContain('>Closed source<');
     expect(html).not.toContain('github.com');
     expect(html).not.toMatch(/rel="noopener"/);

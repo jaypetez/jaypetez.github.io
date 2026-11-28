@@ -52,6 +52,9 @@ describe('projects data', () => {
       // built-output test then fails the build if the essay does not exist.
       expect(project.writeup).toMatch(/^\/writing\/[a-z0-9-]+\/$/);
       expect(project.stars, 'stars are a GitHub number').toBeUndefined();
+      // Its own page, if it has one, lives under /work/ and is built from
+      // src/pages/work/, so the built-output crawl catches a missing one.
+      if (project.page !== undefined) expect(project.page).toMatch(/^\/work\/[a-z0-9-]+\/$/);
     },
   );
 

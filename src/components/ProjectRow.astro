@@ -25,7 +25,7 @@ const STATUS_LABEL = {
 <article class="row" id={`project-${project.name}`}>
   <div class="gutter">
     <h3>
-      {/* A repository is outbound; a closed project's writeup is on this site. */}
+      {/* A repository is outbound; a closed project's page is on this site. */}
       <a href={projectHref(project)} rel={isOpen(project) ? 'noopener' : undefined}>
         {project.name}
       </a>
@@ -54,6 +54,11 @@ const STATUS_LABEL = {
       {project.live && (
         <li>
           <a href={project.live}>Try it</a>
+        </li>
+      )}
+      {!isOpen(project) && project.page && (
+        <li>
+          <a href={project.writeup}>How it&rsquo;s built</a>
         </li>
       )}
     </ul>

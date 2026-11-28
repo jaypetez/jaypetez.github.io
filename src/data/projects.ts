@@ -48,17 +48,23 @@ export interface OpenProject extends ProjectBase {
 export interface ClosedProject extends ProjectBase {
   readonly license: typeof CLOSED_SOURCE;
   readonly repo?: never;
-  /** Root-relative path of the essay about it, which the name links to. */
+  /** Root-relative path of the essay about how it is built. */
   readonly writeup: string;
+  /**
+   * Root-relative path of its own page under /work/, when it has one: the
+   * public face of something whose code can't be shown. The name links here
+   * when it exists, and the writeup becomes a secondary link.
+   */
+  readonly page?: string;
 }
 
 export type Project = OpenProject | ClosedProject;
 
 export const isOpen = (project: Project): project is OpenProject => project.repo !== undefined;
 
-/** Where the project's name links: its repository, or its writeup. */
+/** Where the project's name links: its repository, its page, or its writeup. */
 export const projectHref = (project: Project): string =>
-  isOpen(project) ? project.repo : project.writeup;
+  isOpen(project) ? project.repo : (project.page ?? project.writeup);
 
 export const projects: readonly Project[] = [
   {
@@ -120,11 +126,12 @@ export const projects: readonly Project[] = [
   {
     name: 'byrdman',
     description:
-      "A one-thumb platformer for Android about a round bird who can't quite fly. Agents write the code, and the writeup covers how I keep them honest.",
+      "A one-thumb platformer for Android about a round bird who can't quite fly. Agents write the code; the writeup covers how I keep them honest.",
     language: 'Android',
     license: CLOSED_SOURCE,
     status: 'active',
     writeup: '/writing/every-review-thread-gets-an-answer/',
+    page: '/work/byrdman/',
   },
   {
     name: 'agent-gpu',

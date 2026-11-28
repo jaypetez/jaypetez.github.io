@@ -15,9 +15,14 @@ interface Props {
    * with it so all three share the same edges.
    */
   width?: 'default' | 'wide';
+  /**
+   * A root-relative image for link previews, on pages that will be shared on
+   * their own (a project's page, say). Without one, previews stay text-only.
+   */
+  image?: { src: string; alt: string };
 }
 
-const { title, description, type = 'website', width = 'default' } = Astro.props;
+const { title, description, type = 'website', width = 'default', image } = Astro.props;
 
 const SITE_NAME = 'Jayson Petersen';
 // Astro.site comes from `site` in astro.config.mjs, so canonicals are absolute.
@@ -39,7 +44,13 @@ const fullTitle = title === SITE_NAME ? title : `${title} — ${SITE_NAME}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta name="twitter:card" content="summary" />
+    {image && (
+      <>
+        <meta property="og:image" content={new URL(image.src, Astro.site).href} />
+        <meta property="og:image:alt" content={image.alt} />
+      </>
+    )}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

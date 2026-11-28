@@ -45,6 +45,7 @@ const STATIC_PAGES: readonly (readonly [string, string])[] = [
   ['writing index', 'writing/index.html'],
   ['topics index', 'writing/topics/index.html'],
   ['about', 'about/index.html'],
+  ['work: byrdman', 'work/byrdman/index.html'],
   ['search', 'search/index.html'],
   ['404', '404.html'],
 ];
@@ -92,6 +93,19 @@ describe('build output', () => {
     expect(existsSync(join(DIST, file))).toBe(true);
   });
 
+  it('gives the closed-source game a page that can be shared, and nothing to clone', () => {
+    const html = read('work/byrdman/index.html');
+    // This is the link that goes out when the game is marketed: a large
+    // preview image, absolute so a crawler on another site can fetch it.
+    expect(html).toMatch(
+      /<meta property="og:image" content="https:\/\/jaypetez\.github\.io\/work\/byrdman\/share\.jpg"/,
+    );
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
+    // The code is private, so the page never points at a repository.
+    expect(html).not.toMatch(/github\.com\/jaypetez\/byrdman/);
+    expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+  });
+
   it('emits the feed and sitemap', () => {
     expect(existsSync(join(DIST, 'rss.xml'))).toBe(true);
     expect(existsSync(join(DIST, 'sitemap-index.xml'))).toBe(true);
@@ -130,13 +144,20 @@ describe('build output', () => {
     expect(sitemap).not.toContain('https://jaypetez.github.io/search/');
   });
 
-  it('builds a search index covering every essay, the About page, and the Work list', () => {
+  it('builds a search index covering every essay, the About page, the Work list, and project pages', () => {
     expect(existsSync(join(DIST, 'pagefind', 'pagefind.js'))).toBe(true);
     const entry = JSON.parse(read('pagefind/pagefind-entry.json')) as {
       languages: Record<string, { page_count: number }>;
     };
     const pages = Object.values(entry.languages).reduce((sum, l) => sum + l.page_count, 0);
-    expect(pages).toBe(POST_SLUGS.length + 2);
+    // The +2 is the About page and the Work list; project pages are under /work/.
+    const projectPages = existsSync(join(DIST, 'work'))
+      ? readdirSync(join(DIST, 'work')).filter((d) =>
+          existsSync(join(DIST, 'work', d, 'index.html')),
+        )
+      : [];
+    expect(projectPages).toEqual(['byrdman']);
+    expect(pages).toBe(POST_SLUGS.length + 2 + projectPages.length);
   });
 
   it('loads the search script once on /search/, where the form appears twice', () => {

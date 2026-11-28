@@ -190,14 +190,14 @@ describe('post figure markup', () => {
   });
 });
 
-describe('post media files', () => {
-  const MEDIA_DIR = join(process.cwd(), 'public/writing');
+describe('post and project media files', () => {
+  const MEDIA_DIRS = ['public/writing', 'public/work'].map((dir) => join(process.cwd(), dir));
   const LIMIT = 5 * 1024 * 1024;
-  const media = existsSync(MEDIA_DIR)
-    ? readdirSync(MEDIA_DIR, { recursive: true, encoding: 'utf8' })
-        .map((path) => join(MEDIA_DIR, path))
-        .filter((path) => statSync(path).isFile())
-    : [];
+  const media = MEDIA_DIRS.filter((dir) => existsSync(dir)).flatMap((dir) =>
+    readdirSync(dir, { recursive: true, encoding: 'utf8' })
+      .map((path) => join(dir, path))
+      .filter((path) => statSync(path).isFile()),
+  );
 
   // The first binaries in the repository. Pages serves them as they are, so
   // nothing in the build stops a careless export from shipping 40 MB.
