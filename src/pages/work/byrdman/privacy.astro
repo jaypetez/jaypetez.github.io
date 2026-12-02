@@ -5,8 +5,10 @@ import '../../../styles/prose.css';
 /**
  * Byrdman's privacy policy, linked from the game's Play listing and from
  * inside the game (behind its grown-up check). Written for parents. Every
- * statement about the app is taken from the game's own records: its Data
- * safety decision, its publishing notes and its Android backup rules. Keep
+ * statement about the app is taken from the game's own records in the byrdman
+ * repo: android-game/research/DATA-SAFETY.md (the Data safety decision and
+ * the fields the Billing diagnostics carry), android-game/PUBLISHING.md, and
+ * the backup rules in app/src/main/res/xml/. Keep
  * the two in step: a change to what the app sends changes this page first.
  *
  * A draft until the owner's legal review signs it off; the note at the top
@@ -36,78 +38,99 @@ const CONTACT = 'byrdman.support@gmail.com';
 
     <p class="lede serif">
       Byrdman is a platform game for Android phones and tablets. It has no accounts, no ads and no
-      analytics, and it does not collect personal data itself. This page explains the one thing that
-      does leave the phone, and why.
+      analytics, and the developer receives no personal data from it. This page explains what does
+      leave the phone, and why.
+    </p>
+    <p class="kids">
+      <strong>If you&rsquo;re a kid:</strong> Byrdman doesn&rsquo;t ask who you are, and your game
+      is saved on your phone.
     </p>
 
     <h2>The short version</h2>
     <ul>
       <li>There are no accounts, no sign-in, no chat and no online play.</li>
       <li>There are no ads, and no analytics or tracking tools.</li>
-      <li>Byrdman&rsquo;s own code sends nothing over the internet.</li>
       <li>Progress and settings are saved on the phone.</li>
       <li>
-        Purchases are handled by Google Play. Byrdman never sees payment details and keeps no
-        account id.
+        Purchases are handled by Google Play. Byrdman never sees payment details and adds no account
+        id of its own.
       </li>
       <li>
-        Google&rsquo;s billing library, which the game needs to sell its one-time unlock, sends
-        diagnostic reports to Google. That is the only data that leaves the phone apart from the
-        purchase itself.
+        Byrdman&rsquo;s own code sends nothing. Google&rsquo;s billing library, which the game needs
+        to sell its one-time unlock, sends diagnostic reports to Google, and a purchase&rsquo;s
+        token goes back to Google Play. Android&rsquo;s own backup, if it is on, is run by Google
+        for your account.
       </li>
     </ul>
 
     <h2>What stays on the phone</h2>
     <p>
-      Byrdman saves your stars, coins, Endless best, birds and outfits, your settings, and
-      recordings of your best runs (the &ldquo;ghosts&rdquo; you can race). It also keeps a note of
-      whether Full Flight was bought, and how long to wait after a wrong answer to the grown-up
-      check. All of this is stored on the phone. The developer never receives any of it.
+      Byrdman saves the game on the phone: your stars, coins, goals, birds and outfits, your daily,
+      remix and event records, your Endless best, your settings, whether the game has already shown
+      its Full Flight offer, and recordings of your best runs (the &ldquo;ghosts&rdquo; you can
+      race). Separately, it keeps a note of whether Full Flight was bought, and how long to wait
+      after a wrong answer to the grown-up check. All of this is stored on the phone. The developer
+      never receives any of it.
     </p>
     <p>
       If the phone uses Android&rsquo;s own backup, which Google runs for your Google account,
-      Android can copy the save (stars, Endless best, settings) and the best-run ghosts to that
-      backup, and move them to a new phone. Nothing else from Byrdman is included. The Full Flight
-      unlock is left out on purpose: on a new phone it is checked again with Google Play instead.
-      Android&rsquo;s backup is part of the phone and your Google account, not something Byrdman
-      runs, and the developer cannot see it.
+      Android can copy the whole game save (everything listed above except the Full Flight note and
+      the grown-up check&rsquo;s wait) and the best-run ghosts to that backup, and move them to a
+      new phone. The Full Flight note is left out on purpose: on a new phone the purchase is checked
+      again with Google Play instead. Android&rsquo;s backup is part of the phone and your Google
+      account, not something Byrdman runs, and the developer cannot see it.
     </p>
 
     <h2>Purchases</h2>
     <p>
-      Byrdman is free to try. Full Flight is a one-time purchase that unlocks Worlds 3 to 10 and the
-      ending. Google Play handles the payment, so Byrdman never sees card numbers or other payment
-      details. The game receives Google Play&rsquo;s record of the purchase and checks it on the
-      phone to unlock Full Flight. The only part of that record that leaves the phone is
-      Google&rsquo;s purchase token, which goes back to Google Play to confirm the purchase.
-      Purchases carry no account id.
+      Byrdman is free to try. Full Flight is a one-time purchase that unlocks Worlds 3 to 10, the
+      ending, remix and seasonal events. Google Play handles the payment, so Byrdman never sees card
+      numbers or other payment details. The game receives Google Play&rsquo;s record of the purchase
+      and checks it on the phone to unlock Full Flight. The only part of that record that leaves the
+      phone is Google&rsquo;s purchase token, which goes back to Google Play to confirm the
+      purchase. Byrdman adds no account or player id of its own to a purchase; Google Play knows
+      which Google account paid, as with any Play purchase.
     </p>
     <p>
-      Google Play&rsquo;s own terms and privacy policy cover the payment itself. Refunds within 48
-      hours of a purchase are handled by Google; after that, contact the developer.
+      Google Play&rsquo;s own terms and privacy policy cover the payment itself. Within 48 hours of
+      a purchase, you may be able to get a refund from Google Play directly; after that, contact the
+      developer. If someone in your family bought Full Flight by accident, Google Play also has a
+      route for that:
+      <a href="https://support.google.com/googleplay/answer/2479637">
+        Report unauthorised or accidental charges
+      </a>
+      .
     </p>
 
     <h2>Diagnostics sent by Google Play Billing</h2>
     <p>
-      To sell Full Flight, the game uses the Google Play Billing Library, which Google makes. Each
-      time the game connects to Google Play for billing, the library sends a diagnostic report to
-      Google. Google describes it this way: the library &ldquo;includes additional logging, which
+      To sell Full Flight, the game uses the Google Play Billing Library, which Google makes. When
+      the game talks to Google Play for billing, the library records diagnostic events, and
+      Google&rsquo;s code uploads them to Google in batches, sometimes later, when the phone is
+      online. Google describes it this way: the library &ldquo;includes additional logging, which
       provides insight into API usage (such as success and failure) and service connection issues.
       This information will be used to improve the performance of the Play Billing Library and
       provide better support for errors.&rdquo;
     </p>
     <p>
       From reading the library, these reports can include details about the device and its setup,
-      such as the phone&rsquo;s model and maker, its Android version, its language and country
-      settings, its mobile carrier and network type, and the time. None of the details we can see is
-      a device id, an advertising id or a user id; part of each report is Google&rsquo;s own and
-      can&rsquo;t be read from outside, and we are still checking a real report. Like any internet
-      connection, they also show the phone&rsquo;s IP address to Google. They are sent encrypted,
-      over HTTPS.
+      such as the phone&rsquo;s model and maker, its hardware, device and product names, its build
+      fingerprint and Android version, the app&rsquo;s version, its language and country settings,
+      its mobile carrier and network type, the time and the time-zone offset. None of the details we
+      can see is a device id, an advertising id or a user id; part of each report is Google&rsquo;s
+      own and can&rsquo;t be read from outside, and we are still checking a real report. Like any
+      internet connection, they also show the phone&rsquo;s IP address to Google. They are sent
+      encrypted, over HTTPS.
     </p>
     <p>
       The developer does not receive these reports and cannot read them. Google handles them under
       the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+    </p>
+    <p>
+      Byrdman uses Google Play Billing only to sell and restore Full Flight. The diagnostics exist
+      to keep billing working and to help Google fix errors, not for ads or profiling, and the
+      developer cannot use them for anything, because it never receives them. The developer keeps
+      none of this data; Google keeps the diagnostics under its own policy.
     </p>
     <p>
       In Google Play&rsquo;s Data safety form, this is declared under App info and performance as
@@ -157,9 +180,11 @@ const CONTACT = 'byrdman.support@gmail.com';
     <p>
       Byrdman is made for children and teenagers. On Google Play its target age groups are
       6&ndash;8, 9&ndash;12, 13&ndash;15 and 16&ndash;17, so its players include children under 13,
-      and it follows Google Play&rsquo;s Families policy. Byrdman collects no personal data from
-      children, or from anyone else. The only data that leaves the phone is the Google Play Billing
-      diagnostics described above, the same for every player.
+      and it follows Google Play&rsquo;s Families policy. The developer receives no personal data
+      from children or anyone else through the game. Google&rsquo;s billing library sends the
+      diagnostics described above, including the phone&rsquo;s IP address, to Google. What leaves
+      the phone is the same for every player: the Google Play Billing diagnostics and purchase token
+      described above, and Android&rsquo;s own backup if it is on.
     </p>
     <p>
       Buying Full Flight, erasing progress, and opening a link out of the game, such as this page,
@@ -170,8 +195,8 @@ const CONTACT = 'byrdman.support@gmail.com';
 
     <h2>Deleting data</h2>
     <p>
-      The developer holds no data about you or your child, so there is nothing to delete on our
-      side.
+      The game sends the developer no data about you or your child, so there is nothing from the
+      game to delete on our side. If you email us, see Contact below for what happens to your email.
     </p>
     <ul>
       <li>
@@ -193,6 +218,11 @@ const CONTACT = 'byrdman.support@gmail.com';
       Byrdman is made by an independent developer, the author of this site. Parents with a question
       about this policy or about their child&rsquo;s use of the game can email
       <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
+    </p>
+    <p>
+      An email you send is kept only to answer your question. It is deleted when you ask, and
+      otherwise within 30 days of the question being settled (this period is part of the draft under
+      legal review).
     </p>
 
     <h2>Changes to this policy</h2>
@@ -239,6 +269,10 @@ const CONTACT = 'byrdman.support@gmail.com';
     margin-top: var(--space-3);
     color: var(--color-muted);
     font-size: var(--text-xl);
+  }
+
+  .kids {
+    margin-top: var(--space-2);
   }
 
   /* Each permission and why, the same shape as the controls list on the

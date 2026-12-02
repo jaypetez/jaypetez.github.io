@@ -120,15 +120,56 @@ describe('build output', () => {
     expect(html).toContain('Draft, pending legal review');
     expect(html).toContain('href="mailto:byrdman.support@gmail.com"');
     expect(html).toContain('href="https://policies.google.com/privacy"');
+    const crossOrigin = (url: string) =>
+      /^(?:https?:)?\/\//i.test(url.trim()) &&
+      !url.trim().startsWith('https://jaypetez.github.io/');
     const loads = [
-      ...html.matchAll(/<(?:script|img|iframe|video|audio|source|embed)\b[^>]*\bsrc="([^"]+)"/g),
       ...html.matchAll(
-        /<link\b[^>]*\brel="(?:stylesheet|preload|modulepreload|preconnect|dns-prefetch|icon)"[^>]*\bhref="([^"]+)"/g,
+        /<(?:script|img|iframe|video|audio|source|embed|track|input)\b[^>]*\bsrc="([^"]+)"/g,
       ),
-    ].map((m) => m[1]!);
-    expect(loads.filter((url) => /^(?:https?:)?\/\//.test(url))).toEqual([]);
-    expect(html).not.toMatch(/url\(\s*['"]?(?:https?:)?\/\//);
-    expect(html).not.toMatch(/@import/);
+      ...html.matchAll(/<(?:img|source)\b[^>]*\bsrcset="([^"]+)"/g),
+      ...html.matchAll(/<object\b[^>]*\bdata="([^"]+)"/g),
+      ...html.matchAll(/<video\b[^>]*\bposter="([^"]+)"/g),
+      ...html.matchAll(
+        /<link\b[^>]*\brel="(?:stylesheet|preload|modulepreload|preconnect|dns-prefetch|prefetch|prerender|icon|manifest)"[^>]*\bhref="([^"]+)"/g,
+      ),
+      ...html.matchAll(/<meta\b[^>]*http-equiv="refresh"[^>]*content="[^"]*url=([^"]+)"/gi),
+    ].flatMap((m) => m[1]!.split(',').map((part) => part.trim().split(/\s+/)[0]!));
+    expect(loads.filter(crossOrigin)).toEqual([]);
+
+    // The same-origin stylesheets and scripts it loads must not reach out either.
+    const assets = [...html.matchAll(/(?:href|src)="(\/_astro\/[^"]+\.(?:css|js))"/g)].map(
+      (m) => m[1]!,
+    );
+    expect(assets.length).toBeGreaterThan(0);
+    for (const text of [html, ...assets.map((a) => read(a.slice(1)))]) {
+      const urls = [...text.matchAll(/url\(\s*['"]?([^'")\s]+)/g)].map((m) => m[1]!);
+      expect(urls.filter(crossOrigin)).toEqual([]);
+      const imports = [...text.matchAll(/@import\s+(?:url\()?\s*['"]?([^'")\s;]+)/g)].map(
+        (m) => m[1]!,
+      );
+      expect(imports.filter(crossOrigin)).toEqual([]);
+      const fetched = [
+        ...text.matchAll(
+          /\b(?:fetch|import|importScripts|sendBeacon)\(\s*['"`](https?:\/\/[^'"`]+)/g,
+        ),
+      ].map((m) => m[1]!);
+      expect(fetched.filter(crossOrigin)).toEqual([]);
+    }
+  });
+
+  it('keeps the privacy policy consistent about what leaves the phone', () => {
+    // Earlier drafts said only one thing leaves the phone, while also
+    // describing the purchase token and Android backup. One account, not three.
+    const html = read('work/byrdman/privacy/index.html');
+    expect(html).not.toContain('the one thing that does leave');
+    expect(html).not.toContain('The only data that leaves the phone');
+    expect(html).not.toContain('apart from the purchase itself');
+    expect(html).not.toContain('collects no personal data from');
+    expect(html).not.toContain('Purchases carry no account id');
+    expect(html).toContain('remix and seasonal events');
+    expect(html).toMatch(/If you(?:’|&rsquo;|&#8217;)re a kid:/);
+    expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
 
   it('emits the feed and sitemap', () => {
