@@ -130,7 +130,13 @@ const CONTACT = 'byrdman.support@gmail.com';
       Byrdman uses Google Play Billing only to sell and restore Full Flight. The diagnostics exist
       to keep billing working and to help Google fix errors, not for ads or profiling, and the
       developer cannot use them for anything, because it never receives them. The developer keeps
-      none of this data; Google keeps the diagnostics under its own policy.
+      none of this data; Google keeps the diagnostics under its own policy. Google has not told us
+      how long it keeps them.
+    </p>
+    <p>
+      In the Data safety form, their purposes are Analytics and App functionality: Google uses them
+      to measure and improve the billing library, and the game uses billing only to sell and restore
+      Full Flight.
     </p>
     <p>
       In Google Play&rsquo;s Data safety form, this is declared under App info and performance as
@@ -140,6 +146,9 @@ const CONTACT = 'byrdman.support@gmail.com';
     </p>
 
     <h2>Permissions</h2>
+    {/* Source: byrdman's :app:checkReleasePermissions (android-game/app/build.gradle.kts) pins
+         exactly these four permissions on every CI run. Change this list only with that pin, so
+         the page and the release build stay in step. */}
     <p>The game asks Android for four permissions, and no others:</p>
     <dl class="perms">
       <div>
@@ -211,6 +220,10 @@ const CONTACT = 'byrdman.support@gmail.com';
         A copy in Android&rsquo;s backup is managed from the phone&rsquo;s backup settings and your
         Google account.
       </li>
+      <li>
+        Deleting what Google holds, such as the billing diagnostics, is a request to Google, under
+        the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+      </li>
     </ul>
 
     <h2>Contact</h2>
@@ -220,9 +233,10 @@ const CONTACT = 'byrdman.support@gmail.com';
       <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
     </p>
     <p>
-      An email you send is kept only to answer your question. It is deleted when you ask, and
-      otherwise within 30 days of the question being settled (this period is part of the draft under
-      legal review).
+      The developer receives nothing through the game. The only thing the developer keeps is an
+      email a parent sends. An email you send is kept only to answer your question. It is deleted
+      when you ask, and otherwise within 30 days of the question being settled (this period is part
+      of the draft under legal review).
     </p>
 
     <h2>Changes to this policy</h2>
