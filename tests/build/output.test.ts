@@ -47,6 +47,7 @@ const STATIC_PAGES: readonly (readonly [string, string])[] = [
   ['topics index', 'writing/topics/index.html'],
   ['about', 'about/index.html'],
   ['work: byrdman', 'work/byrdman/index.html'],
+  ['work: byrdman privacy', 'work/byrdman/privacy/index.html'],
   ['search', 'search/index.html'],
   ['404', '404.html'],
 ];
@@ -108,6 +109,26 @@ describe('build output', () => {
     // The code is private, so the page never points at a repository.
     expect(html).not.toMatch(/github\.com\/[^"]*byrdman/i);
     expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+  });
+
+  it('gives the game a privacy policy that loads nothing from another origin', () => {
+    // Linked from the game's Play listing and from inside a kids' game, so the
+    // page must not log its visitors anywhere: no third-party script, style,
+    // font, image, frame, or preload. Plain links out are fine.
+    const html = read('work/byrdman/privacy/index.html');
+    expect(read('work/byrdman/index.html')).toContain('href="/work/byrdman/privacy/"');
+    expect(html).toContain('Draft, pending legal review');
+    expect(html).toContain('href="mailto:byrdman.support@gmail.com"');
+    expect(html).toContain('href="https://policies.google.com/privacy"');
+    const loads = [
+      ...html.matchAll(/<(?:script|img|iframe|video|audio|source|embed)\b[^>]*\bsrc="([^"]+)"/g),
+      ...html.matchAll(
+        /<link\b[^>]*\brel="(?:stylesheet|preload|modulepreload|preconnect|dns-prefetch|icon)"[^>]*\bhref="([^"]+)"/g,
+      ),
+    ].map((m) => m[1]!);
+    expect(loads.filter((url) => /^(?:https?:)?\/\//.test(url))).toEqual([]);
+    expect(html).not.toMatch(/url\(\s*['"]?(?:https?:)?\/\//);
+    expect(html).not.toMatch(/@import/);
   });
 
   it('emits the feed and sitemap', () => {
