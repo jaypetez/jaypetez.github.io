@@ -200,8 +200,11 @@ describe('build output', () => {
     // /privacy-policy-review (byrdman), run on 2026-12-03. Each pin is one finding's fix.
     const html = read('work/byrdman/privacy/index.html');
     const apos = '(?:’|&rsquo;)';
-    // COPPA 312.4(d)(1): address and phone are owner-only, so the placeholder names both.
-    expect(html).toMatch(/A postal address and a phone number will\s+be\s+added here/);
+    // COPPA 312.4(d)(1) lists a phone number too; the owner chose not to publish one
+    // (2026-12-03), so that is a question for counsel (byrdman #128). The address placeholder stays.
+    expect(html).toMatch(/A\s+postal\s+address\s+will\s+be\s+added\s+here/);
+    // "phone" alone means the child's device all over the page, so ban only contact forms of it.
+    expect(html).not.toMatch(/(?:tele)?phone(?:\s|&nbsp;| )+number|\btel:|call\s+us/i);
     // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
     expect(html).toMatch(/<h2[^>]*>How long data is kept<\/h2>/);
     expect(html).toMatch(
