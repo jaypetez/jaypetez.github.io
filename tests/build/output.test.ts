@@ -167,7 +167,9 @@ describe('build output', () => {
     expect(html).not.toContain('apart from the purchase itself');
     expect(html).not.toContain('collects no personal data from');
     expect(html).not.toContain('Purchases carry no account id');
-    expect(html).toContain('remix and seasonal events');
+    // Seasonal events are free for everyone (byrdman #155), not part of Full Flight.
+    expect(html).not.toContain('remix and seasonal events');
+    expect(html).toMatch(/seasonal events\s+stay free/);
     expect(html).toMatch(/If you(?:’|&rsquo;|&#8217;)re a kid:/);
     expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
