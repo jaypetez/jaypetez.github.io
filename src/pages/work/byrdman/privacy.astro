@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/prose.css';
+
+/**
+ * Byrdman's privacy policy, linked from the game's Play listing and from
+ * inside the game (behind its grown-up check). Written for parents. Every
+ * statement about the app is taken from the game's own records in the byrdman
+ * repo: android-game/research/DATA-SAFETY.md (the Data safety decision and
+ * the fields the Billing diagnostics carry), android-game/PUBLISHING.md, and
+ * the backup rules in app/src/main/res/xml/. Keep
+ * the two in step: a change to what the app sends changes this page first.
+ *
+ * A draft until the owner's legal review signs it off; the note at the top
+ * comes out then, and the effective date goes in.
+ *
+ * Left out of site search on purpose (no data-pagefind-body): readers arrive
+ * from the game and its listing, and search is for the writing and the work.
+ */
+const GOOGLE_PRIVACY = 'https://policies.google.com/privacy';
+const CONTACT = 'byrdman.support@gmail.com';
+---
+
+<BaseLayout
+  title="Byrdman privacy policy"
+  description="What the Byrdman game for Android does with data: no accounts, no ads, no analytics of its own, and progress kept on the phone. Written for parents."
+>
+  <div class="wrap prose">
+    <p class="label crumb">
+      <a href="/work/byrdman/">Byrdman</a>
+    </p>
+    <h1>Byrdman privacy policy</h1>
+    <p class="draft" role="note">
+      <strong>Draft, pending legal review.</strong> This text is not final yet and may change before
+      the game is released.
+    </p>
+    <p class="effective label">Effective date: to be set at launch (draft of 2 December 2026)</p>
+
+    <p class="lede serif">
+      Byrdman is a platform game for Android phones and tablets. It has no accounts, no ads and no
+      analytics of its own, and the game itself sends the developer nothing. This page explains what
+      does leave the phone, and why.
+    </p>
+    <p class="kids">
+      <strong>If you&rsquo;re a kid:</strong> Byrdman doesn&rsquo;t ask who you are, and your game
+      is saved on your phone.
+    </p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>There are no accounts, no sign-in, no chat and no online play.</li>
+      <li>There are no ads, and Byrdman adds no analytics or tracking tools of its own.</li>
+      <li>Progress and settings are saved on the phone.</li>
+      <li>
+        Purchases are handled by Google Play. Byrdman never sees payment details and adds no account
+        id of its own.
+      </li>
+      <li>
+        Byrdman&rsquo;s own code opens no internet connection. Through Google&rsquo;s billing
+        library, which the game needs to sell its one-time unlock, the game sends a purchase&rsquo;s
+        token back to Google Play to confirm it, and the library sends diagnostic reports to Google.
+        Android&rsquo;s own backup, if it is on, is run by Google for your account.
+      </li>
+    </ul>
+
+    <h2>What stays on the phone</h2>
+    <p>
+      Byrdman saves the game on the phone: your stars, coins, goals, birds and outfits, your daily,
+      remix and event records, your Endless best, your settings, whether the game has already shown
+      its Full Flight offer, and recordings of your best runs (the &ldquo;ghosts&rdquo; you can
+      race). Separately, it keeps a note of whether Full Flight was bought, and how long to wait
+      after three wrong answers to the grown-up check. All of this is stored on the phone, and kept
+      there until the game is uninstalled; resetting progress erases most of it (see Deleting data
+      below). The developer never receives any of it.
+    </p>
+    <p>
+      If the phone uses Android&rsquo;s own backup, which Google runs for your Google account,
+      Android can copy the whole game save (everything listed above except the Full Flight note and
+      the grown-up check&rsquo;s wait) and the best-run ghosts to that backup, and move them to a
+      new phone. The Full Flight note is left out on purpose: on a new phone the purchase is checked
+      again with Google Play instead. Android&rsquo;s backup is part of the phone and your Google
+      account, not something Byrdman runs, and the developer cannot see it.
+    </p>
+
+    <h2>Purchases</h2>
+    <p>
+      Byrdman is free to try. Full Flight is a one-time purchase that unlocks Worlds 3 to 10, the
+      ending and remix. Worlds 1 and 2, Training, Endless, Zen, the daily run and seasonal events
+      stay free. Google Play handles the payment, so Byrdman never sees card numbers or other
+      payment details. The game receives Google Play&rsquo;s record of the purchase and checks it on
+      the phone to unlock Full Flight. The only part of that record that leaves the phone is
+      Google&rsquo;s purchase token, which goes back to Google Play to confirm the purchase. Byrdman
+      adds no account or player id of its own to a purchase; Google Play knows which Google account
+      paid, as with any Play purchase.
+    </p>
+    <p>
+      Google Play&rsquo;s own terms and privacy policy cover the payment itself. Within 48 hours of
+      a purchase, you may be able to get a refund from Google Play directly; after that, contact the
+      developer. If someone in your family bought Full Flight by accident, Google Play also has a
+      route for that:
+      <a href="https://support.google.com/googleplay/answer/2479637">
+        Report unauthorised or accidental charges
+      </a>
+      .
+    </p>
+
+    <h2>Diagnostics sent by Google Play Billing</h2>
+    <p>
+      To sell Full Flight, the game uses the Google Play Billing Library, which Google makes. When
+      the game talks to Google Play for billing, the library records diagnostic events, and
+      Google&rsquo;s code uploads them to Google in batches, sometimes later, when the phone is
+      online. Google describes it this way: the library &ldquo;includes additional logging, which
+      provides insight into API usage (such as success and failure) and service connection issues.
+      This information will be used to improve the performance of the Play Billing Library and
+      provide better support for errors.&rdquo;
+    </p>
+    <p>
+      From reading the library, these reports can include details about the device and its setup,
+      such as the phone&rsquo;s model and maker, its hardware, device and product names, its build
+      fingerprint and Android version, the app&rsquo;s version, its language and country settings,
+      its mobile carrier and network type, the time and the time-zone offset. None of the details we
+      can see is a device id, an advertising id or a user id; part of each report is Google&rsquo;s
+      own and can&rsquo;t be read from outside, and we are still checking a real report. Like any
+      internet connection, they also show the phone&rsquo;s IP address to Google. They are sent
+      encrypted, over HTTPS.
+    </p>
+    <p>
+      The developer does not receive these reports and cannot read them. Google handles them under
+      the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+    </p>
+    <p>
+      Byrdman uses Google Play Billing only to sell and restore Full Flight. Google describes the
+      diagnostics as used to improve the billing library and to support errors, as quoted above. The
+      developer cannot use them for anything, because it never receives them. The developer keeps
+      none of this data; Google keeps the diagnostics under its own policy. Google has not told us
+      how long it keeps them.
+    </p>
+    <p>
+      In Google Play&rsquo;s Data safety form, this is declared under App info and performance as
+      <strong>Diagnostics</strong>: collected by the Google Play Billing Library, not shared,
+      required. Purposes: Analytics and App functionality. (&ldquo;Analytics&rdquo; here is
+      Google&rsquo;s own measurement of its billing library, described above, not analytics of
+      Byrdman&rsquo;s.) Encrypted in transit: Yes. Every other data type: not collected.
+    </p>
+
+    <h2>Permissions</h2>
+    {/* Source: byrdman's :app:checkReleasePermissions (android-game/app/build.gradle.kts) pins
+         exactly these four permissions on every CI run. Change this list only with that pin, so
+         the page and the release build stay in step. */}
+    <p>The game asks Android for four permissions, and no others:</p>
+    <dl class="perms">
+      <div>
+        <dt>Vibration</dt>
+        <dd>
+          <code>VIBRATE</code>, for the game&rsquo;s vibration effects. You can turn them off in
+          Settings, under Feel.
+        </dd>
+      </div>
+      <div>
+        <dt>Google Play billing</dt>
+        <dd>
+          <code>com.android.vending.BILLING</code>, added by Google Play Billing, to buy Full
+          Flight.
+        </dd>
+      </div>
+      <div>
+        <dt>Internet access</dt>
+        <dd>
+          <code>INTERNET</code>, added by a Google library that Google Play Billing uses, to send
+          the diagnostic reports described above.
+        </dd>
+      </div>
+      <div>
+        <dt>Network state</dt>
+        <dd>
+          <code>ACCESS_NETWORK_STATE</code>, added by the same Google library, which uses it when it
+          sends those reports.
+        </dd>
+      </div>
+    </dl>
+    <p>
+      Byrdman does not ask for location, the camera, the microphone, contacts or files, and it does
+      not use the advertising id.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      Byrdman is made for children and teenagers. On Google Play its target age groups are
+      6&ndash;8, 9&ndash;12, 13&ndash;15 and 16&ndash;17, so its players include children under 13,
+      and it follows Google Play&rsquo;s Families policy. The game itself sends the developer no
+      data about children or anyone else. Google&rsquo;s billing library sends the diagnostics
+      described above, including the phone&rsquo;s IP address, to Google. What leaves the phone is
+      the same for every player: the Google Play Billing diagnostics and purchase token described
+      above, and Android&rsquo;s own backup if it is on.
+    </p>
+    <p>
+      Buying Full Flight, erasing progress, and opening a link out of the game, such as this page,
+      all need a grown-up check first: a sum or a times-table question, answered by typing the
+      number on an on-screen keypad. A wrong answer goes back and does nothing; three in a row make
+      the keypad wait 30 seconds. For a purchase, Google Play&rsquo;s own sign-in, and Family Link
+      approval if you use it, still apply after the check.
+    </p>
+
+    <h2>Deleting data</h2>
+    <p>
+      The game itself sends the developer nothing to delete. If you email us, see Contact below for
+      what happens to your email. Parents can ask what we hold about their child (the game sends us
+      nothing; we may hold Google Play&rsquo;s record of a Full Flight order and crash reports, as
+      described under Contact, and any email you sent us), ask us to delete it, and refuse any
+      further collection by not emailing us. Email the address under Contact.
+    </p>
+    <ul>
+      <li>
+        <strong>Uninstalling Byrdman</strong> removes everything the game saved on the phone.
+      </li>
+      <li>
+        <strong>Settings &gt; Game &gt; Reset progress</strong> erases stars, coins, goals, birds,
+        outfits, records and best-run ghosts, after the grown-up check. It keeps your settings (the
+        tutorial plays again) and the Full Flight purchase, which stays with Google Play.
+      </li>
+      <li>
+        A copy in Android&rsquo;s backup is managed from the phone&rsquo;s backup settings and your
+        Google account.
+      </li>
+      <li>
+        Deleting what Google holds, such as the billing diagnostics, is a request to Google, under
+        the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+      </li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      Byrdman is made by Jayson Petersen, an independent developer and the author of this site.
+      Parents with a question about this policy or about their child&rsquo;s use of the game can
+      email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. A postal address will be added here before
+      the game&rsquo;s public release.
+    </p>
+    <p>
+      The game itself sends the developer nothing. Through the Play Console, Google gives the
+      developer its records of each Full Flight order (such as an order number, date, price and the
+      buyer&rsquo;s country) and crash reports that Google collects. The developer uses these only
+      to handle orders, refunds and crashes. Apart from these, the developer keeps only an email a
+      parent sends. An email you send is kept only to answer your question. It is deleted when you
+      ask, and otherwise within 30 days of the question being settled (this period is part of the
+      draft under legal review).
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If what Byrdman does with data changes, this page is updated before the new version of the
+      game is released, with a new effective date at the top. Older versions of this page are kept
+      in the site&rsquo;s public history.
+    </p>
+
+    <h2>This page</h2>
+    <p>
+      This website has no ads, analytics, trackers or cookies, and its fonts are served from the
+      site itself. If you pick a light or dark theme, your browser remembers that choice, and it
+      never leaves your browser. The site is hosted on GitHub Pages, so GitHub, like any web host,
+      receives the IP address of each visitor.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap {
+    padding-block: var(--space-8);
+  }
+
+  .crumb {
+    margin-bottom: var(--space-2);
+  }
+
+  /* The draft marker is the first thing a reader sees after the title, so it
+     can't be mistaken for the final text. A ruled box, not a coloured one: the
+     token set has no warning colour, and the words carry it. */
+  .draft {
+    margin-top: var(--space-3);
+    padding: var(--space-2);
+    border: 2px solid var(--color-fg);
+  }
+
+  .effective {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+  }
+
+  .lede {
+    margin-top: var(--space-3);
+    color: var(--color-muted);
+    font-size: var(--text-xl);
+  }
+
+  .kids {
+    margin-top: var(--space-2);
+  }
+
+  /* Each permission and why, the same shape as the controls list on the
+     game's page: side by side from 30rem, stacked on a narrow phone. */
+  .perms {
+    margin-block: var(--space-3);
+  }
+
+  .perms div {
+    padding-block: var(--space-1);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .perms div:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .perms dt {
+    font-family: var(--face-sans);
+    font-weight: 600;
+  }
+
+  .perms dd {
+    margin: 0;
+  }
+
+  @media (min-width: 30rem) {
+    .perms div {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: var(--space-2);
+      align-items: baseline;
+    }
+  }
+</style>

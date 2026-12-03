@@ -47,6 +47,7 @@ const STATIC_PAGES: readonly (readonly [string, string])[] = [
   ['topics index', 'writing/topics/index.html'],
   ['about', 'about/index.html'],
   ['work: byrdman', 'work/byrdman/index.html'],
+  ['work: byrdman privacy', 'work/byrdman/privacy/index.html'],
   ['search', 'search/index.html'],
   ['404', '404.html'],
 ];
@@ -108,6 +109,91 @@ describe('build output', () => {
     // The code is private, so the page never points at a repository.
     expect(html).not.toMatch(/github\.com\/[^"]*byrdman/i);
     expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+  });
+
+  it('gives the game a privacy policy that loads nothing from another origin', () => {
+    // Linked from the game's Play listing and from inside a kids' game, so the
+    // page must not log its visitors anywhere: no third-party script, style,
+    // font, image, frame, or preload. Plain links out are fine.
+    const html = read('work/byrdman/privacy/index.html');
+    expect(read('work/byrdman/index.html')).toContain('href="/work/byrdman/privacy/"');
+    expect(html).toContain('Draft, pending legal review');
+    expect(html).toContain('href="mailto:byrdman.support@gmail.com"');
+    expect(html).toContain('href="https://policies.google.com/privacy"');
+    const crossOrigin = (url: string) =>
+      /^(?:https?:)?\/\//i.test(url.trim()) &&
+      !url.trim().startsWith('https://jaypetez.github.io/');
+    const loads = [
+      ...html.matchAll(
+        /<(?:script|img|iframe|video|audio|source|embed|track|input)\b[^>]*\bsrc="([^"]+)"/g,
+      ),
+      ...html.matchAll(/<(?:img|source)\b[^>]*\bsrcset="([^"]+)"/g),
+      ...html.matchAll(/<object\b[^>]*\bdata="([^"]+)"/g),
+      ...html.matchAll(/<video\b[^>]*\bposter="([^"]+)"/g),
+      ...html.matchAll(
+        /<link\b[^>]*\brel="(?:stylesheet|preload|modulepreload|preconnect|dns-prefetch|prefetch|prerender|icon|manifest)"[^>]*\bhref="([^"]+)"/g,
+      ),
+      ...html.matchAll(/<meta\b[^>]*http-equiv="refresh"[^>]*content="[^"]*url=([^"]+)"/gi),
+    ].flatMap((m) => m[1]!.split(',').map((part) => part.trim().split(/\s+/)[0]!));
+    expect(loads.filter(crossOrigin)).toEqual([]);
+
+    // The same-origin stylesheets and scripts it loads must not reach out either.
+    const assets = [...html.matchAll(/(?:href|src)="(\/_astro\/[^"]+\.(?:css|js))"/g)].map(
+      (m) => m[1]!,
+    );
+    expect(assets.length).toBeGreaterThan(0);
+    for (const text of [html, ...assets.map((a) => read(a.slice(1)))]) {
+      const urls = [...text.matchAll(/url\(\s*['"]?([^'")\s]+)/g)].map((m) => m[1]!);
+      expect(urls.filter(crossOrigin)).toEqual([]);
+      const imports = [...text.matchAll(/@import\s+(?:url\()?\s*['"]?([^'")\s;]+)/g)].map(
+        (m) => m[1]!,
+      );
+      expect(imports.filter(crossOrigin)).toEqual([]);
+      const fetched = [
+        ...text.matchAll(
+          /\b(?:fetch|import|importScripts|sendBeacon)\(\s*['"`](https?:\/\/[^'"`]+)/g,
+        ),
+      ].map((m) => m[1]!);
+      expect(fetched.filter(crossOrigin)).toEqual([]);
+    }
+  });
+
+  it('keeps the privacy policy consistent about what leaves the phone', () => {
+    // Earlier drafts said only one thing leaves the phone, while also
+    // describing the purchase token and Android backup. One account, not three.
+    const html = read('work/byrdman/privacy/index.html');
+    expect(html).not.toContain('the one thing that does leave');
+    expect(html).not.toContain('The only data that leaves the phone');
+    expect(html).not.toContain('apart from the purchase itself');
+    expect(html).not.toContain('collects no personal data from');
+    expect(html).not.toContain('Purchases carry no account id');
+    // Seasonal events are free for everyone (byrdman #155), not part of Full Flight.
+    expect(html).not.toContain('remix and seasonal events');
+    expect(html).toMatch(/seasonal events\s+stay free/);
+    // byrdman #265: Google's purposes are attributed to Google, the developer is named, and the
+    // reset path matches the game's renamed GAME tab (byrdman #252).
+    expect(html).not.toContain('not for ads or profiling');
+    expect(html).toMatch(/Google describes the\s+diagnostics/);
+    expect(html).toMatch(/made by Jayson Petersen/);
+    expect(html).toContain('Settings &gt; Game &gt; Reset progress');
+    // Review of #83: "no analytics" is scoped to Byrdman's own, so it can't contradict the Data
+    // safety purposes; the Play Console's order and crash records are disclosed; and the facts
+    // parents rely on are pinned.
+    expect(html).toMatch(/no\s+analytics of its own/);
+    expect(html).toMatch(/Google Play(?:’|&rsquo;)s record of a Full Flight order/);
+    expect(html).toMatch(/Analytics(?:&rdquo;|”) here is\s+Google(?:’|&rsquo;)s own/);
+    expect(html).toMatch(/Through the Play Console, Google gives the\s+developer/);
+    expect(html).toMatch(/asks Android for four permissions, and no others/);
+    for (const p of ['VIBRATE', 'com.android.vending.BILLING', 'INTERNET', 'ACCESS_NETWORK_STATE'])
+      // Astro adds scoping attributes to the tag, so match any attributes.
+      expect(html).toMatch(new RegExp(`<code[^>]*>${p.replace(/\./g, '\\.')}</code>`));
+    expect(html).toMatch(/typing the\s+number on an on-screen keypad/);
+    expect(html).toMatch(
+      /6(?:–|&ndash;)8, 9(?:–|&ndash;)12, 13(?:–|&ndash;)15 and 16(?:–|&ndash;)17/,
+    );
+    expect(html).toMatch(/unlocks Worlds 3 to 10/);
+    expect(html).toMatch(/If you(?:’|&rsquo;|&#8217;)re a kid:/);
+    expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
 
   it('emits the feed and sitemap', () => {
