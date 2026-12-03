@@ -23,7 +23,7 @@ const CONTACT = 'byrdman.support@gmail.com';
 
 <BaseLayout
   title="Byrdman privacy policy"
-  description="What the Byrdman game for Android does with data: no accounts, no ads, no analytics, and progress kept on the phone. Written for parents."
+  description="What the Byrdman game for Android does with data: no accounts, no ads, no analytics of its own, and progress kept on the phone. Written for parents."
 >
   <div class="wrap prose">
     <p class="label crumb">
@@ -38,8 +38,8 @@ const CONTACT = 'byrdman.support@gmail.com';
 
     <p class="lede serif">
       Byrdman is a platform game for Android phones and tablets. It has no accounts, no ads and no
-      analytics, and the developer receives no personal data from it. This page explains what does
-      leave the phone, and why.
+      analytics of its own, and the game itself sends the developer nothing. This page explains what
+      does leave the phone, and why.
     </p>
     <p class="kids">
       <strong>If you&rsquo;re a kid:</strong> Byrdman doesn&rsquo;t ask who you are, and your game
@@ -49,17 +49,17 @@ const CONTACT = 'byrdman.support@gmail.com';
     <h2>The short version</h2>
     <ul>
       <li>There are no accounts, no sign-in, no chat and no online play.</li>
-      <li>There are no ads, and no analytics or tracking tools.</li>
+      <li>There are no ads, and Byrdman adds no analytics or tracking tools of its own.</li>
       <li>Progress and settings are saved on the phone.</li>
       <li>
         Purchases are handled by Google Play. Byrdman never sees payment details and adds no account
         id of its own.
       </li>
       <li>
-        Byrdman&rsquo;s own code sends nothing. Google&rsquo;s billing library, which the game needs
-        to sell its one-time unlock, sends diagnostic reports to Google, and a purchase&rsquo;s
-        token goes back to Google Play. Android&rsquo;s own backup, if it is on, is run by Google
-        for your account.
+        Byrdman&rsquo;s own code opens no internet connection. Through Google&rsquo;s billing
+        library, which the game needs to sell its one-time unlock, the game sends a purchase&rsquo;s
+        token back to Google Play to confirm it, and the library sends diagnostic reports to Google.
+        Android&rsquo;s own backup, if it is on, is run by Google for your account.
       </li>
     </ul>
 
@@ -69,9 +69,9 @@ const CONTACT = 'byrdman.support@gmail.com';
       remix and event records, your Endless best, your settings, whether the game has already shown
       its Full Flight offer, and recordings of your best runs (the &ldquo;ghosts&rdquo; you can
       race). Separately, it keeps a note of whether Full Flight was bought, and how long to wait
-      after a wrong answer to the grown-up check. All of this is stored on the phone, and kept there
-      until the game is uninstalled; resetting progress erases most of it (see Deleting data below).
-      The developer never receives any of it.
+      after three wrong answers to the grown-up check. All of this is stored on the phone, and kept
+      there until the game is uninstalled; resetting progress erases most of it (see Deleting data
+      below). The developer never receives any of it.
     </p>
     <p>
       If the phone uses Android&rsquo;s own backup, which Google runs for your Google account,
@@ -136,15 +136,11 @@ const CONTACT = 'byrdman.support@gmail.com';
       how long it keeps them.
     </p>
     <p>
-      In the Data safety form, their purposes are Analytics and App functionality: Google uses them
-      to measure and improve the billing library, and the game uses billing only to sell and restore
-      Full Flight.
-    </p>
-    <p>
       In Google Play&rsquo;s Data safety form, this is declared under App info and performance as
       <strong>Diagnostics</strong>: collected by the Google Play Billing Library, not shared,
-      required. Purposes: Analytics and App functionality. Encrypted in transit: Yes. Every other
-      data type: not collected.
+      required. Purposes: Analytics and App functionality. (&ldquo;Analytics&rdquo; here is
+      Google&rsquo;s own measurement of its billing library, described above, not analytics of
+      Byrdman&rsquo;s.) Encrypted in transit: Yes. Every other data type: not collected.
     </p>
 
     <h2>Permissions</h2>
@@ -191,32 +187,36 @@ const CONTACT = 'byrdman.support@gmail.com';
     <p>
       Byrdman is made for children and teenagers. On Google Play its target age groups are
       6&ndash;8, 9&ndash;12, 13&ndash;15 and 16&ndash;17, so its players include children under 13,
-      and it follows Google Play&rsquo;s Families policy. The developer receives no personal data
-      from children or anyone else through the game. Google&rsquo;s billing library sends the
-      diagnostics described above, including the phone&rsquo;s IP address, to Google. What leaves
-      the phone is the same for every player: the Google Play Billing diagnostics and purchase token
-      described above, and Android&rsquo;s own backup if it is on.
+      and it follows Google Play&rsquo;s Families policy. The game itself sends the developer no
+      data about children or anyone else. Google&rsquo;s billing library sends the diagnostics
+      described above, including the phone&rsquo;s IP address, to Google. What leaves the phone is
+      the same for every player: the Google Play Billing diagnostics and purchase token described
+      above, and Android&rsquo;s own backup if it is on.
     </p>
     <p>
       Buying Full Flight, erasing progress, and opening a link out of the game, such as this page,
       all need a grown-up check first: a sum or a times-table question, answered by typing the
-      number. A wrong answer goes back and does nothing. For a purchase, Google Play&rsquo;s own
-      sign-in, and Family Link approval if you use it, still apply after the check.
+      number on an on-screen keypad. A wrong answer goes back and does nothing; three in a row make
+      the keypad wait 30 seconds. For a purchase, Google Play&rsquo;s own sign-in, and Family Link
+      approval if you use it, still apply after the check.
     </p>
 
     <h2>Deleting data</h2>
     <p>
       The game sends the developer no data about you or your child, so there is nothing from the
       game to delete on our side. If you email us, see Contact below for what happens to your email.
+      Parents can ask what we hold about their child (nothing from the game; only any email you sent
+      us), ask us to delete it, and refuse any further collection by not sending us anything. Email
+      the address under Contact.
     </p>
     <ul>
       <li>
         <strong>Uninstalling Byrdman</strong> removes everything the game saved on the phone.
       </li>
       <li>
-        <strong>Settings &gt; Game &gt; Reset progress</strong> erases stars, coins, birds, outfits
-        and best-run ghosts, after the grown-up check. It does not undo a Full Flight purchase,
-        which stays with Google Play.
+        <strong>Settings &gt; Game &gt; Reset progress</strong> erases stars, coins, goals, birds,
+        outfits, records and best-run ghosts, after the grown-up check. It keeps your settings and
+        the Full Flight purchase, which stays with Google Play.
       </li>
       <li>
         A copy in Android&rsquo;s backup is managed from the phone&rsquo;s backup settings and your
@@ -236,10 +236,13 @@ const CONTACT = 'byrdman.support@gmail.com';
       the game&rsquo;s public release.
     </p>
     <p>
-      The developer receives nothing through the game. The only thing the developer keeps is an
-      email a parent sends. An email you send is kept only to answer your question. It is deleted
-      when you ask, and otherwise within 30 days of the question being settled (this period is part
-      of the draft under legal review).
+      The game itself sends the developer nothing. Through the Play Console, Google gives the
+      developer its records of each Full Flight order (such as an order number, date, price and the
+      buyer&rsquo;s country) and crash reports that Google collects. The developer uses these only
+      to handle orders, refunds and crashes. Apart from these, the developer keeps only an email a
+      parent sends. An email you send is kept only to answer your question. It is deleted when you
+      ask, and otherwise within 30 days of the question being settled (this period is part of the
+      draft under legal review).
     </p>
 
     <h2>Changes to this policy</h2>

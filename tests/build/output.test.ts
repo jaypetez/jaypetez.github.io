@@ -176,6 +176,20 @@ describe('build output', () => {
     expect(html).toMatch(/Google describes the\s+diagnostics/);
     expect(html).toMatch(/made by Jayson Petersen/);
     expect(html).toContain('Settings &gt; Game &gt; Reset progress');
+    // Review of #83: "no analytics" is scoped to Byrdman's own, so it can't contradict the Data
+    // safety purposes; the Play Console's order and crash records are disclosed; and the facts
+    // parents rely on are pinned.
+    expect(html).not.toMatch(/no ads and no\s+analytics,/);
+    expect(html).toMatch(/Analytics(?:&rdquo;|”) here is\s+Google(?:’|&rsquo;)s own/);
+    expect(html).toMatch(/Through the Play Console, Google gives the\s+developer/);
+    expect(html).toMatch(/asks Android for four permissions, and no others/);
+    for (const p of ['VIBRATE', 'com.android.vending.BILLING', 'INTERNET', 'ACCESS_NETWORK_STATE'])
+      expect(html).toContain(`<code>${p}</code>`);
+    expect(html).toMatch(/typing the\s+number on an on-screen keypad/);
+    expect(html).toMatch(
+      /6(?:–|&ndash;)8, 9(?:–|&ndash;)12, 13(?:–|&ndash;)15 and 16(?:–|&ndash;)17/,
+    );
+    expect(html).toMatch(/unlocks Worlds 3 to 10/);
     expect(html).toMatch(/If you(?:’|&rsquo;|&#8217;)re a kid:/);
     expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
