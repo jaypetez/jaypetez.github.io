@@ -204,7 +204,7 @@ describe('build output', () => {
     // (2026-12-03), so that is a question for counsel (byrdman #128). The address placeholder stays.
     expect(html).toMatch(/A\s+postal\s+address\s+will\s+be\s+added\s+here/);
     // "phone" alone means the child's device all over the page, so ban only contact forms of it.
-    expect(html).not.toMatch(/(?:tele)?phone\s+number|tel:|call\s+us/i);
+    expect(html).not.toMatch(/(?:tele)?phone(?:\s|&nbsp;| )+number|\btel:|call\s+us/i);
     // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
     expect(html).toMatch(/<h2[^>]*>How long data is kept<\/h2>/);
     expect(html).toMatch(
