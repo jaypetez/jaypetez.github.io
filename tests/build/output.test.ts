@@ -202,8 +202,9 @@ describe('build output', () => {
     const apos = '(?:’|&rsquo;)';
     // COPPA 312.4(d)(1) lists a phone number too; the owner chose not to publish one
     // (2026-12-03), so that is a question for counsel (byrdman #128). The address placeholder stays.
-    expect(html).toMatch(/A postal address will\s+be\s+added here/);
-    expect(html).not.toMatch(/phone\s+number/);
+    expect(html).toMatch(/A\s+postal\s+address\s+will\s+be\s+added\s+here/);
+    // "phone" alone means the child's device all over the page, so ban only contact forms of it.
+    expect(html).not.toMatch(/(?:tele)?phone\s+number|tel:|call\s+us/i);
     // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
     expect(html).toMatch(/<h2[^>]*>How long data is kept<\/h2>/);
     expect(html).toMatch(
