@@ -170,6 +170,12 @@ describe('build output', () => {
     // Seasonal events are free for everyone (byrdman #155), not part of Full Flight.
     expect(html).not.toContain('remix and seasonal events');
     expect(html).toMatch(/seasonal events\s+stay free/);
+    // byrdman #265: Google's purposes are attributed to Google, the developer is named, and the
+    // reset path matches the game's renamed GAME tab (byrdman #252).
+    expect(html).not.toContain('not for ads or profiling');
+    expect(html).toMatch(/Google describes the\s+diagnostics/);
+    expect(html).toMatch(/made by Jayson Petersen/);
+    expect(html).toContain('Settings &gt; Game &gt; Reset progress');
     expect(html).toMatch(/If you(?:’|&rsquo;|&#8217;)re a kid:/);
     expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
