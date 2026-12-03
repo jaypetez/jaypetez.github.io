@@ -196,6 +196,83 @@ describe('build output', () => {
     expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
 
+  it('carries the contents the privacy-policy legal review requires', () => {
+    // /privacy-policy-review (byrdman), run on 2026-12-03. Each pin is one finding's fix.
+    const html = read('work/byrdman/privacy/index.html');
+    const apos = '(?:’|&rsquo;)';
+    // COPPA 312.4(d)(1): address and phone are owner-only, so the placeholder names both.
+    expect(html).toMatch(/A postal address and a phone number will\s+be\s+added here/);
+    // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
+    expect(html).toMatch(/<h2[^>]*>How long data is kept<\/h2>/);
+    expect(html).toMatch(
+      /<strong[^>]*>An email you send:<\/strong>\s*kept only to answer your question\.\s+When you\s+ask/,
+    );
+    expect(html).toMatch(/the developer deletes it and the\s+replies to it/);
+    expect(html).toMatch(/Google may\s+collect crash reports and show them to the developer/);
+    expect(html).not.toMatch(/within 30 days of the question\s+being\s+settled/);
+    expect(html).toMatch(/The developer cannot\s+delete them/);
+    // The backup copy outlives uninstalling and resetting, and reset keeps settings.
+    // Reset rewrites byrdman.xml (MainActivity onProgressReset), so the next backup replaces the
+    // old copy; reset keeps the Full Flight offer flag (bossPaywallShown) too.
+    expect(html).toMatch(/not erased by uninstalling\.\s+Resetting replaces it the\s+next time/);
+    expect(html).not.toMatch(/not erased by uninstalling or\s+resetting/);
+    expect(html).toMatch(/Resetting\s+progress erases most of it/);
+    expect(html).toMatch(/the note that the Full Flight offer\s+was\s+shown/);
+    // Crash reports are listed wherever the page says what leaves the phone.
+    expect(html).toMatch(/Google may collect crash\s+reports\s+from the phone/);
+    // Play User Data: secure data handling, claiming only what was checked.
+    expect(html).toMatch(/<h2[^>]*>How data is protected<\/h2>/);
+    expect(html).toMatch(/runs no server and keeps no\s+database of players/);
+    expect(html).not.toMatch(/purchase confirmation and the billing diagnostics go/);
+    expect(html).not.toMatch(/which only the\s+developer uses/);
+    // COPPA 312.4(d)(2), Play User Data, GDPR 13(1)(e): every recipient named, Gmail included.
+    expect(html).toMatch(/<h2[^>]*>Who receives data<\/h2>/);
+    expect(html).toMatch(/sells no data and passes on none of what it holds/);
+    expect(html).not.toContain('gives no data to anyone');
+    expect(html).toMatch(/Google, as the email provider/);
+    expect(html).toContain(
+      'href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"',
+    );
+    // COPPA 312.4(d)(5) and 312.6(a)(3)(i): review, delete and refuse, with how, after a parent
+    // check; the refusal promises only what the developer controls.
+    expect(html).not.toMatch(/refuse any\s+further collection by not emailing us/);
+    expect(html).toMatch(/refuse any further collection or\s+use/);
+    expect(html).toMatch(/ask what the developer holds about your child, and see it/);
+    expect(html).toMatch(/checked\s+that you are the parent/);
+    // Anyone holding the phone can see an order number, so the check asks for the receipt email
+    // from the paying account, and no longer claims "only the buyer has" it.
+    expect(html).toMatch(
+      /forward Google(?:’|&rsquo;)s receipt\s+email\s+for it from the Google account that paid/,
+    );
+    expect(html).not.toMatch(/which only the buyer\s+has/);
+    expect(html).not.toMatch(/will keep nothing more about your\s+child/);
+    expect(html).toMatch(/Google Play still shows the\s+developer that order/);
+    // GDPR Art 13: controller, rights, transfers and the right to complain.
+    expect(html).toMatch(/<h2[^>]*>If you are in the UK or the EU<\/h2>/);
+    expect(html).toMatch(/is the controller of the personal data the developer holds/);
+    // "They are used only to answer you" must not read as Google's records.
+    expect(html).toMatch(/The developer uses them only to answer you/);
+    expect(html).toMatch(/Google\s+is the controller of the records it keeps for itself/);
+    expect(html).not.toMatch(/its own records\.\s+They are used only/);
+    expect(html).toMatch(/country\s+will be added here with the postal address/);
+    expect(html).toMatch(/to restrict or object to its\s+use/);
+    expect(html).toMatch(/may also\s+store your email outside the UK and the EU/);
+    expect(html).toContain('href="https://ico.org.uk/make-a-complaint/"');
+    // FTC Act 5: Google's refund rules are Google's, and the link text matches the page it opens.
+    expect(html).not.toContain('Report unauthorised or accidental charges');
+    expect(html).toMatch(/Google says that\s+within 48 hours/);
+    expect(html).toContain('href="https://support.google.com/googleplay/answer/15574908"');
+    // ParentGate.WAIT_TICKS is 30 seconds of ticks, longer at a slower game speed.
+    expect(html).toMatch(/wait at least\s+30 seconds/);
+    // CalOPPA 22575(b)(5): Do Not Track.
+    expect(html).toMatch(new RegExp(`browser${apos}s Do Not Track setting changes nothing`));
+    // UK Children's code standard 4: a kids' summary a 6-to-8-year-old can follow, which says
+    // the check is a question, not that it stops every child.
+    expect(html).toMatch(/Byrdman never asks your name or who you are/);
+    expect(html).toMatch(new RegExp(`the game asks a\\s+grown-up${apos}s\\s+question first`));
+    expect(html).not.toMatch(/a grown-up has to\s+help/);
+  });
+
   it('emits the feed and sitemap', () => {
     expect(existsSync(join(DIST, 'rss.xml'))).toBe(true);
     expect(existsSync(join(DIST, 'sitemap-index.xml'))).toBe(true);
