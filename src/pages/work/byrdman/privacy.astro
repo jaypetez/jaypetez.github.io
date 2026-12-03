@@ -19,6 +19,8 @@ import '../../../styles/prose.css';
  */
 const GOOGLE_PRIVACY = 'https://policies.google.com/privacy';
 const CONTACT = 'byrdman.support@gmail.com';
+const GITHUB_PRIVACY =
+  'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 ---
 
 <BaseLayout
@@ -41,10 +43,17 @@ const CONTACT = 'byrdman.support@gmail.com';
       analytics of its own, and the game itself sends the developer nothing. This page explains what
       does leave the phone, and why.
     </p>
-    <p class="kids">
-      <strong>If you&rsquo;re a kid:</strong> Byrdman doesn&rsquo;t ask who you are, and your game
-      is saved on your phone.
-    </p>
+    <div class="kids">
+      <p>
+        <strong>If you&rsquo;re a kid:</strong>
+      </p>
+      <ul>
+        <li>Byrdman never asks your name or who you are.</li>
+        <li>Your game is saved on your phone, not sent to us.</li>
+        <li>To buy something, erase your game or open a web page, a grown-up has to help.</li>
+        <li>If you have a question about this page, ask a grown-up to read it with you.</li>
+      </ul>
+    </div>
 
     <h2>The short version</h2>
     <ul>
@@ -94,12 +103,15 @@ const CONTACT = 'byrdman.support@gmail.com';
       paid, as with any Play purchase.
     </p>
     <p>
-      Google Play&rsquo;s own terms and privacy policy cover the payment itself. Within 48 hours of
-      a purchase, you may be able to get a refund from Google Play directly; after that, contact the
-      developer. If someone in your family bought Full Flight by accident, Google Play also has a
-      route for that:
-      <a href="https://support.google.com/googleplay/answer/2479637">
-        Report unauthorised or accidental charges
+      Google Play&rsquo;s own terms and privacy policy cover the payment itself. Google says that
+      within 48 hours of a purchase you may be able to get a refund from Google Play, depending on
+      the purchase, and that after 48 hours you should contact the developer, which you can do at
+      the address under Contact. Google&rsquo;s pages explain how, including for a purchase someone
+      in your family made by accident:
+      <a href="https://support.google.com/googleplay/answer/2479637">Google Play refund policies</a>
+      and
+      <a href="https://support.google.com/googleplay/answer/15574908">
+        refunds for apps and in-app purchases
       </a>
       .
     </p>
@@ -197,17 +209,93 @@ const CONTACT = 'byrdman.support@gmail.com';
       Buying Full Flight, erasing progress, and opening a link out of the game, such as this page,
       all need a grown-up check first: a sum or a times-table question, answered by typing the
       number on an on-screen keypad. A wrong answer goes back and does nothing; three in a row make
-      the keypad wait 30 seconds. For a purchase, Google Play&rsquo;s own sign-in, and Family Link
-      approval if you use it, still apply after the check.
+      the keypad wait at least 30 seconds. For a purchase, Google Play&rsquo;s own sign-in, and
+      Family Link approval if you use it, still apply after the check.
     </p>
 
-    <h2>Deleting data</h2>
+    <h2>Who receives data</h2>
     <p>
-      The game itself sends the developer nothing to delete. If you email us, see Contact below for
-      what happens to your email. Parents can ask what we hold about their child (the game sends us
-      nothing; we may hold Google Play&rsquo;s record of a Full Flight order and crash reports, as
-      described under Contact, and any email you sent us), ask us to delete it, and refuse any
-      further collection by not emailing us. Email the address under Contact.
+      The developer sells no data and gives no data to anyone. The parties below receive data
+      directly, for their own part of the service:
+    </p>
+    <ul>
+      <li>
+        <strong>Google, as Google Play</strong>: the purchase and its purchase token, and the
+        records of each order and crash reports that it shows the developer in the Play Console.
+      </li>
+      <li>
+        <strong>Google, through the Google Play Billing Library</strong>: the diagnostic reports
+        described above.
+      </li>
+      <li>
+        <strong>Google, as Android&rsquo;s backup</strong>, if it is on: the copy of the game save
+        described above.
+      </li>
+      <li>
+        <strong>Google, as the email provider</strong> of the support address, which is a Gmail
+        address: any email you send.
+      </li>
+      <li>
+        <strong>GitHub</strong>, which hosts this page: the IP address of each visitor, as any web
+        host does.
+      </li>
+    </ul>
+    <p>
+      Each handles that data under its own privacy policy: the
+      <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a> and the
+      <a href={GITHUB_PRIVACY}>GitHub Privacy Statement</a>.
+    </p>
+
+    <h2>How long data is kept</h2>
+    <ul>
+      <li>
+        <strong>On the phone:</strong> the game save stays until the game is uninstalled or progress
+        is reset.
+      </li>
+      <li>
+        <strong>An email you send:</strong> kept only to answer your question, and deleted when you
+        ask, or otherwise within 30 days of the question being settled.
+      </li>
+      <li>
+        <strong>Google Play&rsquo;s order records and crash reports:</strong> kept by Google in the
+        Play Console under its own policy. The developer cannot delete them.
+      </li>
+      <li>
+        <strong>The billing diagnostics and Android&rsquo;s backup:</strong> kept by Google under
+        the
+        <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. Google has not told us how long it keeps
+        the diagnostics.
+      </li>
+    </ul>
+
+    <h2>How data is protected</h2>
+    <p>
+      The developer runs no server and keeps no database of players, so there is no store of player
+      data to break into. The game save stays in the game&rsquo;s own storage on the phone, which
+      Android keeps apart from other apps. The purchase confirmation and the billing diagnostics go
+      to Google encrypted, over HTTPS. Emails are kept in the support mailbox, which only the
+      developer uses.
+    </p>
+
+    <h2>Your rights, and deleting data</h2>
+    <p>
+      The game itself sends the developer nothing about your child, so usually there is nothing to
+      review. The developer can hold only an email you sent, and see Google Play&rsquo;s record of a
+      Full Flight order and crash reports in the Play Console, as described under Contact. As a
+      parent you can:
+    </p>
+    <ul>
+      <li>ask what the developer holds about your child, and see it;</li>
+      <li>ask for it to be deleted, which the developer does for any email you sent;</li>
+      <li>
+        refuse any further collection or use: the developer will keep nothing more about your child,
+        and the game collects nothing for the developer in the first place.
+      </li>
+    </ul>
+    <p>
+      To do any of these, email the address under Contact; the developer replies by email. Order
+      records and crash reports stay with Google, which the developer cannot change, so ask Google
+      about those under the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. On the phone:
     </p>
     <ul>
       <li>
@@ -228,21 +316,37 @@ const CONTACT = 'byrdman.support@gmail.com';
       </li>
     </ul>
 
+    <h2>If you are in the UK or the EU</h2>
+    <p>
+      Jayson Petersen is the controller of the little personal data the developer handles: an email
+      you send, and Google Play&rsquo;s order records. They are used only to answer you and to
+      handle orders, refunds and crashes. The developer relies on its legitimate interest in
+      answering the people who write to it and in running its sales, and, for an order, on the
+      purchase itself (this wording is part of the draft under legal review). Nothing is used for
+      automated decisions or profiling, and you never have to give the developer any data to play.
+    </p>
+    <p>
+      You have the right to access, correct or delete your data, to restrict or object to its use,
+      and to receive a copy of it; email the address under Contact. Because the support mailbox is
+      Google&rsquo;s, your email may be stored outside the UK and the EU. You can also complain to a
+      data protection authority: in the UK, the
+      <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&rsquo;s Office</a>; in
+      the EU, the authority where you live.
+    </p>
+
     <h2>Contact</h2>
     <p>
       Byrdman is made by Jayson Petersen, an independent developer and the author of this site.
       Parents with a question about this policy or about their child&rsquo;s use of the game can
-      email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. A postal address will be added here before
-      the game&rsquo;s public release.
+      email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. A postal address and a phone number will be
+      added here before the game&rsquo;s public release.
     </p>
     <p>
       The game itself sends the developer nothing. Through the Play Console, Google gives the
       developer its records of each Full Flight order (such as an order number, date, price and the
       buyer&rsquo;s country) and crash reports that Google collects. The developer uses these only
       to handle orders, refunds and crashes. Apart from these, the developer keeps only an email a
-      parent sends. An email you send is kept only to answer your question. It is deleted when you
-      ask, and otherwise within 30 days of the question being settled (this period is part of the
-      draft under legal review).
+      parent sends, for as long as &ldquo;How long data is kept&rdquo; says.
     </p>
 
     <h2>Changes to this policy</h2>
@@ -257,7 +361,9 @@ const CONTACT = 'byrdman.support@gmail.com';
       This website has no ads, analytics, trackers or cookies, and its fonts are served from the
       site itself. If you pick a light or dark theme, your browser remembers that choice, and it
       never leaves your browser. The site is hosted on GitHub Pages, so GitHub, like any web host,
-      receives the IP address of each visitor.
+      receives the IP address of each visitor. Because neither the game nor this site tracks you
+      across other sites or apps, a browser&rsquo;s Do Not Track setting changes nothing here: the
+      site works the same way either way.
     </p>
   </div>
 </BaseLayout>

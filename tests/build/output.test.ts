@@ -196,6 +196,49 @@ describe('build output', () => {
     expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
 
+  it('carries the contents the privacy-policy legal review requires', () => {
+    // /privacy-policy-review (byrdman), run on 2026-12-03. Each pin is one finding's fix.
+    const html = read('work/byrdman/privacy/index.html');
+    const apos = '(?:’|&rsquo;)';
+    // COPPA 312.4(d)(1): address and phone are owner-only, so the placeholder names both.
+    expect(html).toMatch(/A postal address and a phone number will\s+be\s+added here/);
+    // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
+    expect(html).toMatch(/<h2[^>]*>How long data is kept<\/h2>/);
+    expect(html).toMatch(/within 30 days of the question\s+being\s+settled/);
+    expect(html).toMatch(/The developer cannot\s+delete them/);
+    // Play User Data: secure data handling.
+    expect(html).toMatch(/<h2[^>]*>How data is protected<\/h2>/);
+    expect(html).toMatch(/runs no server and keeps no\s+database of players/);
+    // COPPA 312.4(d)(2), Play User Data, GDPR 13(1)(e): every recipient named, Gmail included.
+    expect(html).toMatch(/<h2[^>]*>Who receives data<\/h2>/);
+    expect(html).toMatch(/sells no data and gives no data to anyone/);
+    expect(html).toMatch(/Google, as the email provider/);
+    expect(html).toContain(
+      'href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"',
+    );
+    // COPPA 312.4(d)(5): review, delete and refuse, with how; not "refuse by not emailing us".
+    expect(html).not.toMatch(/refuse any\s+further collection by not emailing us/);
+    expect(html).toMatch(/refuse any further collection or\s+use/);
+    expect(html).toMatch(/ask what the developer holds about your child, and see it/);
+    // GDPR Art 13: controller, rights, transfers and the right to complain.
+    expect(html).toMatch(/<h2[^>]*>If you are in the UK or the EU<\/h2>/);
+    expect(html).toMatch(/is the controller of the little personal data/);
+    expect(html).toMatch(/to restrict or object to its\s+use/);
+    expect(html).toMatch(/may be stored outside the\s+UK and the EU/);
+    expect(html).toContain('href="https://ico.org.uk/make-a-complaint/"');
+    // FTC Act 5: Google's refund rules are Google's, and the link text matches the page it opens.
+    expect(html).not.toContain('Report unauthorised or accidental charges');
+    expect(html).toMatch(/Google says that\s+within 48 hours/);
+    expect(html).toContain('href="https://support.google.com/googleplay/answer/15574908"');
+    // ParentGate.WAIT_TICKS is 30 seconds of ticks, longer at a slower game speed.
+    expect(html).toMatch(/wait at least\s+30 seconds/);
+    // CalOPPA 22575(b)(5): Do Not Track.
+    expect(html).toMatch(new RegExp(`browser${apos}s Do Not Track setting changes nothing`));
+    // UK Children's code standard 4: a kids' summary a 6-to-8-year-old can follow.
+    expect(html).toMatch(/Byrdman never asks your name or who you are/);
+    expect(html).toMatch(/a grown-up has to\s+help/);
+  });
+
   it('emits the feed and sitemap', () => {
     expect(existsSync(join(DIST, 'rss.xml'))).toBe(true);
     expect(existsSync(join(DIST, 'sitemap-index.xml'))).toBe(true);
