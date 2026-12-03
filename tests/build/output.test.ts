@@ -179,7 +179,8 @@ describe('build output', () => {
     // Review of #83: "no analytics" is scoped to Byrdman's own, so it can't contradict the Data
     // safety purposes; the Play Console's order and crash records are disclosed; and the facts
     // parents rely on are pinned.
-    expect(html).not.toMatch(/no ads and no\s+analytics,/);
+    expect(html).toMatch(/no\s+analytics of its own/);
+    expect(html).toMatch(/Google Play(?:’|&rsquo;)s record of a Full Flight order/);
     expect(html).toMatch(/Analytics(?:&rdquo;|”) here is\s+Google(?:’|&rsquo;)s own/);
     expect(html).toMatch(/Through the Play Console, Google gives the\s+developer/);
     expect(html).toMatch(/asks Android for four permissions, and no others/);
