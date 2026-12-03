@@ -49,8 +49,13 @@ const GITHUB_PRIVACY =
       </p>
       <ul>
         <li>Byrdman never asks your name or who you are.</li>
-        <li>Your game is saved on your phone, not sent to us.</li>
-        <li>To buy something, erase your game or open a web page, a grown-up has to help.</li>
+        <li>
+          Your game is saved on your phone. If the phone&rsquo;s backup is on, Google keeps a copy.
+        </li>
+        <li>
+          To buy something, erase your game or open a web page, the game asks a grown-up&rsquo;s
+          question first.
+        </li>
         <li>If you have a question about this page, ask a grown-up to read it with you.</li>
       </ul>
     </div>
@@ -215,8 +220,8 @@ const GITHUB_PRIVACY =
 
     <h2>Who receives data</h2>
     <p>
-      The developer sells no data and gives no data to anyone. The parties below receive data
-      directly, for their own part of the service:
+      The developer sells no data and passes on none of what it holds. The parties below receive
+      data directly, for their own part of the service:
     </p>
     <ul>
       <li>
@@ -249,19 +254,23 @@ const GITHUB_PRIVACY =
     <h2>How long data is kept</h2>
     <ul>
       <li>
-        <strong>On the phone:</strong> the game save stays until the game is uninstalled or progress
-        is reset.
+        <strong>On the phone:</strong> the game save stays until the game is uninstalled. Resetting
+        progress erases most of it; settings, the Full Flight note and the grown-up check&rsquo;s
+        wait stay until the game is uninstalled.
       </li>
       <li>
-        <strong>An email you send:</strong> kept only to answer your question, and deleted when you
-        ask, or otherwise within 30 days of the question being settled.
+        <strong>An email you send:</strong> kept only to answer your question. When you ask, and
+        otherwise within 30 days of the last message about it, the developer deletes it and the
+        replies to it from the support mailbox, its bin included. Google, which runs the mailbox,
+        then removes it from its own systems on its own schedule. (This period is part of the draft
+        under legal review.)
       </li>
       <li>
         <strong>Google Play&rsquo;s order records and crash reports:</strong> kept by Google in the
         Play Console under its own policy. The developer cannot delete them.
       </li>
       <li>
-        <strong>The billing diagnostics and Android&rsquo;s backup:</strong> kept by Google under
+        <strong>The billing diagnostics and Android&rsquo;s backup:</strong> kept by Google, under
         the
         <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. Google has not told us how long it keeps
         the diagnostics.
@@ -272,9 +281,10 @@ const GITHUB_PRIVACY =
     <p>
       The developer runs no server and keeps no database of players, so there is no store of player
       data to break into. The game save stays in the game&rsquo;s own storage on the phone, which
-      Android keeps apart from other apps. The purchase confirmation and the billing diagnostics go
-      to Google encrypted, over HTTPS. Emails are kept in the support mailbox, which only the
-      developer uses.
+      Android keeps apart from other apps. The billing diagnostics go to Google encrypted, over
+      HTTPS, as checked in the billing library; the purchase itself is handled by Google Play on the
+      phone, under Google&rsquo;s own security. Emails are kept in the developer&rsquo;s support
+      mailbox, which Google runs.
     </p>
 
     <h2>Your rights, and deleting data</h2>
@@ -285,11 +295,17 @@ const GITHUB_PRIVACY =
       parent you can:
     </p>
     <ul>
-      <li>ask what the developer holds about your child, and see it;</li>
+      <li>
+        ask what the developer holds about your child, and see it, once the developer has checked
+        that you are the parent (for an order, by asking for the order number on Google&rsquo;s
+        receipt, which only the buyer has);
+      </li>
       <li>ask for it to be deleted, which the developer does for any email you sent;</li>
       <li>
-        refuse any further collection or use: the developer will keep nothing more about your child,
-        and the game collects nothing for the developer in the first place.
+        refuse any further collection or use: the developer will delete any email you sent and use
+        nothing it holds about your child for anything else. The game itself collects nothing for
+        the developer. If someone in your family buys in the game again, Google Play still shows the
+        developer that order&rsquo;s record, as with any Play purchase.
       </li>
     </ul>
     <p>
@@ -307,8 +323,9 @@ const GITHUB_PRIVACY =
         tutorial plays again) and the Full Flight purchase, which stays with Google Play.
       </li>
       <li>
-        A copy in Android&rsquo;s backup is managed from the phone&rsquo;s backup settings and your
-        Google account.
+        A copy in Android&rsquo;s backup is not erased by uninstalling or resetting. Remove it from
+        the phone&rsquo;s backup settings or your Google account, or Android can bring it back when
+        the game is installed again.
       </li>
       <li>
         Deleting what Google holds, such as the billing diagnostics, is a request to Google, under
@@ -318,18 +335,21 @@ const GITHUB_PRIVACY =
 
     <h2>If you are in the UK or the EU</h2>
     <p>
-      Jayson Petersen is the controller of the little personal data the developer handles: an email
-      you send, and Google Play&rsquo;s order records. They are used only to answer you and to
-      handle orders, refunds and crashes. The developer relies on its legitimate interest in
-      answering the people who write to it and in running its sales, and, for an order, on the
-      purchase itself (this wording is part of the draft under legal review). Nothing is used for
-      automated decisions or profiling, and you never have to give the developer any data to play.
+      Jayson Petersen is the controller of the personal data the developer holds: an email you send,
+      and the order records and crash reports Google Play shows the developer in the Play Console.
+      Google is the controller of its own records. They are used only to answer you and to handle
+      orders, refunds and crashes. The developer relies on its legitimate interest in answering the
+      people who write to it and in running its sales, and, for an order, on the purchase itself
+      (this wording is part of the draft under legal review). Nothing is used for automated
+      decisions or profiling, and you never have to give the developer any data to play.
     </p>
     <p>
       You have the right to access, correct or delete your data, to restrict or object to its use,
-      and to receive a copy of it; email the address under Contact. Because the support mailbox is
-      Google&rsquo;s, your email may be stored outside the UK and the EU. You can also complain to a
-      data protection authority: in the UK, the
+      and to receive a copy of it; email the address under Contact. The developer&rsquo;s country
+      will be added here with the postal address; if it is outside the UK and the EU, an email you
+      send and the order records are handled there. Google, which runs the support mailbox, may also
+      store your email outside the UK and the EU (the safeguards for this are part of the draft
+      under legal review). You can also complain to a data protection authority: in the UK, the
       <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&rsquo;s Office</a>; in
       the EU, the authority where you live.
     </p>
