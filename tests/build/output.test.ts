@@ -208,11 +208,18 @@ describe('build output', () => {
       /<strong[^>]*>An email you send:<\/strong>\s*kept only to answer your question\.\s+When you\s+ask/,
     );
     expect(html).toMatch(/the developer deletes it and the\s+replies to it/);
+    expect(html).toMatch(/Google may\s+collect crash reports and show them to the developer/);
     expect(html).not.toMatch(/within 30 days of the question\s+being\s+settled/);
     expect(html).toMatch(/The developer cannot\s+delete them/);
     // The backup copy outlives uninstalling and resetting, and reset keeps settings.
-    expect(html).toMatch(/not erased by uninstalling or\s+resetting/);
+    // Reset rewrites byrdman.xml (MainActivity onProgressReset), so the next backup replaces the
+    // old copy; reset keeps the Full Flight offer flag (bossPaywallShown) too.
+    expect(html).toMatch(/not erased by uninstalling\.\s+Resetting replaces it the\s+next time/);
+    expect(html).not.toMatch(/not erased by uninstalling or\s+resetting/);
     expect(html).toMatch(/Resetting\s+progress erases most of it/);
+    expect(html).toMatch(/the note that the Full Flight offer\s+was\s+shown/);
+    // Crash reports are listed wherever the page says what leaves the phone.
+    expect(html).toMatch(/Google may collect crash\s+reports\s+from the phone/);
     // Play User Data: secure data handling, claiming only what was checked.
     expect(html).toMatch(/<h2[^>]*>How data is protected<\/h2>/);
     expect(html).toMatch(/runs no server and keeps no\s+database of players/);
@@ -232,12 +239,21 @@ describe('build output', () => {
     expect(html).toMatch(/refuse any further collection or\s+use/);
     expect(html).toMatch(/ask what the developer holds about your child, and see it/);
     expect(html).toMatch(/checked\s+that you are the parent/);
+    // Anyone holding the phone can see an order number, so the check asks for the receipt email
+    // from the paying account, and no longer claims "only the buyer has" it.
+    expect(html).toMatch(
+      /forward Google(?:’|&rsquo;)s receipt\s+email\s+for it from the Google account that paid/,
+    );
+    expect(html).not.toMatch(/which only the buyer\s+has/);
     expect(html).not.toMatch(/will keep nothing more about your\s+child/);
     expect(html).toMatch(/Google Play still shows the\s+developer that order/);
     // GDPR Art 13: controller, rights, transfers and the right to complain.
     expect(html).toMatch(/<h2[^>]*>If you are in the UK or the EU<\/h2>/);
     expect(html).toMatch(/is the controller of the personal data the developer holds/);
-    expect(html).toMatch(/Google is the controller of its own records/);
+    // "They are used only to answer you" must not read as Google's records.
+    expect(html).toMatch(/The developer uses them only to answer you/);
+    expect(html).toMatch(/Google\s+is the controller of the records it keeps for itself/);
+    expect(html).not.toMatch(/its own records\.\s+They are used only/);
     expect(html).toMatch(/country\s+will be added here with the postal address/);
     expect(html).toMatch(/to restrict or object to its\s+use/);
     expect(html).toMatch(/may also\s+store your email outside the UK and the EU/);
