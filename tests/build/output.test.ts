@@ -185,7 +185,8 @@ describe('build output', () => {
     expect(html).toMatch(/Through the Play Console, Google gives the\s+developer/);
     expect(html).toMatch(/asks Android for four permissions, and no others/);
     for (const p of ['VIBRATE', 'com.android.vending.BILLING', 'INTERNET', 'ACCESS_NETWORK_STATE'])
-      expect(html).toContain(`<code>${p}</code>`);
+      // Astro adds scoping attributes to the tag, so match any attributes.
+      expect(html).toMatch(new RegExp(`<code[^>]*>${p.replace(/\./g, '\\.')}</code>`));
     expect(html).toMatch(/typing the\s+number on an on-screen keypad/);
     expect(html).toMatch(
       /6(?:–|&ndash;)8, 9(?:–|&ndash;)12, 13(?:–|&ndash;)15 and 16(?:–|&ndash;)17/,
