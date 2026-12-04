@@ -117,7 +117,12 @@ describe('build output', () => {
     // font, image, frame, or preload. Plain links out are fine.
     const html = read('work/byrdman/privacy/index.html');
     expect(read('work/byrdman/index.html')).toContain('href="/work/byrdman/privacy/"');
-    expect(html).toContain('Draft, pending legal review');
+    // Final since 4 December 2026 (owner sign-off after /privacy-policy-review): no draft note.
+    expect(html).not.toMatch(/\bdraft\b/i);
+    expect(html).not.toMatch(/pending\s+legal\s+review|under\s+legal\s+review/i);
+    expect(html).not.toMatch(/class="draft/);
+    expect(html).toMatch(/<p[^>]*>Effective date: 4 December 2026<\/p>/);
+    expect(html).not.toMatch(/to\s+be\s+set\s+at\s+launch/);
     expect(html).toContain('href="mailto:byrdman.support@gmail.com"');
     expect(html).toContain('href="https://policies.google.com/privacy"');
     const crossOrigin = (url: string) =>
@@ -205,9 +210,14 @@ describe('build output', () => {
     // /privacy-policy-review (byrdman), run on 2026-12-03. Each pin is one finding's fix.
     const html = read('work/byrdman/privacy/index.html');
     const apos = '(?:’|&rsquo;)';
-    // COPPA 312.4(d)(1) lists a phone number too; the owner chose not to publish one
-    // (2026-12-03), so that is a question for counsel (byrdman #128). The address placeholder stays.
-    expect(html).toMatch(/A\s+postal\s+address\s+will\s+be\s+added\s+here/);
+    // COPPA 312.4(d)(1) lists a phone number and an address too; the owner chose email only (no
+    // phone, 2026-12-03; no postal address, 2026-12-04), so both are questions for counsel
+    // (byrdman #128). No promise of an address either.
+    expect(html).not.toMatch(/postal\s+address/i);
+    expect(html).not.toMatch(/will\s+be\s+added\s+here/i);
+    expect(html).toMatch(
+      /Email\s+is\s+the\s+way\s+to\s+reach\s+the\s+developer,\s+who\s+answers\s+every\s+question\s+from\s+parents/,
+    );
     // "phone" alone means the child's device all over the page, so ban only contact forms of it.
     expect(html).not.toMatch(/(?:tele)?phone(?:\s|&nbsp;| )+number|\btel:|call\s+us/i);
     // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
@@ -225,7 +235,7 @@ describe('build output', () => {
     expect(html).toMatch(/not erased by uninstalling\.\s+Resetting replaces it the\s+next time/);
     expect(html).not.toMatch(/not erased by uninstalling or\s+resetting/);
     expect(html).toMatch(/Resetting\s+progress erases most of it/);
-    expect(html).toMatch(/the note that the Full Flight offer\s+was\s+shown/);
+    expect(html).toMatch(/the\s+note\s+that\s+the\s+Full\s+Flight\s+offer\s+was\s+shown/);
     // Crash reports are listed wherever the page says what leaves the phone.
     expect(html).toMatch(/Google may collect crash\s+reports\s+from the phone/);
     // Play User Data: secure data handling, claiming only what was checked.
@@ -262,7 +272,11 @@ describe('build output', () => {
     expect(html).toMatch(/The developer uses them only to answer you/);
     expect(html).toMatch(/Google\s+is the controller of the records it keeps for itself/);
     expect(html).not.toMatch(/its own records\.\s+They are used only/);
-    expect(html).toMatch(/country\s+will be added here with the postal address/);
+    expect(html).not.toMatch(/country\s+will\s+be\s+added/);
+    expect(html).toMatch(
+      /The\s+developer\s+may\s+read\s+an\s+email\s+you\s+send,\s+and\s+see\s+the\s+order\s+records/,
+    );
+    expect(html).toContain('href="https://policies.google.com/privacy/frameworks"');
     expect(html).toMatch(/to restrict or object to its\s+use/);
     expect(html).toMatch(/may also\s+store your email outside the UK and the EU/);
     expect(html).toContain('href="https://ico.org.uk/make-a-complaint/"');
@@ -279,6 +293,31 @@ describe('build output', () => {
     expect(html).toMatch(/Byrdman never asks your name or who you are/);
     expect(html).toMatch(new RegExp(`the game asks a\\s+grown-up${apos}s\\s+question first`));
     expect(html).not.toMatch(/a grown-up has to\s+help/);
+  });
+
+  it('matches the facts of byrdman origin/main 8acf837 (review of 2026-12-04)', () => {
+    const html = read('work/byrdman/privacy/index.html');
+    const apos = '(?:’|&rsquo;)';
+    // Save version 16 (#246, #283): the run on hold is saved, and reset erases it (Progress.clear).
+    expect(html).toMatch(
+      /a\s+stage\s+you\s+left\s+part-way\s+\(so\s+you\s+can\s+play\s+on\s+from\s+its\s+last\s+checkpoint\)/,
+    );
+    expect(html).toMatch(
+      /upgrades,\s+feathers,\s+records,\s+a\s+stage\s+left\s+part-way\s+and\s+best-run\s+ghosts/,
+    );
+    expect(html).toMatch(/power-up\s+upgrades,\s+hidden\s+feathers/);
+    // The grown-up check also keeps the question it is asking (#263, grown_up_check.xml).
+    expect(html).toMatch(
+      new RegExp(`grown-up\\s+check${apos}s\\s+state:\\s+the\\s+question\\s+it\\s+is\\s+asking`),
+    );
+    // Reset keeps the once-only offer flag (bossPaywallShown, outside Progress): pinned above.
+    // Owner facts, 2026-12-04: Play's merchant name, and automatic protection off.
+    expect(html).toMatch(
+      new RegExp(
+        `The\\s+seller\\s+named\\s+on\\s+Google\\s+Play${apos}s\\s+receipt\\s+is\\s+Jayson\\s+Petersen`,
+      ),
+    );
+    expect(html).toMatch(new RegExp(`is\\s+turned\\s+off\\s+for\\s+Byrdman${apos}s\\s+releases`));
   });
 
   it('emits the feed and sitemap', () => {
