@@ -185,7 +185,7 @@ describe('build output', () => {
     // safety purposes; the Play Console's order and crash records are disclosed; and the facts
     // parents rely on are pinned.
     expect(html).toMatch(/no\s+analytics of its own/);
-    expect(html).toMatch(/Google Play(?:’|&rsquo;)s record of a Full Flight order/);
+    expect(html).toMatch(/Google\s+Play(?:’|&rsquo;)s\s+record\s+of\s+a\s+Full\s+Flight\s+order/);
     expect(html).toMatch(/Analytics(?:&rdquo;|”) here is\s+Google(?:’|&rsquo;)s own/);
     expect(html).toMatch(/Through the Play Console, Google gives the\s+developer/);
     expect(html).toMatch(/asks Android for four permissions, and no others/);
@@ -216,8 +216,10 @@ describe('build output', () => {
     expect(html).not.toMatch(/postal\s+address/i);
     expect(html).not.toMatch(/will\s+be\s+added\s+here/i);
     expect(html).toMatch(
-      /Email\s+is\s+the\s+way\s+to\s+reach\s+the\s+developer,\s+who\s+answers\s+every\s+question\s+from\s+parents/,
+      /Email\s+is\s+how\s+to\s+reach\s+the\s+developer\s+about\s+this\s+policy\.\s+The\s+developer\s+responds\s+to\s+every\s+inquiry\s+from\s+parents/,
     );
+    // Review of #89: respond, as 312.4(d)(1) says, not a promise to answer; not "the" only way.
+    expect(html).not.toMatch(/answers\s+every\s+question|Email\s+is\s+the\s+way/);
     // "phone" alone means the child's device all over the page, so ban only contact forms of it.
     expect(html).not.toMatch(/(?:tele)?phone(?:\s|&nbsp;| )+number|\btel:|call\s+us/i);
     // COPPA 312.4(d)(2) and 312.10, Play User Data: a findable retention policy with timeframes.
@@ -277,6 +279,11 @@ describe('build output', () => {
       /The\s+developer\s+may\s+read\s+an\s+email\s+you\s+send,\s+and\s+see\s+the\s+order\s+records/,
     );
     expect(html).toContain('href="https://policies.google.com/privacy/frameworks"');
+    // Review of #89: Google's safeguards in Google's own scope and terms.
+    expect(html).toMatch(
+      /for\s+transfers\s+out\s+of\s+the\s+EEA,\s+the\s+UK\s+and\s+Switzerland\s+it\s+relies\s+on\s+adequacy\s+decisions,\s+the\s+EU-U\.S\.\s+Data\s+Privacy\s+Framework\s+and\s+its\s+UK\s+Extension,\s+and\s+standard\s+contractual\s+clauses\s+where\s+required/,
+    );
+    expect(html).not.toMatch(/clauses\s+for\s+such\s+transfers/);
     expect(html).toMatch(/to restrict or object to its\s+use/);
     expect(html).toMatch(/may also\s+store your email outside the UK and the EU/);
     expect(html).toContain('href="https://ico.org.uk/make-a-complaint/"');
@@ -306,6 +313,22 @@ describe('build output', () => {
       /upgrades,\s+feathers,\s+records,\s+a\s+stage\s+left\s+part-way\s+and\s+best-run\s+ghosts/,
     );
     expect(html).toMatch(/power-up\s+upgrades,\s+hidden\s+feathers/);
+    // Review of #89: grown_up_check.xml (question and wait) is outside backup and outside reset,
+    // so backup and retention both name the whole state, not just the wait.
+    expect(html).toMatch(
+      new RegExp(
+        `except\\s+the\\s+Full\\s+Flight\\s+note\\s+and\\s+the\\s+grown-up\\s+check${apos}s\\s+state\\)`,
+      ),
+    );
+    expect(html).toMatch(
+      new RegExp(
+        `Flight\\s+note\\s+and\\s+the\\s+grown-up\\s+check${apos}s\\s+state\\s+stay\\s+until`,
+      ),
+    );
+    expect(html).not.toMatch(new RegExp(`grown-up\\s+check${apos}s\\s+wait(?:\\)|\\s+stay)`));
+    // Review of #89: Family Link and purchase approval are Google's, attributed with a link.
+    expect(html).toContain('href="https://support.google.com/googleplay/answer/7039872"');
+    expect(html).not.toMatch(/Family\s+Link\s+approval\s+if\s+you\s+use\s+it,\s+still\s+apply/);
     // The grown-up check also keeps the question it is asking (#263, grown_up_check.xml).
     expect(html).toMatch(
       new RegExp(`grown-up\\s+check${apos}s\\s+state:\\s+the\\s+question\\s+it\\s+is\\s+asking`),
