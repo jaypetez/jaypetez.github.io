@@ -10,9 +10,13 @@ import '../../../styles/prose.css';
  * the fields the Billing diagnostics carry), android-game/PUBLISHING.md, and
  * the backup rules in app/src/main/res/xml/. Keep
  * the two in step: a change to what the app sends changes this page first.
+ * So does a change to what it sells: the page describes Full Flight only, and
+ * putting the dormant Supporter Pack on sale (billing/SupporterPack.kt,
+ * ON_SALE = false for 1.0) changes this page first too.
  *
- * A draft until the owner's legal review signs it off; the note at the top
- * comes out then, and the effective date goes in.
+ * Final since 4 December 2026 (signed off by the owner after the
+ * /privacy-policy-review of that day). Open legal questions are on byrdman #128;
+ * a change to the page after launch sets a new effective date.
  *
  * Left out of site search on purpose (no data-pagefind-body): readers arrive
  * from the game and its listing, and search is for the writing and the work.
@@ -32,11 +36,7 @@ const GITHUB_PRIVACY =
       <a href="/work/byrdman/">Byrdman</a>
     </p>
     <h1>Byrdman privacy policy</h1>
-    <p class="draft" role="note">
-      <strong>Draft, pending legal review.</strong> This text is not final yet and may change before
-      the game is released.
-    </p>
-    <p class="effective label">Effective date: to be set at launch (draft of 2 December 2026)</p>
+    <p class="effective label">Effective date: 4 December 2026</p>
 
     <p class="lede serif">
       Byrdman is a platform game for Android phones and tablets. It has no accounts, no ads and no
@@ -80,18 +80,20 @@ const GITHUB_PRIVACY =
 
     <h2>What stays on the phone</h2>
     <p>
-      Byrdman saves the game on the phone: your stars, coins, goals, birds and outfits, your daily,
-      remix and event records, your Endless best, your settings, whether the game has already shown
-      its Full Flight offer, and recordings of your best runs (the &ldquo;ghosts&rdquo; you can
-      race). Separately, it keeps a note of whether Full Flight was bought, and how long to wait
-      after three wrong answers to the grown-up check. All of this is stored on the phone, and kept
-      there until the game is uninstalled; resetting progress erases most of it (see Deleting data
-      below). The developer never receives any of it.
+      Byrdman saves the game on the phone: your stars, coins, goals, birds and outfits, power-up
+      upgrades, hidden feathers, your daily, remix, bonus-stage and event records, your Endless
+      best, your settings, whether the game has already shown its Full Flight offer, a stage you
+      left part-way (so you can play on from its last checkpoint), and recordings of your best runs
+      (the &ldquo;ghosts&rdquo; you can race). Separately, it keeps a note of whether Full Flight
+      was bought, and the grown-up check&rsquo;s state: the question it is asking, and how long to
+      wait after three wrong answers. All of this is stored on the phone, and kept there until the
+      game is uninstalled; resetting progress erases most of it (see Deleting data below). The
+      developer never receives any of it.
     </p>
     <p>
       If the phone uses Android&rsquo;s own backup, which Google runs for your Google account,
       Android can copy the whole game save (everything listed above except the Full Flight note and
-      the grown-up check&rsquo;s wait) and the best-run ghosts to that backup, and move them to a
+      the grown-up check&rsquo;s state) and the best-run ghosts to that backup, and move them to a
       new phone. The Full Flight note is left out on purpose: on a new phone the purchase is checked
       again with Google Play instead. Android&rsquo;s backup is part of the phone and your Google
       account, not something Byrdman runs, and the developer cannot see it.
@@ -106,7 +108,8 @@ const GITHUB_PRIVACY =
       Play&rsquo;s record of the purchase and checks it on the phone to unlock Full Flight. The only
       part of that record that leaves the phone is Google&rsquo;s purchase token, which goes back to
       Google Play to confirm the purchase. Byrdman adds no account or player id of its own to a
-      purchase; Google Play knows which Google account paid, as with any Play purchase.
+      purchase; Google Play knows which Google account paid, as with any Play purchase. The seller
+      named on Google Play&rsquo;s receipt is Jayson Petersen, the developer.
     </p>
     <p>
       Google Play&rsquo;s own terms and privacy policy cover the payment itself. Google says that
@@ -198,7 +201,9 @@ const GITHUB_PRIVACY =
     </dl>
     <p>
       Byrdman does not ask for location, the camera, the microphone, contacts or files, and it does
-      not use the advertising id.
+      not use the advertising id. Google Play&rsquo;s optional &ldquo;automatic protection&rdquo;,
+      which would add Google&rsquo;s own install check to the game, is turned off for
+      Byrdman&rsquo;s releases.
     </p>
 
     <h2>Children</h2>
@@ -217,8 +222,10 @@ const GITHUB_PRIVACY =
       Buying Full Flight, erasing progress, and opening a link out of the game, such as this page,
       all need a grown-up check first: a sum or a times-table question, answered by typing the
       number on an on-screen keypad. A wrong answer goes back and does nothing; three in a row make
-      the keypad wait at least 30 seconds. For a purchase, Google Play&rsquo;s own sign-in, and
-      Family Link approval if you use it, still apply after the check.
+      the keypad wait at least 30 seconds. After the check, a purchase still goes through Google
+      Play&rsquo;s own steps. Google&rsquo;s page on
+      <a href="https://support.google.com/googleplay/answer/7039872">purchase approvals</a> says a
+      parent can require approval for purchases, including for a child supervised with Family Link.
     </p>
 
     <h2>Who receives data</h2>
@@ -259,14 +266,13 @@ const GITHUB_PRIVACY =
       <li>
         <strong>On the phone:</strong> the game save stays until the game is uninstalled. Resetting
         progress erases most of it; settings, whether the Full Flight offer has been shown, the Full
-        Flight note and the grown-up check&rsquo;s wait stay until the game is uninstalled.
+        Flight note and the grown-up check&rsquo;s state stay until the game is uninstalled.
       </li>
       <li>
         <strong>An email you send:</strong> kept only to answer your question. When you ask, and
         otherwise within 30 days of the last message about it, the developer deletes it and the
         replies to it from the support mailbox, its bin included. Google, which runs the mailbox,
-        then removes it from its own systems on its own schedule. (This period is part of the draft
-        under legal review.)
+        then removes it from its own systems on its own schedule.
       </li>
       <li>
         <strong>Google Play&rsquo;s order records and crash reports:</strong> kept by Google in the
@@ -323,9 +329,9 @@ const GITHUB_PRIVACY =
       </li>
       <li>
         <strong>Settings &gt; Game &gt; Reset progress</strong> erases stars, coins, goals, birds,
-        outfits, records and best-run ghosts, after the grown-up check. It keeps your settings (the
-        tutorial plays again), the note that the Full Flight offer was shown, and the Full Flight
-        purchase, which stays with Google Play.
+        outfits, upgrades, feathers, records, a stage left part-way and best-run ghosts, after the
+        grown-up check. It keeps your settings (the tutorial plays again), the note that the Full
+        Flight offer was shown, and the Full Flight purchase, which stays with Google Play.
       </li>
       <li>
         A copy in Android&rsquo;s backup is not erased by uninstalling. Resetting replaces it the
@@ -346,17 +352,18 @@ const GITHUB_PRIVACY =
       The developer uses them only to answer you and to handle orders, refunds and crashes. Google
       is the controller of the records it keeps for itself. The developer relies on its legitimate
       interest in answering the people who write to it and in running its sales, and, for an order,
-      on the purchase itself (this wording is part of the draft under legal review). Nothing is used
-      for automated decisions or profiling, and you never have to give the developer any data to
-      play.
+      on the purchase itself. Nothing is used for automated decisions or profiling, and you never
+      have to give the developer any data to play.
     </p>
     <p>
       You have the right to access, correct or delete your data, to restrict or object to its use,
-      and to receive a copy of it; email the address under Contact. The developer&rsquo;s country
-      will be added here with the postal address; if it is outside the UK and the EU, an email you
-      send and the order records are handled there. Google, which runs the support mailbox, may also
-      store your email outside the UK and the EU (the safeguards for this are part of the draft
-      under legal review). You can also complain to a data protection authority: in the UK, the
+      and to receive a copy of it; email the address under Contact. The developer may read an email
+      you send, and see the order records, from outside the UK and the EU. Google, which runs the
+      support mailbox, may also store your email outside the UK and the EU. Google says, on its
+      <a href="https://policies.google.com/privacy/frameworks">data transfer frameworks</a> page,
+      that for transfers out of the EEA, the UK and Switzerland it relies on adequacy decisions, the
+      EU-U.S. and Swiss-U.S. Data Privacy Frameworks and the UK Extension, and standard contractual
+      clauses where required. You can also complain to a data protection authority: in the UK, the
       <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&rsquo;s Office</a>; in
       the EU, the authority where you live.
     </p>
@@ -365,8 +372,9 @@ const GITHUB_PRIVACY =
     <p>
       Byrdman is made by Jayson Petersen, an independent developer and the author of this site.
       Parents with a question about this policy or about their child&rsquo;s use of the game can
-      email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. A postal address will be added here before
-      the game&rsquo;s public release.
+      email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Email is how to reach the developer about
+      this policy. The developer responds to every inquiry from parents about this policy and about
+      children&rsquo;s information.
     </p>
     <p>
       The game itself sends the developer nothing. Through the Play Console, Google gives the
@@ -404,17 +412,8 @@ const GITHUB_PRIVACY =
     margin-bottom: var(--space-2);
   }
 
-  /* The draft marker is the first thing a reader sees after the title, so it
-     can't be mistaken for the final text. A ruled box, not a coloured one: the
-     token set has no warning colour, and the words carry it. */
-  .draft {
-    margin-top: var(--space-3);
-    padding: var(--space-2);
-    border: 2px solid var(--color-fg);
-  }
-
   .effective {
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
     color: var(--color-muted);
   }
 
