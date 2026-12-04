@@ -281,7 +281,7 @@ describe('build output', () => {
     expect(html).toContain('href="https://policies.google.com/privacy/frameworks"');
     // Review of #89: Google's safeguards in Google's own scope and terms.
     expect(html).toMatch(
-      /for\s+transfers\s+out\s+of\s+the\s+EEA,\s+the\s+UK\s+and\s+Switzerland\s+it\s+relies\s+on\s+adequacy\s+decisions,\s+the\s+EU-U\.S\.\s+Data\s+Privacy\s+Framework\s+and\s+its\s+UK\s+Extension,\s+and\s+standard\s+contractual\s+clauses\s+where\s+required/,
+      /for\s+transfers\s+out\s+of\s+the\s+EEA,\s+the\s+UK\s+and\s+Switzerland\s+it\s+relies\s+on\s+adequacy\s+decisions,\s+the\s+EU-U\.S\.\s+and\s+Swiss-U\.S\.\s+Data\s+Privacy\s+Frameworks\s+and\s+the\s+UK\s+Extension,\s+and\s+standard\s+contractual\s+clauses\s+where\s+required/,
     );
     expect(html).not.toMatch(/clauses\s+for\s+such\s+transfers/);
     expect(html).toMatch(/to restrict or object to its\s+use/);
