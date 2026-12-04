@@ -191,7 +191,12 @@ describe('build output', () => {
     expect(html).toMatch(
       /6(?:–|&ndash;)8, 9(?:–|&ndash;)12, 13(?:–|&ndash;)15 and 16(?:–|&ndash;)17/,
     );
-    expect(html).toMatch(/unlocks Worlds 3 to 10/);
+    // Byrdman #277: World 3's first stage is free, so Full Flight unlocks the rest of it.
+    expect(html).toMatch(
+      /unlocks\s+the\s+rest\s+of\s+World\s+3,\s+Worlds\s+4\s+to\s+10,\s+the\s+ending\s+and\s+remix/,
+    );
+    expect(html).toMatch(/Worlds\s+1\s+and\s+2,\s+the\s+first\s+stage\s+of\s+World\s+3,/);
+    expect(html).not.toMatch(/unlocks\s+Worlds\s+3\s+to\s+10/);
     expect(html).toMatch(/If you(?:’|&rsquo;|&#8217;)re a kid:/);
     expect(html).toContain('href="https://support.google.com/googleplay/answer/2479637"');
   });
