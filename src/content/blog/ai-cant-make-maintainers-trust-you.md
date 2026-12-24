@@ -1,159 +1,153 @@
 ---
 title: "AI can read the codebase for you. It can't make them trust you."
-description: 'Big open source projects were hard to join because the code was huge. AI fixes that part. What is left is earning the time of the people who run them.'
+description: 'AI tools make it much easier to join an old open source project. I started by fixing typos on six lines. Here is what maintainers still need.'
 pubDate: 2026-12-23
 tags: ['open-source', 'ai', 'agents', 'careers']
 ---
 
 My first contribution to [Tvheadend](https://github.com/tvheadend/tvheadend)
-changed six lines, and all six were spelling and grammar. Tvheadend is the
-server that handles live TV and recordings in my house. It is written in C,
-it has been on GitHub since 2010, and around 380 people have put more than
-12,000 commits into it. I fixed some typos in the help pages.
+was fixing typos. Tvheadend is the server that handles live TV and
+recordings at my house. It's written in C, it's been on GitHub since 2010,
+and around 380 people have put more than 12,000 commits into it. I changed
+six lines in the help pages.
 
-I picked something that small on purpose. I wanted to find out how the
-project works before I asked it for anything: how it builds, what the rules
-are, who looks at a change from someone they've never heard of. [The pull
-request](https://github.com/tvheadend/tvheadend/pull/2544), which is what
-you call a proposed change on GitHub, was approved and merged in just under
-three hours.
+I went small on purpose, because I wanted to see how the project works
+before asking anyone for anything. How do you build it? What are the rules?
+Who looks at a change from somebody they've never heard of? [My pull
+request](https://github.com/tvheadend/tvheadend/pull/2544) (a proposed
+change, if you don't use GitHub) was approved and merged in just under three
+hours.
 
-For years I didn't try this with any big project, and my reasons were
-ordinary. The codebases were too large, they were in languages I didn't
-know, and I didn't have the evenings. AI tools have mostly removed all
-three. They haven't removed the fourth thing, which I couldn't see from
-outside: somebody who has looked after this code for years has to decide
-that your change is worth their time. I now think that is the whole job of a
-new contributor, and that most of what AI saves you should be spent on it.
+I'd never tried this with a big project before. There was too much code, it
+was usually in a language I didn't know, and I didn't have the time. AI
+tools have mostly fixed those problems for me. What they can't do is get a
+maintainer to care. Someone who has looked after a project for years still
+has to decide that a change from a stranger is worth reading, and I think a
+new contributor should spend most of the time AI saves them on making that
+an easy decision.
 
 ## Ask it why the code is like that
 
-The obvious way to use an agent on an unfamiliar project is to have it write
-a fix. Start by having it read. A project with fifteen years behind it is
-mostly decisions, and the reasons are scattered through commit messages,
-closed issues, and arguments that ended in 2014. No newcomer reads all of
-that. An agent will, and it doesn't mind the question being stupid.
+It's tempting to point an agent at a project and tell it to fix something.
+I'd have it explain the project first. In code this old, a lot of what looks
+strange was done for a reason, and the reason is probably in a commit
+message or a closed issue that you'd never find by yourself. An agent can
+dig through all of that, and you can ask it things you'd be embarrassed to
+ask a maintainer.
 
-So ask the stupid ones. What happens between pressing play and seeing a
-picture? Which files would a change to this touch? Has anyone tried this
-before, and why was it turned down? Then have it build the thing on your
-machine, which on an old project can eat the weekend you had set aside.
+What happens between pressing play and seeing a picture? Which files would
+this change touch? Has somebody already tried it, and why was it turned
+down? Once you have a rough idea, get it to help you build the project on
+your own machine. You can't test anything until that works.
 
-The other thing to read first is the rulebook, because it may be about you.
-Tvheadend added [a file called
-AGENTS.md](https://github.com/tvheadend/tvheadend/blob/master/AGENTS.md) in
-November, written for AI agents and the people driving them. It asks for the
-smallest change that solves the problem. It says to leave unrelated bugs
-alone. It wants a human's name on every commit, no credit line for a model,
-and a sentence in the pull request saying what the agent was used for. One
-line in it has stayed with me:
+Then read the rules, because there may be some about AI. Tvheadend added [an
+AGENTS.md
+file](https://github.com/tvheadend/tvheadend/blob/master/AGENTS.md) in
+November for people working the way I do. It wants the smallest change that
+solves the problem, with no unrelated fixes thrown in. Commits go under a
+human's name, and you say in the pull request what you used the agent for.
+It also says this:
 
 > Generated code is not free simply because it is easy to produce.
 
-My coding tool adds a credit line to commits by default. Tvheadend forbids
-it. That takes a minute to get right, and getting it wrong tells the first
-person who looks that you didn't read the page they wrote for you.
+Claude Code adds itself as a co-author on commits by default, and Tvheadend
+doesn't allow that. It's an easy thing to turn off, but you'd only know to
+do it if you had read the file.
 
-## The reports did more than the code
+## My bug reports did more than my code
 
-The project where I've done more is
+I've done more on
 [headentclient](https://github.com/MikrotikExe/headentclient), an Android
-app for watching Tvheadend. It's the opposite kind of project: six months
-old, with a handful of contributors. I use it at home, so I notice when it
+app for watching Tvheadend. It's a much younger project, about six months
+old with a handful of contributors. I use it at home, so I notice when it
 misbehaves.
 
-One of those bugs was a black picture. It went dark when I shrank the player
-into a corner of my phone, and stayed dark when I went back to full screen.
+For example, the picture went black on my phone when I switched to
+picture-in-picture, and it was still black when I went back to full screen.
 I had Claude Code trace it. Android was destroying the surface the video is
-drawn on, and nothing reconnected the player to the new one. [The
-fix](https://github.com/MikrotikExe/headentclient/pull/76) was 36 lines, and
-with a test build on my phone the black picture was gone.
+drawn on, and nothing was attaching the player to the new one. [The
+fix](https://github.com/MikrotikExe/headentclient/pull/76) was 36 lines. I
+put a test build on my phone and the picture came back.
 
-I should be plain about the split of work there. I found problems by using
-the app, I tested on real hardware, and I steered. Claude did most of the
-tracing and most of the typing. It also got things wrong. At least one fix
-looked right, read well, and failed when I tried it, and the only reason a
-maintainer never saw it is that I ran it first.
+Claude did most of the tracing and typing on these. I found problems by
+using the app, decided what to go after, and tested on my own devices. The
+testing mattered, because at least one of its fixes looked fine and then
+didn't work when I tried it. If I'd sent it straight in, the maintainer
+would have been the one to find out.
 
-That's why the most useful paragraph in the black-picture pull request is
-the one listing what I didn't know. It says I hadn't tested on a TV box, and
-that I couldn't explain why my phone lost the surface when the emulator
-didn't. On two earlier changes I had written that I hadn't run them on a
-device at all. The maintainer merged them, and said they would check on a TV
-box and a phone. They could make that call because they knew exactly what
-was missing.
+I haven't tested everything, though, and when I haven't, the pull request
+says so. The one for the black picture says I never tried it on a TV box,
+and that I don't know why my phone loses the surface when the emulator
+doesn't. Two earlier ones say I hadn't run them on a device at all. The
+maintainer merged those anyway and said they'd check on a TV box themselves.
+I doubt that would have gone as well if they'd discovered it later.
 
-Five of my changes have gone in. The twenty other bug reports I filed have
-probably done more good. Each one described what goes wrong and where in the
-code it happens, and the maintainer answered every one with a fix they wrote
-themselves, some along the lines I'd suggested and some not. In [one
-case](https://github.com/MikrotikExe/headentclient/issues/65) they turned
-down one obvious repair because it would break people whose account allows a
-single connection. I'd never have known to think about that. If you can't
-write code, this is your way in: a precise report from someone who uses the
-thing every day is a real contribution, and an agent can help you get from
-"it goes black sometimes" to steps that somebody else can follow.
+Five of my changes have been merged, but I think the twenty other bugs I
+reported were more useful. Each report said what goes wrong and where in the
+code it happens, and the maintainer wrote a fix for every one. Sometimes
+they did what I'd suggested. Sometimes they knew better: for [one of
+them](https://github.com/MikrotikExe/headentclient/issues/65) they ruled out
+opening a second connection to the server, because some accounts are only
+allowed one.
+
+You don't have to be a programmer to do that part. If you use the software
+every day, you already know what's broken, and an agent can help you turn
+"it goes black sometimes" into steps that somebody else can follow.
 
 ## The same tools are burying maintainers
 
-There is a good argument that posts like this one make things worse.
+You could fairly say that posts like this one are making things worse.
 
-The curl project paid people for security reports for almost seven years.
-Before 2025, more than 15% of them turned out to be real. In 2025 that fell
-below 5%, and in January Daniel Stenberg [shut the bounty
-down](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/),
-writing that the slop takes "a serious mental toll to manage and sometimes
-also a long time to debunk." A month later GitHub [let projects turn off
-pull requests
-entirely](https://github.com/orgs/community/discussions/187038). Its
-[explanation](https://github.blog/open-source/maintainers/welcome-to-the-eternal-september-of-open-source-heres-what-we-plan-to-do-for-maintainers/)
-was that open source had always been protected by "a natural, if imperfect
-filter: friction." Contributing used to be annoying enough that most people
-who did it cared. I'm describing how to remove the annoyance.
+The curl project paid for security reports for almost seven years. More than
+15% of them used to be real. In 2025 it dropped below 5%, and in January
+Daniel Stenberg, who runs curl, [ended the
+program](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/).
+He wrote that the AI slop takes "a serious mental toll to manage and
+sometimes also a long time to debunk." In February GitHub [started letting
+projects turn off pull requests
+completely](https://github.com/orgs/community/discussions/187038). [Its
+explanation](https://github.blog/open-source/maintainers/welcome-to-the-eternal-september-of-open-source-heres-what-we-plan-to-do-for-maintainers/)
+was that open source had been protected by "a natural, if imperfect filter:
+friction." Contributing used to be a hassle, so you mostly heard from people
+who cared. I'm telling you how to skip the hassle.
 
-The same Stenberg had [written three months
-earlier](https://daniel.haxx.se/blog/2025/10/10/a-new-breed-of-analyzers/)
-about a researcher, Joshua Rogers, who sent curl a huge list of possible
-bugs found mostly with an AI analyzer. About 50 fixes came out of the first
-list alone. Stenberg was amazed by the quality. So the tool can't be what
-separates the two piles. As far as I can tell, what separates them is
-whether a person stood behind the report before it was sent.
+But a few months before he ended the bounty, Stenberg [wrote about a
+researcher named Joshua
+Rogers](https://daniel.haxx.se/blog/2025/10/10/a-new-breed-of-analyzers/),
+who had sent curl a huge list of possible bugs, mostly found with an AI
+analyzer. Stenberg was impressed, and about 50 fixes came out of the first
+list. So AI reports can be good. I think it mostly comes down to whether
+anybody checked them before hitting send.
 
-I haven't been perfect at this either. Nine of my headentclient reports
-landed within about half a minute, and six more followed a few hours later.
-They were real bugs, and the maintainer was gracious about it, but that is
-still a stack of homework dropped on someone who didn't ask for it. Next
-time I'd send the two worst and wait. Reading is the expensive part now, and
-I had made somebody else do it.
+I've been part of the problem too. I filed nine of those headentclient
+reports within about half a minute, and six more a few hours later. The bugs
+were real and the maintainer was nice about it, but that's a lot of reading
+to dump on one person. Next time I'll send the worst two and wait.
 
-## Why bother
+## Why I think it's worth it
 
-The selfish reason comes first, and it's a good one: the software I use at
-home got better in the specific ways that annoyed me. Nobody had to put it
-on a roadmap.
+Mostly, software I use at home got better. Things that annoyed me are fixed,
+and I didn't have to hope that somebody else would get around to them.
 
-The slower reason is that an old project is one of the few places where you
-can watch experienced people make decisions in public, for free, and then
-have them look at your work. I've argued before that [what's scarce now is
-knowing when code is wrong](/writing/knowing-when-its-wrong/). A maintainer
-explaining why your reasonable idea breaks something for somebody else is
-the best lesson in that I know of, and the record of it stays up with your
-name on it.
+You also learn a lot. I wrote in September that [the skill worth having now
+is knowing when code is wrong](/writing/knowing-when-its-wrong/), and an old
+project is a good place to practice. You can read years of experienced
+people explaining why they said no to things, and then they'll look at your
+work too. It's all public, so you can show it to someone later.
 
-I want to be careful about how much I'm claiming. I have one merged change
-in Tvheadend and it fixed typos. That's a foot in the door, and I can't tell
-you yet what the room is like. Next I want to fix an actual bug there, in C,
-with somebody who knows that code far better than I do reading every line.
-It might get turned down.
+I don't want to oversell my own record. I have one merged change in
+Tvheadend and it fixed typos. Next I want to fix a real bug there, in C, and
+it might get turned down.
 
-If you want to try it, pick something you already use. Read its rules, get
-it to build, and send the smallest true thing you can find. Say what you
-used AI for and what you didn't check. Then answer the replies yourself.
+If you want to try this, pick something you already use. Read the rules, get
+it to build, and fix something small. Say what you used AI for and what you
+didn't test. When somebody replies, write back yourself instead of pasting
+in whatever the agent says.
 
-My guess is that within a couple of years most big projects will limit what
-strangers can send, and a short history of small, honest, finished work will
-be what gets you past the limit. You can start on that history tonight. Six
-lines is enough.
+I expect a lot more big projects to limit what strangers can send over the
+next couple of years. I could be wrong about how many. But if it happens, a
+few small changes that already went in will probably help you more than a
+big one you're still waiting to send.
 
 ---
 
