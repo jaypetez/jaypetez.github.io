@@ -302,6 +302,25 @@ describe('build output', () => {
     expect(html).not.toMatch(/a grown-up has to\s+help/);
   });
 
+  it('covers iPhone and iPad, and the TestFlight test', () => {
+    // byrdman #35 and #38; the points are listed in byrdman docs/research/APP-STORE-LISTING.md.
+    const html = read('work/byrdman/privacy/index.html');
+    expect(html).toMatch(/<h2[^>]*id="iphone-and-ipad"[^>]*>On iPhone and iPad<\/h2>/);
+    expect(html).toContain('href="#iphone-and-ipad"');
+    expect(html).toMatch(/Android\s+phones\s+and\s+tablets,\s+and\s+for\s+iPhone\s+and\s+iPad/);
+    expect(html).toMatch(/Google\s+or\s+Apple\s+keeps\s+a\s+copy/);
+    expect(html).toMatch(/state\s+are\s+marked\s+to\s+be\s+left\s+out/);
+    expect(html).toMatch(/contains\s+no\s+billing\s+library\s+that\s+sends\s+reports/);
+    expect(html).toMatch(/uses\s+Ask\s+to\s+Buy/);
+    expect(html).toMatch(/Share\s+With\s+App\s+Developers/);
+    expect(html).toMatch(/test\s+is\s+for\s+adults\s+only/);
+    expect(html).toMatch(/Apple\s+says\s+it\s+keeps\s+feedback\s+for\s+one\s+year/);
+    expect(html).toMatch(/within\s+30\s+days\s+of\s+the\s+end\s+of\s+the\s+test/);
+    expect(html).toContain('href="https://www.apple.com/legal/privacy/data/en/test-flight/"');
+    expect(html).toContain('href="https://www.apple.com/legal/privacy/"');
+    expect(html).toMatch(/Kids\s+category,\s+for\s+ages\s+9(?:–|&ndash;)11/);
+  });
+
   it('matches the facts of byrdman origin/main 8acf837 (review of 2026-12-04)', () => {
     const html = read('work/byrdman/privacy/index.html');
     const apos = '(?:’|&rsquo;)';

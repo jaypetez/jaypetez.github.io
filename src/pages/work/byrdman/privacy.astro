@@ -23,13 +23,14 @@ import '../../../styles/prose.css';
  */
 const GOOGLE_PRIVACY = 'https://policies.google.com/privacy';
 const CONTACT = 'byrdman.support@gmail.com';
+const APPLE_PRIVACY = 'https://www.apple.com/legal/privacy/';
 const GITHUB_PRIVACY =
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 ---
 
 <BaseLayout
   title="Byrdman privacy policy"
-  description="What the Byrdman game for Android does with data: no accounts, no ads, no analytics of its own, and progress kept on the phone. Written for parents."
+  description="What the Byrdman game for Android, iPhone and iPad does with data: no accounts, no ads, no analytics of its own, and progress kept on the device. Written for parents."
 >
   <div class="wrap prose">
     <p class="label crumb">
@@ -39,9 +40,11 @@ const GITHUB_PRIVACY =
     <p class="effective label">Effective date: 4 December 2026</p>
 
     <p class="lede serif">
-      Byrdman is a platform game for Android phones and tablets. It has no accounts, no ads and no
-      analytics of its own, and the game itself sends the developer nothing. This page explains what
-      does leave the phone, and why.
+      Byrdman is a platform game for Android phones and tablets, and for iPhone and iPad. It has no
+      accounts, no ads and no analytics of its own, and the game itself sends the developer nothing.
+      This page explains what does leave the phone, and why. On iPhone and iPad, Apple takes
+      Google&rsquo;s place: see
+      <a href="#iphone-and-ipad">On iPhone and iPad</a>.
     </p>
     <div class="kids">
       <p>
@@ -50,7 +53,8 @@ const GITHUB_PRIVACY =
       <ul>
         <li>Byrdman never asks your name or who you are.</li>
         <li>
-          Your game is saved on your phone. If the phone&rsquo;s backup is on, Google keeps a copy.
+          Your game is saved on your phone. If the phone&rsquo;s backup is on, Google or Apple keeps
+          a copy.
         </li>
         <li>
           To buy something, erase your game or open a web page, the game asks a grown-up&rsquo;s
@@ -66,15 +70,15 @@ const GITHUB_PRIVACY =
       <li>There are no ads, and Byrdman adds no analytics or tracking tools of its own.</li>
       <li>Progress and settings are saved on the phone.</li>
       <li>
-        Purchases are handled by Google Play. Byrdman never sees payment details and adds no account
-        id of its own.
+        Purchases are handled by Google Play, or by Apple on iPhone and iPad. Byrdman never sees
+        payment details and adds no account id of its own.
       </li>
       <li>
-        Byrdman&rsquo;s own code opens no internet connection. Through Google&rsquo;s billing
-        library, which the game needs to sell its one-time unlock, the game sends a purchase&rsquo;s
-        token back to Google Play to confirm it, and the library sends diagnostic reports to Google.
-        Android&rsquo;s own backup, if it is on, is run by Google for your account, and Google may
-        collect crash reports and show them to the developer.
+        Byrdman&rsquo;s own code opens no internet connection. On Android, through Google&rsquo;s
+        billing library, which the game needs to sell its one-time unlock, the game sends a
+        purchase&rsquo;s token back to Google Play to confirm it, and the library sends diagnostic
+        reports to Google. Android&rsquo;s own backup, if it is on, is run by Google for your
+        account, and Google may collect crash reports and show them to the developer.
       </li>
     </ul>
 
@@ -206,17 +210,83 @@ const GITHUB_PRIVACY =
       Byrdman&rsquo;s releases.
     </p>
 
+    <h2 id="iphone-and-ipad">On iPhone and iPad</h2>
+    {/* Source: byrdman docs/research/APP-STORE-LISTING.md, "The privacy policy's iOS paragraph";
+         IosNoNetworkTest pins no network calls, no permission prompts and no packages. */}
+    <p>
+      The game is the same on iPhone and iPad, and it sends the developer nothing there either. It
+      is one app for both. The parts of this page about Google Play, the Google Play Billing Library
+      and Android&rsquo;s permissions are about the Android game. On iPhone and iPad:
+    </p>
+    <ul>
+      <li>
+        <strong>Saves and backup:</strong> the game keeps the same things on the device. If iCloud
+        Backup is on, or you move to a new device, Apple can copy the game save and the best-run
+        ghosts. The Full Flight note and the grown-up check&rsquo;s state are marked to be left out.
+        On a new device the purchase is checked again with the App Store.
+      </li>
+      <li>
+        <strong>Purchases:</strong> Apple handles the payment, and Byrdman never sees card numbers
+        or your Apple Account. The game asks the App Store on the device whether Full Flight was
+        bought. If your family uses Ask to Buy, a child&rsquo;s request goes to the family organizer
+        or a parent or guardian to approve. Refunds are asked for from Apple, at
+        <a href="https://support.apple.com/en-us/118223">Apple&rsquo;s refund page</a>, and the game
+        locks Full Flight again when the App Store says it was refunded.
+      </li>
+      <li>
+        <strong>No billing reports:</strong> buying uses StoreKit, which is part of Apple&rsquo;s
+        system. The game contains no billing library that sends reports, and no code from other
+        companies that collects data.
+      </li>
+      <li>
+        <strong>Permissions:</strong> the game asks for none.
+      </li>
+      <li>
+        <strong>Crash reports:</strong> Apple can show the developer crash reports and figures about
+        how apps are used, from people who chose to share them. Apple says you can turn this off
+        under Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements, with
+        <a href="https://www.apple.com/legal/privacy/data/en/app-analytics/">
+          Share With App Developers
+        </a>
+        .
+      </li>
+      <li>
+        <strong>Sales records:</strong> Apple keeps the record of each order and shows the developer
+        sales and refund reports. The developer cannot delete Apple&rsquo;s records.
+      </li>
+    </ul>
+    <h3>If you test the game with TestFlight</h3>
+    <p>
+      TestFlight is Apple&rsquo;s app for trying a game before it is released. Byrdman&rsquo;s test
+      is for adults only. Apple says it automatically collects testers&rsquo; crash logs and how
+      they use the test version, with details of the device, and shares them with the developer, and
+      that testers can&rsquo;t opt out. An email invitation also shows the developer your email
+      address and the name on the invitation. If you send feedback, it adds your screenshot and
+      comment and more details, such as your carrier, time zone and battery level.
+    </p>
+    <p>
+      The developer uses this only to run the test and fix the game, and does not pass it on. When
+      you ask, and otherwise within 30 days of the end of the test, the developer removes you from
+      the test and deletes any copies it made. To see what the developer holds, or have it deleted,
+      email the address under Contact. Apple says it keeps feedback for one year and may keep crash
+      logs and usage data until the bugs are fixed:
+      <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">
+        Apple&rsquo;s page on TestFlight and privacy
+      </a>
+      .
+    </p>
+
     <h2>Children</h2>
     <p>
       Byrdman is made for children and teenagers. On Google Play its target age groups are
       6&ndash;8, 9&ndash;12, 13&ndash;15 and 16&ndash;17, so its players include children under 13,
-      and it follows Google Play&rsquo;s Families policy. The game itself sends the developer no
-      data about children or anyone else. Google&rsquo;s billing library sends the diagnostics
-      described above, including the phone&rsquo;s IP address, to Google. What leaves the phone is
-      the same for every player: the Google Play Billing diagnostics and purchase token described
-      above, and Android&rsquo;s own backup if it is on. Separately, Google may collect crash
-      reports from the phone, under its own settings and policy, and show them to the developer in
-      the Play Console.
+      and it follows Google Play&rsquo;s Families policy. On the App Store it is in the Kids
+      category, for ages 9&ndash;11. The game itself sends the developer no data about children or
+      anyone else. Google&rsquo;s billing library sends the diagnostics described above, including
+      the phone&rsquo;s IP address, to Google. What leaves the phone is the same for every player.
+      On Android it is the Google Play Billing diagnostics and purchase token described above, and
+      Android&rsquo;s own backup if it is on. Separately, Google may collect crash reports from the
+      phone, under its own settings and policy, and show them to the developer in the Play Console.
     </p>
     <p>
       Buying Full Flight, erasing progress, and opening a link out of the game, such as this page,
@@ -247,6 +317,11 @@ const GITHUB_PRIVACY =
         described above.
       </li>
       <li>
+        <strong>Apple</strong>, on iPhone and iPad: the purchase and its records, the copy of the
+        game save in iCloud Backup if it is on, crash reports from people who share them, and what
+        TestFlight collects from testers.
+      </li>
+      <li>
         <strong>Google, as the email provider</strong> of the support address, which is a Gmail
         address: any email you send.
       </li>
@@ -257,7 +332,8 @@ const GITHUB_PRIVACY =
     </ul>
     <p>
       Each handles that data under its own privacy policy: the
-      <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a> and the
+      <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>, the
+      <a href={APPLE_PRIVACY}>Apple Privacy Policy</a> and the
       <a href={GITHUB_PRIVACY}>GitHub Privacy Statement</a>.
     </p>
 
@@ -284,6 +360,11 @@ const GITHUB_PRIVACY =
         <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. Google has not told us how long it keeps
         the diagnostics.
       </li>
+      <li>
+        <strong>Apple&rsquo;s sales records, crash reports and iCloud Backup:</strong> kept by
+        Apple, under the <a href={APPLE_PRIVACY}>Apple Privacy Policy</a>. What TestFlight collects
+        is covered under On iPhone and iPad above.
+      </li>
     </ul>
 
     <h2>How data is protected</h2>
@@ -300,8 +381,8 @@ const GITHUB_PRIVACY =
     <p>
       The game itself sends the developer nothing about your child, so usually there is nothing to
       review. The developer can hold only an email you sent, and see Google Play&rsquo;s record of a
-      Full Flight order and crash reports in the Play Console, as described under Contact. As a
-      parent you can:
+      Full Flight order and crash reports in the Play Console, as described under Contact, and what
+      Apple shows it, as described under On iPhone and iPad. As a parent you can:
     </p>
     <ul>
       <li>
@@ -341,19 +422,21 @@ const GITHUB_PRIVACY =
       </li>
       <li>
         Deleting what Google holds, such as the billing diagnostics, is a request to Google, under
-        the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+        the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. Deleting what Apple holds is a
+        request to Apple, under the <a href={APPLE_PRIVACY}>Apple Privacy Policy</a>.
       </li>
     </ul>
 
     <h2>If you are in the UK or the EU</h2>
     <p>
       Jayson Petersen is the controller of the personal data the developer holds: an email you send,
-      and the order records and crash reports Google Play shows the developer in the Play Console.
-      The developer uses them only to answer you and to handle orders, refunds and crashes. Google
-      is the controller of the records it keeps for itself. The developer relies on its legitimate
-      interest in answering the people who write to it and in running its sales, and, for an order,
-      on the purchase itself. Nothing is used for automated decisions or profiling, and you never
-      have to give the developer any data to play.
+      the order records and crash reports Google Play shows the developer in the Play Console, and
+      the sales reports, crash reports and TestFlight data Apple shows it. The developer uses them
+      only to answer you, to handle orders, refunds and crashes, and to test the game. Google is the
+      controller of the records it keeps for itself, and so is Apple. The developer relies on its
+      legitimate interest in answering the people who write to it and in running its sales, and, for
+      an order, on the purchase itself. Nothing is used for automated decisions or profiling, and
+      you never have to give the developer any data to play.
     </p>
     <p>
       You have the right to access, correct or delete your data, to restrict or object to its use,
