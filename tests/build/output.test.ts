@@ -239,7 +239,7 @@ describe('build output', () => {
     expect(html).toMatch(/Resetting\s+progress erases most of it/);
     expect(html).toMatch(/the\s+note\s+that\s+the\s+Full\s+Flight\s+offer\s+was\s+shown/);
     // Crash reports are listed wherever the page says what leaves the phone.
-    expect(html).toMatch(/Google may collect crash\s+reports\s+from the phone/);
+    expect(html).toMatch(/Google\s+may\s+collect\s+crash\s+reports\s+from\s+the\s+phone/);
     // Play User Data: secure data handling, claiming only what was checked.
     expect(html).toMatch(/<h2[^>]*>How data is protected<\/h2>/);
     expect(html).toMatch(/runs no server and keeps no\s+database of players/);
@@ -271,8 +271,10 @@ describe('build output', () => {
     expect(html).toMatch(/<h2[^>]*>If you are in the UK or the EU<\/h2>/);
     expect(html).toMatch(/is the controller of the personal data the developer holds/);
     // "They are used only to answer you" must not read as Google's records.
-    expect(html).toMatch(/The developer uses them only to answer you/);
-    expect(html).toMatch(/Google\s+is the controller of the records it keeps for itself/);
+    expect(html).toMatch(/The\s+developer\s+uses\s+them\s+only\s+to\s+answer\s+you/);
+    expect(html).toMatch(
+      /Google\s+is\s+the\s+controller\s+of\s+the\s+records\s+it\s+keeps\s+for\s+itself/,
+    );
     expect(html).not.toMatch(/its own records\.\s+They are used only/);
     expect(html).not.toMatch(/country\s+will\s+be\s+added/);
     expect(html).toMatch(
@@ -285,7 +287,7 @@ describe('build output', () => {
     );
     expect(html).not.toMatch(/clauses\s+for\s+such\s+transfers/);
     expect(html).toMatch(/to restrict or object to its\s+use/);
-    expect(html).toMatch(/may also\s+store your email outside the UK and the EU/);
+    expect(html).toMatch(/may\s+also\s+store\s+your\s+email\s+outside\s+the\s+UK\s+and\s+the\s+EU/);
     expect(html).toContain('href="https://ico.org.uk/make-a-complaint/"');
     // FTC Act 5: Google's refund rules are Google's, and the link text matches the page it opens.
     expect(html).not.toContain('Report unauthorised or accidental charges');
@@ -293,6 +295,19 @@ describe('build output', () => {
     expect(html).toContain('href="https://support.google.com/googleplay/answer/15574908"');
     // ParentGate.WAIT_TICKS is 30 seconds of ticks, longer at a slower game speed.
     expect(html).toMatch(/wait at least\s+30 seconds/);
+    // byrdman #7 (captured 2026-12-14): what a real Billing report held, the random numbers included.
+    expect(html).not.toMatch(/still\s+checking\s+a\s+real\s+report/);
+    expect(html).toMatch(
+      /random\s+number\s+that\s+the\s+library\s+makes\s+fresh\s+every\s+time\s+the\s+game\s+starts/,
+    );
+    expect(html).toMatch(/second\s+random\s+number\s+for\s+each\s+try\s+at\s+buying/);
+    expect(html).toMatch(/so\s+Google\s+could\s+link\s+the\s+reports\s+to\s+that\s+account/);
+    expect(html).toMatch(
+      /Only\s+reports\s+of\s+billing\s+steps\s+that\s+failed\s+could\s+be\s+checked\s+this\s+way/,
+    );
+    // A line break beside a link is dropped by the build, which ran words into links ("accident:Google
+    // Play refund policies"): each needs an explicit space in the source.
+    expect(html.match(/[a-z,:;]<(?:a|strong|code)[ >]|<\/(?:a|strong|code)>[A-Za-z(]/g)).toBeNull();
     // CalOPPA 22575(b)(5): Do Not Track.
     expect(html).toMatch(new RegExp(`browser${apos}s Do Not Track setting changes nothing`));
     // UK Children's code standard 4: a kids' summary a 6-to-8-year-old can follow, which says
@@ -318,6 +333,18 @@ describe('build output', () => {
     expect(html).toMatch(/within\s+30\s+days\s+of\s+the\s+end\s+of\s+the\s+test/);
     expect(html).toContain('href="https://www.apple.com/legal/privacy/data/en/test-flight/"');
     expect(html).toContain('href="https://www.apple.com/legal/privacy/"');
+    // Review of #99: sentences written for Android only must not be false on iPhone and iPad.
+    expect(html).toMatch(/does\s+not\s+depend\s+on\s+the\s+player/);
+    expect(html).toMatch(/never\s+with\s+your\s+name,\s+screenshot\s+or\s+comment/);
+    expect(html).toMatch(/or\s+the\s+App\s+Store(?:’|&rsquo;)s\s+on\s+iPhone\s+and\s+iPad/);
+    expect(html).toMatch(
+      /TestFlight\s+data,\s+by\s+replying\s+to\s+the\s+address\s+that\s+was\s+invited/,
+    );
+    expect(html).toMatch(/stays\s+with\s+Google\s+Play\s+or\s+the\s+App\s+Store/);
+    expect(html).toMatch(/crash\s+reports\s+and\s+TestFlight\s+data,\s+from\s+outside/);
+    expect(html).toMatch(/Apple\s+gives\s+it\s+the\s+sales\s+reports/);
+    expect(html).toMatch(/Android,\s+iOS\s+and\s+iPadOS\s+keep\s+apart/);
+    expect(html).not.toMatch(/leaves\s+the\s+phone\s+is\s+the\s+same\s+for\s+every\s+player/);
     expect(html).toMatch(/Kids\s+category,\s+for\s+ages\s+9(?:–|&ndash;)11/);
   });
 
