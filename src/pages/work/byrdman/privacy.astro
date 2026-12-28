@@ -136,18 +136,22 @@ const GITHUB_PRIVACY =
       provide better support for errors.&rdquo;
     </p>
     <p>
-      From reading the library, these reports can include details about the device and its setup,
-      such as the phone&rsquo;s model and maker, its hardware, device and product names, its build
-      fingerprint and Android version, the app&rsquo;s version, its language and country settings,
-      its mobile carrier and network type, the time and the time-zone offset. None of the details we
-      can see is a device id, an advertising id or a user id; part of each report is Google&rsquo;s
-      own and can&rsquo;t be read from outside, and we are still checking a real report. Like any
-      internet connection, they also show the phone&rsquo;s IP address to Google. They are sent
-      encrypted, over HTTPS.
+      In December 2026 the developer ran a release build of the game on test devices and read the
+      reports it had waiting to be sent. They held details about the device and its setup: the
+      phone&rsquo;s brand, model and maker, its hardware, device and product names, its memory size,
+      its build fingerprint and Android version, the app&rsquo;s name and version, its language and
+      country settings, its mobile carrier and network type, the time, the time-zone offset and how
+      long the phone had been on. They also said which billing step failed and why. Each report
+      carries a random number that the library makes fresh every time the game starts and does not
+      save. It links the reports from one start of the game to each other, and Google Play is given
+      the same number. The library&rsquo;s code adds a second random number for each try at buying.
+      There was no device id, advertising id or user id in the reports. A report from a completed
+      purchase has not been checked yet. Like any internet connection, they also show the
+      phone&rsquo;s IP address to Google. They are sent encrypted, over HTTPS.
     </p>
     <p>
-      The developer does not receive these reports and cannot read them. Google handles them under
-      the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+      The developer does not receive the reports from your phone and cannot read them. Google handles
+      them under the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
     </p>
     <p>
       Byrdman uses Google Play Billing only to sell and restore Full Flight. Google describes the
