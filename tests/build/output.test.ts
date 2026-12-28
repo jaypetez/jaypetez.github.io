@@ -299,7 +299,13 @@ describe('build output', () => {
       /random\s+number\s+that\s+the\s+library\s+makes\s+fresh\s+every\s+time\s+the\s+game\s+starts/,
     );
     expect(html).toMatch(/second\s+random\s+number\s+for\s+each\s+try\s+at\s+buying/);
-    expect(html).toMatch(/report\s+from\s+a\s+completed\s+purchase\s+has\s+not\s+been\s+checked/);
+    expect(html).toMatch(/so\s+Google\s+could\s+link\s+the\s+reports\s+to\s+that\s+account/);
+    expect(html).toMatch(
+      /Only\s+reports\s+of\s+billing\s+steps\s+that\s+failed\s+could\s+be\s+checked\s+this\s+way/,
+    );
+    // A line break beside a link is dropped by the build, which ran words into links ("accident:Google
+    // Play refund policies"): each needs an explicit space in the source.
+    expect(html.match(/[a-z,:;]<(?:a|strong|code)[ >]|<\/(?:a|strong|code)>[A-Za-z(]/g)).toBeNull();
     // CalOPPA 22575(b)(5): Do Not Track.
     expect(html).toMatch(new RegExp(`browser${apos}s Do Not Track setting changes nothing`));
     // UK Children's code standard 4: a kids' summary a 6-to-8-year-old can follow, which says

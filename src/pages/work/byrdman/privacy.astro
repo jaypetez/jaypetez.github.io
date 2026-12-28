@@ -116,9 +116,9 @@ const GITHUB_PRIVACY =
       within 48 hours of a purchase you may be able to get a refund from Google Play, depending on
       the purchase, and that after 48 hours you should contact the developer, which you can do at
       the address under Contact. Google&rsquo;s pages explain how, including for a purchase someone
-      in your family made by accident:
-      <a href="https://support.google.com/googleplay/answer/2479637">Google Play refund policies</a>
-      and
+      in your family made by accident:{' '}
+      <a href="https://support.google.com/googleplay/answer/2479637">Google Play refund policies</a>{' '}
+      and{' '}
       <a href="https://support.google.com/googleplay/answer/15574908">
         refunds for apps and in-app purchases
       </a>
@@ -136,7 +136,8 @@ const GITHUB_PRIVACY =
       provide better support for errors.&rdquo;
     </p>
     <p>
-      In December 2026 the developer ran a release build of the game on test devices and read the
+      In December 2026 the developer ran a release build of the game on two emulators (computer
+      copies of an Android phone), where Google Play&rsquo;s billing was not available, and read the
       reports it had waiting to be sent. They held details about the device and its setup: the
       phone&rsquo;s brand, model and maker, its hardware, device and product names, its memory size,
       its build fingerprint and Android version, the app&rsquo;s name and version, its language and
@@ -144,14 +145,18 @@ const GITHUB_PRIVACY =
       long the phone had been on. They also said which billing step failed and why. Each report
       carries a random number that the library makes fresh every time the game starts and does not
       save. It links the reports from one start of the game to each other, and Google Play is given
-      the same number. The library&rsquo;s code adds a second random number for each try at buying.
-      There was no device id, advertising id or user id in the reports. A report from a completed
-      purchase has not been checked yet. Like any internet connection, they also show the
-      phone&rsquo;s IP address to Google. They are sent encrypted, over HTTPS.
+      the same number. The library&rsquo;s code adds a second random number for each try at buying,
+      which Google Play is given too. Google Play knows which Google account is signed in, so Google
+      could link the reports to that account. The developer does not know whether it does. The
+      reports themselves held no device id, advertising id or user id. Only reports of billing steps
+      that failed could be checked this way. Reports from a price lookup that worked, an opened
+      purchase screen or a completed purchase have not been checked yet, and some can include text
+      that Google Play writes. Like any internet connection, they also show the phone&rsquo;s IP
+      address to Google. They are sent encrypted, over HTTPS.
     </p>
     <p>
-      The developer does not receive the reports from your phone and cannot read them. Google handles
-      them under the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
+      The developer does not receive the reports from your phone and cannot read them. Google
+      handles them under the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>.
     </p>
     <p>
       Byrdman uses Google Play Billing only to sell and restore Full Flight. Google describes the
@@ -161,7 +166,7 @@ const GITHUB_PRIVACY =
       how long it keeps them.
     </p>
     <p>
-      In Google Play&rsquo;s Data safety form, this is declared under App info and performance as
+      In Google Play&rsquo;s Data safety form, this is declared under App info and performance as{' '}
       <strong>Diagnostics</strong>: collected by the Google Play Billing Library, not shared,
       required. Purposes: Analytics and App functionality. (&ldquo;Analytics&rdquo; here is
       Google&rsquo;s own measurement of its billing library, described above, not analytics of
@@ -227,7 +232,7 @@ const GITHUB_PRIVACY =
       all need a grown-up check first: a sum or a times-table question, answered by typing the
       number on an on-screen keypad. A wrong answer goes back and does nothing; three in a row make
       the keypad wait at least 30 seconds. After the check, a purchase still goes through Google
-      Play&rsquo;s own steps. Google&rsquo;s page on
+      Play&rsquo;s own steps. Google&rsquo;s page on{' '}
       <a href="https://support.google.com/googleplay/answer/7039872">purchase approvals</a> says a
       parent can require approval for purchases, including for a child supervised with Family Link.
     </p>
@@ -260,8 +265,8 @@ const GITHUB_PRIVACY =
       </li>
     </ul>
     <p>
-      Each handles that data under its own privacy policy: the
-      <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a> and the
+      Each handles that data under its own privacy policy: the{' '}
+      <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a> and the{' '}
       <a href={GITHUB_PRIVACY}>GitHub Privacy Statement</a>.
     </p>
 
@@ -284,9 +289,8 @@ const GITHUB_PRIVACY =
       </li>
       <li>
         <strong>The billing diagnostics and Android&rsquo;s backup:</strong> kept by Google, under
-        the
-        <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. Google has not told us how long it keeps
-        the diagnostics.
+        the <a href={GOOGLE_PRIVACY}>Google Privacy Policy</a>. Google has not told us how long it
+        keeps the diagnostics.
       </li>
     </ul>
 
@@ -363,11 +367,11 @@ const GITHUB_PRIVACY =
       You have the right to access, correct or delete your data, to restrict or object to its use,
       and to receive a copy of it; email the address under Contact. The developer may read an email
       you send, and see the order records, from outside the UK and the EU. Google, which runs the
-      support mailbox, may also store your email outside the UK and the EU. Google says, on its
+      support mailbox, may also store your email outside the UK and the EU. Google says, on its{' '}
       <a href="https://policies.google.com/privacy/frameworks">data transfer frameworks</a> page,
       that for transfers out of the EEA, the UK and Switzerland it relies on adequacy decisions, the
       EU-U.S. and Swiss-U.S. Data Privacy Frameworks and the UK Extension, and standard contractual
-      clauses where required. You can also complain to a data protection authority: in the UK, the
+      clauses where required. You can also complain to a data protection authority: in the UK, the{' '}
       <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&rsquo;s Office</a>; in
       the EU, the authority where you live.
     </p>
