@@ -121,7 +121,7 @@ describe('build output', () => {
     expect(html).not.toMatch(/\bdraft\b/i);
     expect(html).not.toMatch(/pending\s+legal\s+review|under\s+legal\s+review/i);
     expect(html).not.toMatch(/class="draft/);
-    expect(html).toMatch(/<p[^>]*>Effective date: 4 December 2026<\/p>/);
+    expect(html).toMatch(/<p[^>]*>Effective date: 28 December 2026<\/p>/);
     expect(html).not.toMatch(/to\s+be\s+set\s+at\s+launch/);
     expect(html).toContain('href="mailto:byrdman.support@gmail.com"');
     expect(html).toContain('href="https://policies.google.com/privacy"');
