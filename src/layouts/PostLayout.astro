@@ -105,6 +105,13 @@ const {
     text-decoration: underline;
   }
 
+  /* On paper there is no list to go back to. */
+  @media print {
+    .crumb {
+      display: none;
+    }
+  }
+
   /* The home page's headline, a step smaller: 32px on a phone to 52px on a
      desk, so a long title on a phone runs to four lines and not six. */
   h1 {

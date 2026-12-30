@@ -131,6 +131,25 @@ the second card<span class="note">a used 3090 is still the cheapest 24 GB</span>
 
 Never two notes in the same or adjacent paragraphs; they stack in the margin and collide.
 
+**An update, when a fact an old essay rests on has changed** (tested): do not rewrite the essay.
+Add one dated note as the very first thing after the frontmatter, opening with the bold label the
+layout sets in the accent, and set `updatedDate` in the frontmatter to the same day. At most one
+per essay, and keep the blank lines inside the tags:
+
+```html
+<aside class="update">
+
+**Update, 30 December 2026.** What changed, in a sentence or two, with the link that proves it.
+
+</aside>
+```
+
+**How the layout sets these.** A figure, a code block and an update each sit on a rounded panel in
+the surface colour; a figure's caption is a bar along the bottom of its panel, with "Figure N" in
+the accent. The paragraph after the closing `---` is set smaller and in graphite as reference
+matter, which is why it must be exactly one paragraph (tested). None of this needs markup beyond
+what is described here; never add classes or inline styles to get an effect.
+
 A chart that genuinely can't be drawn in characters (a scatter on a log scale, say) can be inline
 SVG in place of the `<pre>`: `<svg role="img" aria-label="..." viewBox="...">` inside the same
 `<figure>` with a `<figcaption>`. Generate the coordinates with a script rather than by hand. The

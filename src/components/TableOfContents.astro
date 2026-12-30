@@ -147,6 +147,12 @@ const sections = headings.filter((heading) => heading.depth === 2);
     color: var(--color-fg);
   }
 
+  /* Drawn inside the row: the rail scrolls, and a ring standing off the link
+     would be cut by its edge. */
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+
   /* "You are here": the section on screen, in ink and bold with an ember
      number and marker, so it is never signalled by colour alone. :is() takes
      a forgiving list, so a browser that does not know :target-current still

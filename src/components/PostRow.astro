@@ -102,7 +102,11 @@ const tags = normalizeTags(post.data.tags);
     letter-spacing: -0.02em;
   }
 
+  /* A block the width of its text, so a title that wraps takes one focus
+     ring round the whole of it rather than a ragged one round each line. */
   .name a {
+    display: block;
+    width: fit-content;
     color: var(--color-fg);
     text-decoration: none;
   }
