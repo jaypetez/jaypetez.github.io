@@ -82,8 +82,8 @@ const STRIDE_ALT =
           </h3>
         </div>
         <p class="what">
-          A side-scrolling platformer for phones, about a round bird who can&rsquo;t quite fly. On
-          Google Play for Android, with iOS in progress.
+          A side-scrolling platformer for phones, about a round bird who can&rsquo;t quite fly. In
+          closed testing on Android, with iOS in progress.
         </p>
         <p class="links">
           <a href={byrdman.repo} rel="noopener">
@@ -699,9 +699,10 @@ const STRIDE_ALT =
       grid-area: 3 / 3;
     }
 
-    /* The room sits at the foot of its card, the caption at the head. */
+    /* The room fills what its caption leaves, and its lines share the slack. */
     .c-jam .room {
-      margin-top: auto;
+      flex: 1 1 auto;
+      align-content: space-between;
     }
 
     .shot,
