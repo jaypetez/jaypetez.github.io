@@ -3,31 +3,36 @@
  * Components must reference these variables rather than hard-coding values;
  * tests/design/tokens.test.ts enforces the rules that keep the look coherent.
  *
- * The identity comes from the subject rather than a costume. The site belongs
- * to someone who routes agents across a self-hosted GPU fleet, so its one bold
- * element is a map of that stack (StackMap on the home page), and everything
- * else stays quiet enough for the map and the writing to carry the page.
+ * The site is a place to see what I have built, so the work is the picture:
+ * the home page opens on four projects at four sizes, shown as they actually
+ * look, and everything else stays quiet enough for those and the writing to
+ * carry the page.
  *
  * Type has three jobs and three faces. Atkinson Hyperlegible Next, a face
  * designed for legibility first, sets the interface and headings. Source Serif 4
  * sets anything meant to be read at length. Iosevka appears only where the
- * content is literally code, or a drawing made of characters.
+ * content is literally code, a repository name, or a drawing made of characters.
  *
  * The rules that hold it together:
- *   - Structure carries information. Numbers mark real sequences (sections,
- *     figures); a dashed border means "not one of mine"; blue means "you can go
- *     here" or "you are here", and nothing else.
+ *   - Warm paper, warm ink, and one accent: burnt orange. It means "you can go
+ *     here", "you are here", or "this is the kind of thing it is", and nothing
+ *     else. A dashed border means "not one of mine".
  *   - Sentence case everywhere: no tracked capitals, no strings of metadata
  *     joined by middle dots, no arrows tacked onto the end of links.
- *   - One orchestrated motion. An essay's title travels from the list into the
- *     page (a cross-document view transition); nothing fades in on scroll.
- *   - No gradients, shadows, frosted glass, or rounded cards.
+ *   - Pictures and the panels that hold them are rounded, from the radius
+ *     scale below and nowhere else. One soft shadow lifts a screenshot off its
+ *     panel; it comes from a token, and text never has one.
+ *   - Motion is short and small: a title travelling from a list into its page,
+ *     a picture shifting under the pointer. Nothing fades in on scroll, and all
+ *     of it is off for anyone who has asked for reduced motion.
  *
  * Breakpoints, written down once because media queries cannot read tokens:
  *   26rem  page padding tightens one step
  *   36rem  the header fits on one row
  *   40rem  post rows gain the date gutter; the stack map's clients form one row
+ *   44rem  the home page's cards pair up; the project list gains its columns
  *   64rem  essays gain the contents rail on the left
+ *   75rem  the home page becomes one composition the height of the screen
  *   80rem  essays gain the right margin for notes and pull quotes
  */
 
@@ -59,6 +64,14 @@
      phone does not become four. Both interpolate between 360px and 1280px. */
   --text-prose: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
   --text-display: clamp(1.875rem, 1.5326rem + 1.5217vw, 2.75rem);
+  /* The home page's one sentence: 38px on a phone, up to 72px where it has a
+     full row to itself. Set tight, so three lines read as one block. */
+  --text-hero: clamp(2.375rem, 1.5435rem + 3.6957vw, 4.5rem);
+  /* The same sentence where it shares the row with a picture: sized from the
+     viewport so it always sets in three lines beside the largest card. */
+  --text-hero-column: clamp(2.75rem, 4.3vw, 3.875rem);
+  --leading-hero: 1.04;
+  --tracking-hero: -0.035em;
 
   --leading-tight: 1.15;
   --leading-snug: 1.35;
@@ -77,17 +90,18 @@
      and every date the short formatter produces fits inside it. */
   --gutter-date: 11ch;
 
-  /* ---- Radius: nothing on the site is a rounded card. ---- */
+  /* ---- Radius: a short scale. Chips and code are nearly square; pictures
+     and the panels that hold them are rounded; the one button is a pill. ---- */
   --radius-none: 0;
   --radius-chip: 2px;
-  /* Prototype (home B): pictures and the panels that hold them are rounded. */
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.375rem;
   --radius-pill: 999px;
 
-  /* One soft shadow, for a screenshot lifted off its panel. Never on text. */
-  --shadow-lift: 0 1px 2px light-dark(rgb(40 25 10 / 0.06), rgb(0 0 0 / 0.4)),
+  /* ---- Shadow: one, for a screenshot lifted off its panel. Never on text. ---- */
+  --shadow-lift:
+    0 1px 2px light-dark(rgb(40 25 10 / 0.06), rgb(0 0 0 / 0.4)),
     0 12px 32px -12px light-dark(rgb(40 25 10 / 0.22), rgb(0 0 0 / 0.6));
 
   /* The home page is a composition of pictures, so it takes a wider page. */
@@ -106,11 +120,10 @@
 
   /*
    * ---- Colour ----
-   * Cool paper and graphite ink, with one accent: patch-cable blue, the colour
-   * of the Cat6 running between the boxes the stack map draws. It is also the
-   * web's native colour for a link, so links read as links without a legend.
-   * Each pair is light, then dark. Contrast against paper is in the comments
-   * and recomputed by the token tests.
+   * Warm paper and warm ink, with one accent: burnt orange, dark enough on
+   * paper to be read as text and bright enough on the dark theme to do the
+   * same. Each pair is light, then dark. Contrast against paper and against
+   * the panel surface is in the comments and recomputed by the token tests.
    */
   --color-bg: light-dark(#fbf9f6, #141210); /* paper — warm white / warm black */
   --color-fg: light-dark(#1a1714, #ece8e3); /* ink — 17.0:1 / 15.3:1 */
@@ -348,7 +361,7 @@ pre {
   max-width: var(--page-wide);
 }
 
-/* One step tighter below ~416px, so the header and the stack map both clear a
+/* One step tighter below ~416px, so the header and the home page's cards clear a
    320px viewport with room to spare. */
 @media (max-width: 26rem) {
   .page {

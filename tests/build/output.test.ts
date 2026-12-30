@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Window } from 'happy-dom';
 import axe from 'axe-core';
-import { isOpen, projects } from '../../src/data/projects';
+import { FEATURED, projectHref, projectNamed, projects } from '../../src/data/projects';
+import { clients, hosts, router } from '../../src/data/stack';
 
 /**
  * Assertions against the real built output. Requires `npm run build` first —
@@ -95,7 +96,7 @@ describe('build output', () => {
     expect(existsSync(join(DIST, file))).toBe(true);
   });
 
-  it('gives the closed-source game a page that can be shared, and nothing to clone', () => {
+  it('gives the game a page that can be shared, and says plainly that the code is open', () => {
     const html = read('work/byrdman/index.html');
     // This is the link that goes out when the game is marketed: a large
     // preview image, absolute so a crawler on another site can fetch it.
@@ -106,9 +107,14 @@ describe('build output', () => {
     expect(html).toContain('<meta property="og:image:width" content="1200"');
     expect(html).toContain('<meta property="og:image:height" content="630"');
     expect(html).toContain('<meta property="og:image:type" content="image/jpeg"');
-    // The code is private, so the page never points at a repository.
-    expect(html).not.toMatch(/github\.com\/[^"]*byrdman/i);
+    // Open source since December 2026: the page links the repository, names
+    // the licence, and no longer calls the game closed.
+    expect(html).toContain('href="https://github.com/jaypetez/byrdman"');
+    expect(html).toContain('GPL-3.0');
+    expect(html).not.toMatch(/closed[- ]source/i);
     expect(html).toContain('href="/writing/every-review-thread-gets-an-answer/"');
+    // Its way back is the game's card on the home page.
+    expect(html).toContain('href="/#project-byrdman"');
   });
 
   it('gives the game a privacy policy that loads nothing from another origin', () => {
@@ -402,7 +408,7 @@ describe('build output', () => {
     const pages = Object.values(entry.languages).reduce((sum, l) => sum + l.page_count, 0);
     // The +2 is the About page and the Work list. Each project page named in
     // projects.ts is indexed too, and must have been built.
-    const projectPages = projects.flatMap((p) => (!isOpen(p) && p.page ? [p.page] : []));
+    const projectPages = projects.flatMap((p) => (p.page ? [p.page] : []));
     for (const page of projectPages) expect(resolveInDist(page), page).not.toBeNull();
     expect(pages).toBe(POST_SLUGS.length + 2 + projectPages.length);
   });
@@ -475,6 +481,113 @@ describe('build output', () => {
     expect(inline + external).toBeLessThan(6_000);
     // And prove the measurement is not silently reading zero.
     expect(inline).toBeGreaterThan(0);
+  });
+});
+
+describe('the home page', () => {
+  const html = () => read('index.html');
+  const text = (fragment: string) =>
+    fragment
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&#39;|&rsquo;/g, '’')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  it('opens on the sentence and the line under it, word for word', () => {
+    expect(text(html().match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]!)).toBe(
+      'I build AI agents, apps, and the tools that run them.',
+    );
+    expect(text(html())).toContain(
+      'A phone game, a running coach, shared Claude Code sessions, and more. All open source.',
+    );
+  });
+
+  it('shows the four featured projects as cards, in the order they are read at every width', () => {
+    // Source order is tab order, and the layout only places these, never
+    // reorders them, so the order here is the order a keyboard meets them in.
+    const cards = [...html().matchAll(/<article[^>]*\bid="project-([a-z0-9-]+)"/g)].map(
+      (m) => m[1]!,
+    );
+    expect(cards).toEqual([...FEATURED]);
+    const source = readFileSync(join(process.cwd(), 'src/pages/index.astro'), 'utf8');
+    expect(source, 'the home page reorders its cards in CSS').not.toMatch(/[\s;{]order\s*:/);
+  });
+
+  it('sends each card to the best page for it, and keeps its other links in view', () => {
+    for (const name of FEATURED) {
+      const project = projectNamed(name);
+      const card = html().match(
+        new RegExp(`<article[^>]*\\bid="project-${name}"[\\s\\S]*?</article>`),
+      )![0];
+      // The name is the card's main link: the project's own page, else GitHub.
+      expect(card).toMatch(
+        new RegExp(`<h3[^>]*>\\s*<a[^>]*href="${projectHref(project)}"[^>]*>\\s*${name}`),
+      );
+      expect(text(card), `${name} does not show Source`).toContain('Source');
+      if (project.page) expect(card).toContain(`href="${project.repo}"`);
+      if (project.live) {
+        expect(card).toContain(`href="${project.live}"`);
+        expect(text(card)).toContain('Try it');
+      }
+      if (project.writeup) {
+        expect(card).toContain(`href="${project.writeup}"`);
+        expect(text(card)).toContain('How it’s built');
+      }
+    }
+  });
+
+  it('gives each featured picture a size and a description, and both themes where a pair exists', () => {
+    const imgs = [...html().matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    expect(imgs).toHaveLength(5);
+    for (const img of imgs) {
+      expect(img).toMatch(/\swidth="\d+"/);
+      expect(img).toMatch(/\sheight="\d+"/);
+      expect(img).toMatch(/\salt="[^"]{40,}"/);
+      // Resized at build time and served from this origin.
+      expect(img).toMatch(/\ssrc="\/_astro\/[^"]+\.webp"/);
+    }
+    expect(imgs.filter((img) => img.includes('only-light'))).toHaveLength(2);
+    expect(imgs.filter((img) => img.includes('only-dark'))).toHaveLength(2);
+    // jam has no screenshot, so its room is a drawing with a text alternative.
+    expect(html()).toMatch(/role="img"[^>]*aria-label="An illustration of a jam room\./);
+  });
+
+  it('lists every other project once, under "More projects"', () => {
+    expect(text(html())).toContain('More projects');
+    expect(text(html())).toContain('Agents, local models, and the plumbing between them.');
+    const featured: readonly string[] = FEATURED;
+    const rows = [...html().matchAll(/<li[^>]*\bid="project-([a-z0-9-]+)"/g)].map((m) => m[1]!);
+    expect(rows).toEqual(projects.filter((p) => !featured.includes(p.name)).map((p) => p.name));
+  });
+
+  it('no longer draws the stack map, which moved to the About page', () => {
+    expect(html()).not.toContain('aria-label="Where the models run"');
+    expect(read('about/index.html')).toContain('aria-label="Where the models run"');
+    expect(text(read('about/index.html'))).toContain('How the AI projects fit together');
+  });
+
+  it('gives every box in the stack map somewhere to land on the home page', () => {
+    const ids = new Set([...html().matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]!));
+    const about = read('about/index.html');
+    const nodes = [...clients, router, ...hosts].filter((node) => node.kind === 'project');
+    expect(nodes.length).toBeGreaterThan(0);
+    for (const node of nodes) {
+      expect(about).toContain(`href="/#project-${node.project}"`);
+      expect(ids.has(`project-${node.project}`), `no #project-${node.project} on home`).toBe(true);
+    }
+  });
+});
+
+describe('fragments that cross pages', () => {
+  it('lands every /page/#fragment link on an id that page really has', () => {
+    for (const page of builtHtmlFiles()) {
+      for (const [, path, fragment] of read(page).matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) {
+        const target = resolveInDist(path!);
+        if (target === null || !target.endsWith('.html')) continue; // dead links fail elsewhere
+        const ids = new Set([...read(target).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]!));
+        expect(ids.has(fragment!), `${page}: ${path}#${fragment} has no target`).toBe(true);
+      }
+    }
   });
 });
 

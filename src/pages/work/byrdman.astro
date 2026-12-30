@@ -1,21 +1,22 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects, type ClosedProject } from '../../data/projects';
+import { projectNamed } from '../../data/projects';
 import '../../styles/prose.css';
 
 /**
- * Byrdman's own page: the public face of a closed-source game, written to be
- * the link that goes out when the game is shared. A high-level overview with
- * gameplay and screenshots, no code and no repository. The screenshots and
- * the clip are the ones the essay uses, so there is one copy of each.
+ * Byrdman's own page, written to be the link that goes out when the game is
+ * shared: what it is and how it plays, for someone who wants to play it
+ * rather than read it. The code is open (GPL-3.0) and linked for anyone who
+ * does want to read it. The screenshots and the clip are the ones the essay
+ * uses, so there is one copy of each.
  */
-const byrdman = projects.find((p) => p.name === 'byrdman') as ClosedProject;
+const byrdman = projectNamed('byrdman');
 const MEDIA = '/writing/every-review-thread-gets-an-answer';
 ---
 
 <BaseLayout
   title="Byrdman"
-  description="Byrdman is a one-thumb platformer for Android about a round bird who can't quite fly. Tap to jump, swipe to slide and throw, and earn every star."
+  description="Byrdman is a one-thumb platformer for phones about a round bird who can't quite fly. Tap to jump, swipe to slide and throw, and earn every star."
   image={{
     src: '/work/byrdman/share.jpg',
     width: 1200,
@@ -33,9 +34,13 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
       his own. You decide when he jumps.
     </p>
     <ul class="label facts">
-      <li>Android</li>
-      <li>In development</li>
-      <li>Closed source</li>
+      <li>Android, on Google Play</li>
+      <li>iOS in progress</li>
+      <li>
+        <a href={byrdman.repo} rel="noopener">
+          Open source, {byrdman.license}
+        </a>
+      </li>
     </ul>
 
     <figure class="lead">
@@ -121,13 +126,20 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
       <figcaption>Grassy steps by a lake at sunset.</figcaption>
     </figure>
 
-    <p class="closing">Byrdman is in development for Android.</p>
+    <p class="closing">
+      Byrdman is on Google Play for Android. An iPhone and iPad version is in progress.
+    </p>
 
     <h2>For developers</h2>
     <p>
       Agents write nearly all of Byrdman&rsquo;s code, under a review loop that every change has to
       get through. I wrote about that loop in{' '}
-      <a href={byrdman.writeup}>Agents write my game. Every review thread gets an answer.</a>
+      <a href={byrdman.writeup}>Agents write my game. Every review thread gets an answer.</a> The
+      code is{' '}
+      <a href={byrdman.repo} rel="noopener">
+        open source on GitHub
+      </a>
+      , under the GPL-3.0. The name, the logo and the store graphics are not licensed for reuse.
     </p>
     <p class="credits">
       Tiles and many of the critters come from Kenney&rsquo;s Pixel Platformer pack, and the music
@@ -151,6 +163,14 @@ const MEDIA = '/writing/every-review-thread-gets-an-answer';
 
   h1 {
     font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Pictures are rounded here as they are on the home page. */
+  figure img,
+  figure video {
+    border-radius: var(--radius-md);
   }
 
   .lede {

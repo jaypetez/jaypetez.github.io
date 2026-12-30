@@ -1,13 +1,14 @@
 /**
- * The projects listed on the home page.
+ * The projects shown on the home page: four as large cards, the rest in the
+ * "More projects" list.
  *
  * Hand-curated on purpose: descriptions here are edited for the page rather than
  * pulled from the GitHub API at build time, so the copy stays tight and in my
  * voice. Every field is asserted by tests/unit/projects.test.ts.
  *
- * Most are open source and link to their repository. A closed-source project
- * has no repository to link, so it links to the essay that writes it up
- * instead, and says "Closed source" where the licence would go.
+ * Everything here is open source, so every entry has a repository. A project
+ * can also have a page of its own under /work/, a hosted build, hosted docs,
+ * and an essay about how it is built.
  */
 
 export const LICENSES = ['MIT', 'Apache-2.0', 'GPL-3.0'] as const;
@@ -20,55 +21,46 @@ export type License = (typeof LICENSES)[number];
 export const STATUSES = ['active', 'maintained', 'experimental', 'archived'] as const;
 export type Status = (typeof STATUSES)[number];
 
-/** What a closed-source project shows in place of a licence. */
-export const CLOSED_SOURCE = 'Closed source';
-
-interface ProjectBase {
+export interface Project {
   /** Repository name, used verbatim as the display label. */
   readonly name: string;
   /** One or two sentences saying what it actually does. */
   readonly description: string;
+  /** One line for the "More projects" list, where the description is too long. */
+  readonly tagline?: string;
+  /** The largest language in the repository, as GitHub reports it. */
   readonly language: string;
+  readonly license: License;
   readonly status: Status;
+  /** Canonical repository URL. */
+  readonly repo: string;
+  /** Root-relative path of its own page under /work/, when it has one. */
+  readonly page?: string;
+  /** Root-relative path of the essay about how it is built. */
+  readonly writeup?: string;
   /** Optional hosted documentation, shown as a secondary link. */
   readonly docs?: string;
-  /** Optional hosted build of the thing itself, shown as a "try it" link. */
+  /** Optional hosted build of the thing itself, shown as a "Try it" link. */
   readonly live?: string;
   /** Omitted when zero — an unadorned "0" is noise, not information. */
   readonly stars?: number;
-  /** One line for the compact index on the home page. */
-  readonly tagline?: string;
 }
 
-export interface OpenProject extends ProjectBase {
-  readonly license: License;
-  /** Canonical repository URL. */
-  readonly repo: string;
-  /** An open project can still have an essay about it and a page of its own. */
-  readonly writeup?: string;
-  readonly page?: string;
+/**
+ * The best page to send someone to: the project's own page on this site when
+ * it has one, otherwise its repository.
+ */
+export const projectHref = (project: Project): string => project.page ?? project.repo;
+
+/** Looks a project up by name, and fails the build rather than render a gap. */
+export function projectNamed(name: string): Project {
+  const found = projects.find((p) => p.name === name);
+  if (!found) throw new Error(`No project named ${name} in projects.ts`);
+  return found;
 }
 
-export interface ClosedProject extends ProjectBase {
-  readonly license: typeof CLOSED_SOURCE;
-  readonly repo?: never;
-  /** Root-relative path of the essay about how it is built. */
-  readonly writeup: string;
-  /**
-   * Root-relative path of its own page under /work/, when it has one: the
-   * public face of something whose code can't be shown. The name links here
-   * when it exists, and the writeup becomes a secondary link.
-   */
-  readonly page?: string;
-}
-
-export type Project = OpenProject | ClosedProject;
-
-export const isOpen = (project: Project): project is OpenProject => project.repo !== undefined;
-
-/** Where the project's name links: its repository, its page, or its writeup. */
-export const projectHref = (project: Project): string =>
-  isOpen(project) ? project.repo : (project.page ?? project.writeup);
+/** The four shown as large cards on the home page, in the order they are read. */
+export const FEATURED = ['byrdman', 'jam', 'ideaforge', 'stride'] as const;
 
 export const projects: readonly Project[] = [
   {

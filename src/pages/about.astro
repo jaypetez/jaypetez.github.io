@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StackMap from '../components/StackMap.astro';
 import '../styles/prose.css';
 ---
 
@@ -7,40 +8,58 @@ import '../styles/prose.css';
   title="About"
   description="About Jayson Petersen — what I work on, how I build, and where to find me."
 >
-  <!-- Prose rhythm (headings, paragraphs, lists, links) comes from .prose in prose.css. -->
-  <div class="wrap prose" data-pagefind-body>
-    <h1>About</h1>
+  <!--
+    Prose rhythm (headings, paragraphs, lists, links) comes from .prose in
+    prose.css. The stack map sits between two runs of prose rather than inside
+    one: it is wider than the reading measure, and a diagram, not a figure in
+    an essay.
+  -->
+  <div class="wrap" data-pagefind-body>
+    <div class="prose">
+      <h1>About</h1>
 
-    <p>
-      I&rsquo;m Jayson Petersen. I build AI agents and the infrastructure they run on: schedulers
-      that fetch and summarise, inference layers that spread load across whatever GPUs you have, and
-      assistants that plug into real tools rather than a chat box.
-    </p>
+      <p>
+        I&rsquo;m Jayson Petersen. I build AI agents and the infrastructure they run on: schedulers
+        that fetch and summarise, inference layers that spread load across whatever GPUs you have,
+        and assistants that plug into real tools rather than a chat box.
+      </p>
 
-    <p>
-      Most of what I release is self-hosted and model-agnostic by design. If a project needs an LLM,
-      it should work with the one you already run &mdash; local or hosted &mdash; and it should keep
-      working when you swap it.
-    </p>
+      <p>
+        Most of what I release is self-hosted and model-agnostic by design. If a project needs an
+        LLM, it should work with the one you already run &mdash; local or hosted &mdash; and it
+        should keep working when you swap it.
+      </p>
+    </div>
 
-    <h2>Elsewhere</h2>
-    <ul>
-      <li>
-        <a href="https://github.com/jaypetez">github.com/jaypetez</a>
-      </li>
-      <li>
-        <a href="/rss.xml">RSS feed</a> for the writing
-      </li>
-    </ul>
+    <section class="fit" aria-labelledby="fit">
+      <h2 id="fit">How the AI projects fit together</h2>
+      <p class="serif">
+        Several of them are parts of one stack. Four agents share a single inference layer, and that
+        layer decides which machine answers.
+      </p>
+      <StackMap />
+    </section>
 
-    <h2>This site</h2>
-    <p>
-      Built with Astro, no client-side framework, and about 2&nbsp;KB of JavaScript on the wire
-      &mdash; a theme toggle, a search box that fetches its index only when you open it, and on
-      essays a contents list that keeps your place, nothing more. The{' '}
-      <a href="https://github.com/jaypetez/jaypetez.github.io">source is public</a>, including the
-      tests that keep the design honest.
-    </p>
+    <div class="prose">
+      <h2>Elsewhere</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/jaypetez">github.com/jaypetez</a>
+        </li>
+        <li>
+          <a href="/rss.xml">RSS feed</a> for the writing
+        </li>
+      </ul>
+
+      <h2>This site</h2>
+      <p>
+        Built with Astro, no client-side framework, and about 2&nbsp;KB of JavaScript on the wire
+        &mdash; a theme toggle, a search box that fetches its index only when you open it, and on
+        essays a contents list that keeps your place, nothing more. The{' '}
+        <a href="https://github.com/jaypetez/jaypetez.github.io">source is public</a>, including the
+        tests that keep the design honest.
+      </p>
+    </div>
   </div>
 </BaseLayout>
 
@@ -52,5 +71,24 @@ import '../styles/prose.css';
   h1 {
     margin-bottom: var(--space-3);
     font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* The diagram takes the full page width; its heading and its one sentence
+     keep the measure and the rhythm of the prose either side. */
+  .fit {
+    margin-top: var(--space-8);
+  }
+
+  .fit h2 {
+    margin-bottom: var(--space-1);
+  }
+
+  .fit p {
+    max-width: var(--measure);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-prose);
+    line-height: var(--leading-prose);
   }
 </style>

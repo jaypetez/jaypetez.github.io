@@ -2,15 +2,17 @@
 import { clients, hosts, router, type StackNode } from '../data/stack';
 
 /**
- * The site's one bold element: a map of the stack these repositories make up,
- * as deployed. Four agents send requests to agent-gpu, which routes them to
- * GPU boxes running Ollama or to a phone running ollama-mobile.
+ * A map of the stack several of these repositories make up, as deployed. Four
+ * agents send requests to agent-gpu, which routes them to GPU boxes running
+ * Ollama or to a phone running ollama-mobile. It lives on the About page,
+ * where it explains how the AI projects fit together.
  *
  * It is a diagram that is also navigation. Every solid box is one of my
- * projects and links to its row in the Work list below; a dashed box is
- * hardware or someone else's software and is not a link. The tiers are real
- * lists, so a screen reader hears three short lists of links in order, and the
- * caption says in words what the lines say in pictures.
+ * projects and links to that project on the home page (a card or a row, each
+ * with the id `project-<name>`); a dashed box is hardware or someone else's
+ * software and is not a link. The tiers are real lists, so a screen reader
+ * hears three short lists of links in order, and the caption says in words
+ * what the lines say in pictures.
  *
  * The connectors are pseudo-elements in --color-line (held to 3:1 by the token
  * tests, since they carry meaning). From 40rem each client drops onto a shared
@@ -19,7 +21,7 @@ import { clients, hosts, router, type StackNode } from '../data/stack';
  * than reading size.
  */
 
-const href = (node: StackNode) => (node.kind === 'project' ? `#project-${node.project}` : '');
+const href = (node: StackNode) => (node.kind === 'project' ? `/#project-${node.project}` : '');
 const name = (node: StackNode) => (node.kind === 'project' ? node.project : node.name);
 ---
 
@@ -65,7 +67,7 @@ const name = (node: StackNode) => (node.kind === 'project' ? node.project : node
   <figcaption>
     The stack as deployed: four agents send requests to agent-gpu, which routes each one to a GPU
     box running Ollama or to a phone running ollama-mobile. Solid boxes are my projects and link to
-    them below; dashed boxes are the machines and software they run on.
+    them on the home page; dashed boxes are the machines and software they run on.
   </figcaption>
 </figure>
 
@@ -102,11 +104,11 @@ const name = (node: StackNode) => (node.kind === 'project' ? node.project : node
     justify-content: center;
   }
 
-  /* The hub: the one box set on the platen, so the eye finds the layer every
+  /* The hub: the one box drawn in the accent, so the eye finds the layer every
      request passes through. */
   .router .node {
     width: min(100%, 22rem);
-    background: var(--color-surface);
+    border-color: var(--color-accent);
   }
 
   li {
@@ -121,8 +123,8 @@ const name = (node: StackNode) => (node.kind === 'project' ? node.project : node
     height: 100%;
     padding: var(--space-1) var(--space-2);
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-chip);
-    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
     color: var(--color-fg);
     text-align: center;
     text-decoration: none;
@@ -142,6 +144,7 @@ const name = (node: StackNode) => (node.kind === 'project' ? node.project : node
   a.node:hover,
   a.node:focus-visible {
     border-color: var(--color-accent);
+    background: var(--color-bg);
   }
 
   a.node:hover .name,
@@ -152,6 +155,7 @@ const name = (node: StackNode) => (node.kind === 'project' ? node.project : node
   /* Dashed means "not one of mine": the machines, and Ollama on them. */
   .external {
     border-style: dashed;
+    background: transparent;
   }
 
   /* ---- Connectors, narrow: one trunk through the middle of the tiers ---- */

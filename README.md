@@ -11,19 +11,22 @@ the wire. Static HTML, self-hosted fonts, and a design system that a test suite 
 
 ## Why it looks the way it does
 
-The design starts from what the site is about rather than from a style. I build agents and the
-infrastructure they run on, so the one bold element is a map of that stack: the home page opens on an
-HTML diagram of four agents, the router they share, and the machines underneath. It is also the
-navigation — every solid box is a project and jumps to its row in the Work list; a dashed box is
-hardware or someone else's software and is not a link. Everything else stays quiet enough for the map
-and the writing to carry the page.
+The design starts from what the site is for: seeing what I have built. So the work is the picture.
+The home page opens on one composition, a sentence and four projects at four sizes (a phone game, a
+shared Claude Code session, an interviewer, a running coach), each shown as it actually looks, and
+sized so all four are on the first screen of a laptop. The other projects follow as a compact list,
+one line each, then the three latest essays. A map of how the AI projects fit together lives on the
+About page — every solid box is a project and links to it on the home page; a dashed box is hardware
+or someone else's software and is not a link.
 
 Type has three jobs and three faces. [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next),
 designed by the Braille Institute for legibility first, sets the interface and headings. Source
 Serif 4 sets anything meant to be read at length, at 18 to 20px in essays. Iosevka appears only where
-the content is literally code or a drawing made of characters. The palette is cool paper and graphite
-ink with one accent, patch-cable blue, which is also the web's own colour for a link: blue means "you
-can go here" or "you are here", and nothing else. Labels are written in sentence case.
+the content is literally code, a repository name, or a drawing made of characters. The palette is
+warm paper and warm ink with one accent, burnt orange: it means "you can go here", "you are here",
+or "this is the kind of thing it is", and nothing else. Labels are written in sentence case. Pictures
+and the panels that hold them are rounded, and one soft shadow lifts a screenshot off its panel;
+both come from tokens.
 
 Essays are built to be read rather than scrolled past. The description becomes a standfirst; a
 contents list sits in a rail beside the text on a wide screen (folded above it on a phone) and marks
@@ -35,13 +38,15 @@ when search is opened. The only motion is the essay
 title travelling from the list into the page, a cross-document view transition that needs no
 JavaScript and is off for anyone who has asked for reduced motion.
 
-Generic AI-generated sites converge on the same choices — Inter, a purple-to-blue gradient, a grid of
-identically rounded cards — and then, once those became recognisable, on a second set: frosted
-headers, tracked capital labels, metadata strung together with middle dots, arrows tacked onto links,
-and a warm-paper, serif, single-red-accent look that this site itself used to wear.
-`tests/design/tokens.test.ts` fails the build if any of them come back, and recomputes every contrast
-ratio from the tokens: AAA for body and muted text, 3:1 for the diagram's lines.
-`tests/components/stack-map.test.ts` refuses a box for a project that is not in the Work list.
+Generic AI-generated sites converge on the same choices — Inter, a purple-to-blue gradient, glowing
+blobs, a grid of identically rounded cards — and then, once those became recognisable, on a second
+set: frosted headers, tracked capital labels, metadata strung together with middle dots, and arrows
+tacked onto links. `tests/design/tokens.test.ts` fails the build if any of them come back. Rounded
+corners, a shadow and a gradient are allowed, but bounded: every radius and shadow must be a token,
+and a gradient may only be mixed from the palette's own colours. The same file recomputes every
+contrast ratio from the tokens: AAA for body and muted text, on paper and on the panel surface, and
+3:1 for the diagram's lines.
+`tests/components/stack-map.test.ts` refuses a box for a project that is not in `projects.ts`.
 `tests/build/output.test.ts` checks the built pages: every link and fragment resolves, zero axe
 violations, unique view-transition names, each essay's contents list mirrors its sections, and the
 font, stylesheet, and JavaScript budgets hold. Every design value lives in `src/styles/global.css` as
@@ -94,13 +99,14 @@ from the build, the feed, and the sitemap.
 
 ## Adding a project
 
-The home page list is hand-curated in `src/data/projects.ts` — edit that one file. Tests assert every
+The home page is hand-curated in `src/data/projects.ts` — edit that one file. Tests assert every
 entry has a valid `https://github.com/jaypetez/<name>` URL, a license from the allowed set, a status
 (`active`, `maintained`, `experimental`, or `archived`, set from the repository's real activity),
-and a description that reads as a real sentence. If the project belongs in the stack map, add it to
-`src/data/stack.ts` too. Two optional fields put a second link in the row:
-`docs` for hosted documentation, and `live` for a hosted build of the project itself, which
-renders as `try it`.
+and a description that reads as a real sentence. A new project appears in the "More projects" list,
+which needs a one-line `tagline`; the four large cards are named in `FEATURED` and laid out by hand
+in `src/pages/index.astro`. If the project belongs in the stack map, add it to `src/data/stack.ts`
+too. Optional fields add links: `docs` for hosted documentation, `live` for a hosted build (shown as
+"Try it"), `page` for a page of its own under `/work/`, and `writeup` for an essay about it.
 
 ## Tests
 
@@ -110,9 +116,9 @@ Four tiers, all gating deployment:
 - **`tests/components/`** — `.astro` components rendered via Astro's Container API, asserting the
   accessibility contract (`aria-current`, labelled landmarks, hidden decorative glyphs).
 - **`tests/content/`** + **`tests/design/`** — editorial rules the schema can't express, and the
-  anti-slop guard: no gradients, shadows, or frosted glass, no Inter or its successors, no tracked
-  capitals or middle-dot strings, no off-token `border-radius`, no hard-coded `z-index`, and contrast
-  ratios recomputed from the tokens rather than eyeballed.
+  anti-slop guard: no frosted glass, no Inter or its successors, no tracked capitals or middle-dot
+  strings, no off-token `border-radius` or `box-shadow`, no gradient with a hard-coded colour, no
+  hard-coded `z-index`, and contrast ratios recomputed from the tokens rather than eyeballed.
 - **`tests/build/`** — the real `dist/` output: every internal link and fragment resolves, zero axe
   violations, one `h1` per page, skip link before the nav, no arrows in link text, unique
   view-transition names, and the font, stylesheet, and JavaScript budgets.

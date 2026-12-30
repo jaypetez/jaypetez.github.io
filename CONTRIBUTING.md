@@ -27,17 +27,19 @@ build. They aren't accidents:
 
 | Rule | Where |
 | --- | --- |
-| No gradients of any kind, no `box-shadow`, no `backdrop-filter` | `tests/design/tokens.test.ts` |
+| No `backdrop-filter`, no blur filter, no `text-shadow` or `drop-shadow` | `tests/design/tokens.test.ts` |
+| `box-shadow` only `none` or a `--shadow-*` token; a gradient may name only `--color-*` tokens, never a hard-coded colour | same |
 | No `Inter`, no bare system-sans stack, none of Geist, Space Grotesk, Instrument, Syne, Fraunces, DM Sans, Manrope, Plus Jakarta | same |
 | No `text-transform: uppercase`, no middle-dot separators in CSS `content` | same |
-| `border-radius` only from the token set (`0` or `--radius-chip`) | same |
+| `border-radius` only from the `--radius-*` scale (or `0`, or `inherit`) | same |
 | `z-index` only from the `--z-*` scale | same |
-| Contrast recomputed from tokens: AA minimum, AAA for body and muted text (on paper and on the code surface), 3:1 for diagram lines | same |
+| Contrast recomputed from tokens: AA minimum, AAA for body and muted text (on paper and on the panel surface), AA for the label on the filled button, 3:1 for diagram lines | same |
 | 8px spacing base unit, prose measure 65–75 characters, strictly increasing type scale | same |
 | `@view-transition` only inside the `prefers-reduced-motion: no-preference` guard in `global.css` | same |
-| Every stack-map box names a project in `src/data/projects.ts` and links to its row | `tests/components/stack-map.test.ts` |
+| Every stack-map box names a project in `src/data/projects.ts` and links to it on the home page | `tests/components/stack-map.test.ts`, `tests/build/output.test.ts` |
+| The home page's four cards are in reading order in the source and never reordered in CSS; each card's name goes to its best page | `tests/build/output.test.ts` |
 | One `h1` per page, skip link before the nav, zero axe violations | `tests/build/output.test.ts` |
-| Every internal link resolves, every fragment link on every page has a target | same |
+| Every internal link resolves, and every fragment link has a target, on its own page or another | same |
 | No arrows (`→`, `&rarr;`) in link text | same |
 | View-transition names unique per page; each essay's list row and `h1` share one | same |
 | Two preloaded fonts, under 100 KB of fonts plus stylesheet, under 6 KB of JavaScript on every page | same |
