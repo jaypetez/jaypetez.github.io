@@ -10,8 +10,13 @@ import { describe, expect, it } from 'vitest';
  * rather than happening by accident six months from now.
  *
  * Each rule maps to a documented tell of generic AI-generated web design:
- * the Inter default, the purple-to-blue gradient, and the grid of identically
- * rounded cards.
+ * the Inter default, the purple-to-blue gradient, the glow, and the grid of
+ * identically rounded cards.
+ *
+ * Rounded corners, a shadow and a gradient are allowed since the December 2026
+ * redesign, but only as bounded devices: every radius and every shadow comes
+ * from a token in global.css, and a gradient may only be mixed from the
+ * palette's own colour tokens. What stays refused outright is listed below.
  */
 
 const ROOT = process.cwd();
@@ -86,6 +91,7 @@ const palette = (theme: 'light' | 'dark') => ({
   accent: token('color-accent', theme),
   surface: token('color-surface', theme),
   line: token('color-line', theme),
+  onAccent: token('color-on-accent', theme),
 });
 
 const LIGHT = palette('light');
@@ -122,9 +128,21 @@ describe('colour contrast is computed, not eyeballed', () => {
     expect(contrast(DARK.muted, DARK.surface)).toBeGreaterThanOrEqual(7);
   });
 
+  it('holds the panel surface to the same standard as paper, since cards set text on it', () => {
+    // Body text AAA; the accent (a card's kind, its links) AA.
+    expect(contrast(LIGHT.fg, LIGHT.surface)).toBeGreaterThanOrEqual(7);
+    expect(contrast(DARK.fg, DARK.surface)).toBeGreaterThanOrEqual(7);
+  });
+
+  it('keeps the label on the one filled button readable in both themes', () => {
+    expect(contrast(LIGHT.onAccent, LIGHT.accent)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(DARK.onAccent, DARK.accent)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('draws diagram lines at 3:1 or better, the WCAG floor for meaningful non-text marks', () => {
     // The stack map's connectors and dashed borders carry meaning, so they use
-    // --color-line rather than the decorative hairline tokens.
+    // --color-line rather than the decorative hairline tokens. So does a card's
+    // border under the pointer.
     expect(contrast(LIGHT.line, LIGHT.bg)).toBeGreaterThanOrEqual(3);
     expect(contrast(DARK.line, DARK.bg)).toBeGreaterThanOrEqual(3);
   });
@@ -133,18 +151,40 @@ describe('colour contrast is computed, not eyeballed', () => {
 // -------------------------------------------------------------- anti-slop ---
 
 describe('anti-slop rules', () => {
-  it('uses no gradients anywhere — the loudest generic tell', () => {
+  it('mixes any gradient from the palette only — never a hard-coded colour, never a glow', () => {
+    // A gradient is allowed as a quiet surface. The purple-to-blue wash and
+    // the blurred blob are not, and both need a colour the palette does not
+    // have, so a gradient may only name colour tokens (or transparent).
     for (const { file, css } of styles) {
-      expect(stripComments(css), `gradient found in ${file}`).not.toMatch(
-        /(linear|radial|conic)-gradient/,
-      );
+      for (const [gradient] of stripComments(css).matchAll(
+        /(?:repeating-)?(?:linear|radial|conic)-gradient\((?:[^()]|\([^()]*\))*\)/g,
+      )) {
+        expect(gradient, `hard-coded colour in a gradient in ${file}`).not.toMatch(
+          /#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch)\(/,
+        );
+        expect(gradient, `gradient in ${file} uses no colour token`).toMatch(/var\(--color-/);
+      }
+      expect(stripComments(css), `blur filter in ${file}`).not.toMatch(/filter:\s*[^;]*blur\(/);
     }
   });
 
-  it('draws no box-shadow anywhere — depth is not a device a printout has', () => {
+  it('draws shadows only from the shadow tokens, and never under text', () => {
+    // Depth is one device with one definition: a screenshot lifted off its
+    // panel. A shadow written out in a component is how a second one appears.
     for (const { file, css } of styles) {
-      expect(stripComments(css), `box-shadow found in ${file}`).not.toMatch(/box-shadow\s*:/);
+      const clean = stripComments(css);
+      for (const decl of clean.matchAll(/box-shadow\s*:\s*([^;]+);/g)) {
+        expect(decl[1]!.trim(), `${file} writes out a box-shadow`).toMatch(
+          /^(none|var\(--shadow-[a-z-]+\))$/,
+        );
+      }
+      expect(clean, `text-shadow found in ${file}`).not.toMatch(/text-shadow\s*:/);
+      expect(clean, `drop-shadow found in ${file}`).not.toMatch(/drop-shadow\(/);
     }
+    const shadows = [...GLOBAL_CSS.matchAll(/--shadow-[a-z-]+\s*:/g)];
+    expect(shadows.length).toBeGreaterThan(0);
+    // One or two definitions is a system; more is decoration.
+    expect(shadows.length).toBeLessThanOrEqual(2);
   });
 
   it('keeps the type scale strictly increasing from xs to 3xl', () => {
@@ -171,13 +211,30 @@ describe('anti-slop rules', () => {
   });
 
   it('sets border-radius only from the token scale', () => {
-    const allowed = new Set(['0', 'var(--radius-none)', 'var(--radius-chip)']);
+    // Every corner on the site is one of the radius tokens, so the cards, the
+    // pictures and the chips stay one family. `inherit` passes a card's own
+    // radius to the link stretched over it.
+    const part = /^(0|inherit|var\(--radius-(none|chip|sm|md|lg|pill)\))$/;
     for (const { file, css } of styles) {
-      for (const decl of stripComments(css).matchAll(/border-radius:\s*([^;]+);/g)) {
-        const value = decl[1]!.trim();
-        expect(allowed, `${file} sets border-radius: ${value}`).toContain(value);
+      for (const decl of stripComments(css).matchAll(
+        /border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius:\s*([^;]+);/g,
+      )) {
+        for (const value of decl[1]!.trim().split(/\s+/)) {
+          expect(value, `${file} sets a radius of ${decl[1]!.trim()}`).toMatch(part);
+        }
       }
     }
+  });
+
+  it('keeps the radius scale short and strictly increasing', () => {
+    const px = (name: string) => {
+      const match = GLOBAL_CSS.match(new RegExp(`--radius-${name}:\\s*([\\d.]+)(px|rem)?;`));
+      expect(match, `--radius-${name} is not defined`).not.toBeNull();
+      return Number(match![1]) * (match![2] === 'rem' ? 16 : 1);
+    };
+    const scale = ['none', 'chip', 'sm', 'md', 'lg', 'pill'].map(px);
+    for (let i = 1; i < scale.length; i++) expect(scale[i]!).toBeGreaterThan(scale[i - 1]!);
+    expect([...GLOBAL_CSS.matchAll(/--radius-[a-z]+\s*:/g)]).toHaveLength(scale.length);
   });
 
   it('declares exactly one accent hue across both themes', () => {

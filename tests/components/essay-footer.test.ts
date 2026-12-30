@@ -24,6 +24,12 @@ describe('EssayFooter', () => {
     expect(html).toContain('The newer one');
   });
 
+  it('says which way each neighbour lies, in words, above its title', async () => {
+    const html = await render({ older, newer });
+    expect(html).toMatch(/rel="prev"[^>]*>\s*<span class="way"[^>]*>Older<\/span>/);
+    expect(html).toMatch(/rel="next"[^>]*>\s*<span class="way"[^>]*>Newer<\/span>/);
+  });
+
   it('leaves out a side that has no essay, at either end of the list', async () => {
     const html = await render({ older });
     expect(html).toContain('rel="prev"');

@@ -1,15 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CLOSED_SOURCE,
-  isOpen,
+  FEATURED,
   LICENSES,
+  projectHref,
+  projectNamed,
   projects,
   STATUSES,
-  type ClosedProject,
 } from '../../src/data/projects';
-
-const open = projects.filter(isOpen);
-const closed = projects.filter((p): p is ClosedProject => !isOpen(p));
 
 describe('projects data', () => {
   it('lists every project', () => {
@@ -21,6 +18,7 @@ describe('projects data', () => {
       'sidekick',
       'famlobster',
       'byrdman',
+      'jam',
       'agent-gpu',
       'gbrain-copilot',
     ]);
@@ -33,32 +31,12 @@ describe('projects data', () => {
   it.each(projects.map((p) => [p.name, p] as const))('%s has required fields', (_name, project) => {
     expect(project.name).toMatch(/^[a-z0-9-]+$/);
     expect(project.language.length).toBeGreaterThan(0);
-    expect([...LICENSES, CLOSED_SOURCE]).toContain(project.license);
+    // Everything listed is open source, so every licence is a real one.
+    expect(LICENSES).toContain(project.license);
     expect(STATUSES).toContain(project.status);
   });
 
-  it('marks exactly the projects without a repository as closed source', () => {
-    // byrdman's code stays private, so the essay about it is the link.
-    expect(closed.map((p) => p.name)).toEqual(['byrdman']);
-    for (const project of open) expect(LICENSES).toContain(project.license);
-  });
-
-  it.each(closed.map((p) => [p.name, p] as const))(
-    '%s links to its writeup on this site, and claims nothing it cannot show',
-    (_name, project) => {
-      expect(project.license).toBe(CLOSED_SOURCE);
-      expect(project.repo).toBeUndefined();
-      // Root-relative with a trailing slash, like every internal link; the
-      // built-output test then fails the build if the essay does not exist.
-      expect(project.writeup).toMatch(/^\/writing\/[a-z0-9-]+\/$/);
-      expect(project.stars, 'stars are a GitHub number').toBeUndefined();
-      // Its own page, if it has one, lives under /work/ and is built from
-      // src/pages/work/, so the built-output crawl catches a missing one.
-      if (project.page !== undefined) expect(project.page).toMatch(/^\/work\/[a-z0-9-]+\/$/);
-    },
-  );
-
-  it.each(open.map((p) => [p.name, p] as const))(
+  it.each(projects.map((p) => [p.name, p] as const))(
     '%s repo URL points at the right owner over https',
     (_name, project) => {
       const url = new URL(project.repo);
@@ -67,6 +45,15 @@ describe('projects data', () => {
       expect(url.pathname).toBe(`/jaypetez/${project.name}`);
     },
   );
+
+  it('records each licence and language as the repository states them', () => {
+    const facts = Object.fromEntries(projects.map((p) => [p.name, [p.language, p.license]]));
+    // byrdman was closed source until December 2026; it is GPL-3.0 now.
+    expect(facts.byrdman).toEqual(['Kotlin', 'GPL-3.0']);
+    expect(facts.stride).toEqual(['Kotlin', 'Apache-2.0']);
+    expect(facts.ideaforge).toEqual(['Kotlin', 'MIT']);
+    expect(facts.jam).toEqual(['JavaScript', 'MIT']);
+  });
 
   it.each(projects.map((p) => [p.name, p] as const))(
     '%s description is a real sentence, not a stub',
@@ -78,6 +65,42 @@ describe('projects data', () => {
       expect(project.description.toLowerCase()).not.toContain('lorem ipsum');
     },
   );
+
+  it('features four projects that exist, each once', () => {
+    expect([...FEATURED]).toEqual(['byrdman', 'jam', 'ideaforge', 'stride']);
+    for (const name of FEATURED) expect(projectNamed(name).name).toBe(name);
+    expect(() => projectNamed('no-such-project')).toThrow(/no-such-project/);
+  });
+
+  it('gives every project outside the featured four one line for the list', () => {
+    const featured: readonly string[] = FEATURED;
+    for (const project of projects.filter((p) => !featured.includes(p.name))) {
+      expect(project.tagline, `${project.name} has no tagline`).toBeDefined();
+      // One line in the list at a laptop width, and a sentence.
+      expect(project.tagline!.length).toBeLessThanOrEqual(110);
+      expect(project.tagline!.trimEnd()).toMatch(/[.!?]$/);
+    }
+  });
+
+  it('sends a visitor to a project’s own page when it has one, otherwise to its repository', () => {
+    // Root-relative with a trailing slash, like every internal link; the
+    // built-output crawl then fails the build if the page does not exist.
+    const withPage = projects.filter((p) => p.page !== undefined);
+    expect(withPage.map((p) => p.name)).toEqual(['byrdman']);
+    for (const project of withPage) {
+      expect(project.page).toMatch(/^\/work\/[a-z0-9-]+\/$/);
+      expect(projectHref(project)).toBe(project.page);
+    }
+    for (const project of projects.filter((p) => p.page === undefined)) {
+      expect(projectHref(project)).toBe(project.repo);
+    }
+  });
+
+  it('links an essay about how a project is built only on this site', () => {
+    const written = projects.filter((p) => p.writeup !== undefined);
+    expect(written.map((p) => p.name)).toEqual(['byrdman']);
+    for (const project of written) expect(project.writeup).toMatch(/^\/writing\/[a-z0-9-]+\/$/);
+  });
 
   it('only records a star count when there is one worth showing', () => {
     for (const project of projects) {
@@ -98,7 +121,7 @@ describe('projects data', () => {
 
   it('links a hosted build over https when a project has one', () => {
     const hosted = projects.filter((p) => p.live !== undefined);
-    // ideaforge runs in the browser, so the repo is not the useful link.
+    // ideaforge runs in the browser, so the repo is not the only useful link.
     expect(hosted.map((p) => p.name)).toEqual(['ideaforge']);
     for (const project of hosted) {
       expect(new URL(project.live!).protocol).toBe('https:');

@@ -14,7 +14,7 @@ interface Props {
    * left and a margin for notes on the right. The header and footer widen
    * with it so all three share the same edges.
    */
-  width?: 'default' | 'wide';
+  width?: 'default' | 'wide' | 'home';
   /**
    * A root-relative image for link previews, on pages that will be shared on
    * their own (a project's page, say). Without one, previews stay text-only.
@@ -115,7 +115,7 @@ const fullTitle = title === SITE_NAME ? title : `${title} — ${SITE_NAME}`;
     </script>
   </head>
 
-  <body data-width={width === 'wide' ? 'wide' : undefined}>
+  <body data-width={width === 'default' ? undefined : width}>
     <!-- First focusable element on the page, so keyboard users can bypass the nav. -->
     <a class="skip-link" href="#main">
       Skip to content

@@ -48,10 +48,12 @@ const {
   <div class="progress" aria-hidden="true"></div>
 
   <article class="post" data-pagefind-body>
-    <header>
-      <h1 class="title" style={`view-transition-name: post-${id}`}>
-        {title}
-      </h1>
+    <header class="head">
+      <!-- Where this page sits, and the way back to the list it came from. -->
+      <p class="crumb" data-pagefind-ignore>
+        <a href="/writing/">Writing</a>
+      </p>
+      <h1 style={`view-transition-name: post-${id}`}>{title}</h1>
       <!-- The standfirst: the description, which already says what the essay
            argues in one or two sentences, set where a reader decides to start. -->
       <p class="standfirst serif">{description}</p>
@@ -74,55 +76,103 @@ const {
 
 <style>
   .post {
-    padding-block: var(--space-8) 0;
+    padding-block: var(--space-6) 0;
   }
 
-  header {
-    max-width: 48rem;
-    margin-bottom: var(--space-6);
+  /* The header is set like the home page's opening: a small ember label, a
+     bold headline, a sentence in graphite. It closes on a hairline, and the
+     text starts under it. */
+  .head {
+    max-width: 50rem;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-rule);
   }
 
-  /* Fluid between the display steps, so a two-line title on a phone does not
-     become four. */
+  .crumb {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .crumb a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    text-decoration: none;
+  }
+
+  .crumb a:hover {
+    text-decoration: underline;
+  }
+
+  /* On paper there is no list to go back to. */
+  @media print {
+    .crumb {
+      display: none;
+    }
+  }
+
+  /* The home page's headline, a step smaller: 32px on a phone to 52px on a
+     desk, so a long title on a phone runs to four lines and not six. */
   h1 {
-    font-size: var(--text-display);
-    line-height: var(--leading-tight);
+    font-size: clamp(2rem, 1.5109rem + 2.1739vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
   }
 
   .standfirst {
+    max-width: 40rem;
     margin-block: var(--space-3);
     color: var(--color-muted);
     font-size: var(--text-xl);
     line-height: var(--leading-snug);
   }
 
+  /* Above the text the contents panel is exactly as wide as the text under
+     it: the measure is in ch, so it is taken in the text's own face and size,
+     and the list inside sets its own. */
   .rail {
+    max-width: var(--measure);
     margin-bottom: var(--space-4);
+    font-family: var(--face-serif);
+    font-size: var(--text-prose);
   }
 
   .after {
     margin-top: var(--space-8);
   }
 
+  @media (min-width: 48rem) {
+    .post {
+      padding-top: var(--space-8);
+    }
+
+    .head {
+      margin-bottom: var(--space-6);
+    }
+  }
+
   /*
    * From 64rem: a contents rail on the left, sticky beside the text, with the
-   * header and footer aligned to the text column rather than the rail. The
-   * rail sits in the body row only, so it starts level with the first
-   * paragraph and stops with the essay, never riding over the footer.
+   * header and footer aligned to the text column rather than the rail, so
+   * the title, the standfirst and the text share one left edge. The rail
+   * sits in the body row only, so it starts level with the first paragraph
+   * and stops with the essay, never riding over the footer.
    */
   @media (min-width: 64rem) {
     .post {
       display: grid;
       grid-template-columns: var(--rail) minmax(0, 1fr);
       grid-template-areas:
-        '. header'
+        '. head'
         'rail body'
         '. after';
       column-gap: var(--space-6);
     }
 
-    header {
-      grid-area: header;
+    .head {
+      grid-area: head;
     }
 
     .essay-body {
@@ -139,6 +189,7 @@ const {
       top: var(--space-4);
       grid-area: rail;
       align-self: start;
+      max-width: none;
       max-height: calc(100dvh - var(--space-8));
       margin-bottom: 0;
       overflow-y: auto;
@@ -154,13 +205,19 @@ const {
     .post {
       grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail);
       grid-template-areas:
-        '. header header'
+        '. head head'
         'rail body .'
         '. after .';
     }
 
     .essay-body {
       max-width: none;
+    }
+
+    /* The footer's pair of essays may use the margin too. */
+    .after {
+      grid-column: 2 / -1;
+      max-width: 50rem;
     }
   }
 </style>

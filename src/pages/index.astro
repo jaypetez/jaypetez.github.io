@@ -1,47 +1,283 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectRow from '../components/ProjectRow.astro';
 import PostRow from '../components/PostRow.astro';
-import StackMap from '../components/StackMap.astro';
-import { projects } from '../data/projects';
+import { FEATURED, projectHref, projectNamed, projects } from '../data/projects';
 import { publishedPosts } from '../lib/posts';
+
+import byrdmanShot from '../assets/home/byrdman-meadows.png';
+import strideLight from '../assets/home/stride-dashboard-light.png';
+import strideDark from '../assets/home/stride-dashboard-dark.png';
+import ideaforgeLight from '../assets/home/ideaforge-interview-light.png';
+import ideaforgeDark from '../assets/home/ideaforge-interview-dark.png';
 
 const posts = publishedPosts<CollectionEntry<'blog'>>(
   await getCollection('blog'),
   import.meta.env.DEV,
 );
 const latest = posts.slice(0, 3);
+
+const byrdman = projectNamed('byrdman');
+const jam = projectNamed('jam');
+const ideaforge = projectNamed('ideaforge');
+const stride = projectNamed('stride');
+const featured: readonly string[] = FEATURED;
+const rest = projects.filter((p) => !featured.includes(p.name));
+
+const IDEAFORGE_ALT =
+  'An ideaforge interview: the question “What would annoy your two teammates enough to stop?” with four suggested answers.';
+const STRIDE_ALT =
+  'Stride’s dashboard on demo data: fitness, fatigue and form as large numbers, above the next workout, an easy 45 minute run.';
 ---
 
 <BaseLayout
+  width="home"
   title="Jayson Petersen"
-  description="Jayson Petersen builds AI agents, self-hosted LLM tooling, and the infrastructure that runs them. Projects, mostly open source, and writing."
+  description="Jayson Petersen builds AI agents, apps, and the tools that run them: a phone game, a running coach, shared Claude Code sessions, and more. All open source."
 >
   <!--
-    The cover: what I do in one sentence, then the stack that sentence refers
-    to. The name is already in the header and the title, so the headline is
-    the work rather than the person.
+    The cover is one composition: the sentence, and four projects at four
+    sizes, so the range is on screen before anything is scrolled. The source
+    order is the reading order at every width (the sentence, the game, the
+    shared session, the interviewer, the coach); from 75rem a grid places the
+    same five pieces so that the seam on the left falls lower than the seam on
+    the right, and it stops reading as a grid of cards.
   -->
-  <section class="intro">
-    <h1>I build agents that do real work, and the infrastructure that keeps them running.</h1>
-    <p class="sub serif">Self-hosted, model-agnostic, and open source.</p>
-    <StackMap />
-  </section>
-
-  <section aria-labelledby="work" data-pagefind-body data-pagefind-meta="title:Work">
-    <div class="section-head">
-      <h2 id="work">Work</h2>
-      <a href="https://github.com/jaypetez">Open source on GitHub</a>
+  <section
+    class="stage"
+    aria-labelledby="featured"
+    data-pagefind-body
+    data-pagefind-meta="title:Work"
+  >
+    <div class="intro">
+      <h1>I build AI agents, apps, and the tools that run them.</h1>
+      <p class="sub">
+        A phone game, a running coach, shared Claude Code sessions, and more. All open source.
+      </p>
+      <p class="actions">
+        <a class="button" href="https://github.com/jaypetez">
+          Code on GitHub
+        </a>
+        <a href="#more">More projects</a>
+        <a href="/writing/">Writing</a>
+      </p>
+      <h2 id="featured" class="visually-hidden">
+        Featured projects
+      </h2>
     </div>
-    {projects.map((project) => (
-      <ProjectRow project={project} />
-    ))}
+
+    <article class="card c-byrdman" id="project-byrdman">
+      <div class="cap">
+        <div class="lead">
+          <ul class="facts">
+            <li class="kind">Game</li>
+            <li>{byrdman.language}</li>
+            <li>{byrdman.license}</li>
+          </ul>
+          <h3>
+            <a class="main" href={projectHref(byrdman)}>
+              byrdman
+            </a>
+          </h3>
+        </div>
+        <p class="what">
+          A side-scrolling platformer for phones, about a round bird who can&rsquo;t quite fly. In
+          closed testing on Android, with iOS in progress.
+        </p>
+        <p class="links">
+          <a href={byrdman.repo} rel="noopener">
+            Source
+          </a>
+          <a href={byrdman.writeup}>How it&rsquo;s built</a>
+        </p>
+      </div>
+      <div class="shot full">
+        <Image
+          src={byrdmanShot}
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 75rem) 46rem, (min-width: 60rem) 58vw, 100vw"
+          alt="Byrdman in play: a small yellow pixel-art bird in mid-jump over green meadows, with coins ahead, three hearts and a stage counter."
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </article>
+
+    <article class="card c-jam" id="project-jam">
+      <div class="cap">
+        <ul class="facts">
+          <li class="kind">Shared session</li>
+          <li>{jam.language}</li>
+          <li>{jam.license}</li>
+        </ul>
+        <div class="name">
+          <h3>
+            <a class="main" href={projectHref(jam)} rel="noopener">
+              jam<span class="visually-hidden"> on GitHub</span>
+            </a>
+          </h3>
+          <p class="links" aria-hidden="true">
+            <span>Source</span>
+          </p>
+        </div>
+        <p class="what">Several people in one Claude Code session, from any browser.</p>
+      </div>
+      <!--
+        Drawn in HTML from the scene in jam's own README illustration, so it is
+        set at reading size and reflows instead of being cropped. It is a
+        picture of a room, not a room: one image to a screen reader.
+      -->
+      <div
+        class="room"
+        role="img"
+        aria-label="An illustration of a jam room. Ann and Dee ask Claude to fix a failing test, Claude patches it and runs the suite, and a git push Dee asked for waits for an owner to allow or deny it."
+      >
+        <p>
+          <b>Ann</b> fix the failing checkout test? it&rsquo;s blocking the release.
+        </p>
+        <p>
+          <b>Dee</b> and the flaky cart one, if there&rsquo;s time.
+        </p>
+        <p>
+          <b class="claude">Claude</b> Both fail on a rounding error in the tax total. Patched it.
+          Running the suite now
+        </p>
+        <p class="tool">
+          <span>Bash</span> npm test <span class="passed">42 passed</span>
+        </p>
+        <div class="ask">
+          <p>
+            <b>Needs an owner</b> Dee&rsquo;s request runs <code>git push origin main</code>
+          </p>
+          <p class="choices">
+            <span>Allow</span>
+            <span>Deny</span>
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card c-ideaforge" id="project-ideaforge">
+      <div class="cap">
+        <ul class="facts">
+          <li class="kind">Interviewer</li>
+          <li>{ideaforge.language}</li>
+          <li>{ideaforge.license}</li>
+        </ul>
+        <div class="name">
+          <h3>
+            <a class="main" href={projectHref(ideaforge)} rel="noopener">
+              ideaforge<span class="visually-hidden"> on GitHub</span>
+            </a>
+          </h3>
+          <p class="links">
+            <span aria-hidden="true">Source</span>
+            <a href={ideaforge.live}>Try it</a>
+          </p>
+        </div>
+        <p class="what">Asks one question at a time until a rough idea is a prompt you can use.</p>
+      </div>
+      <div class="shot">
+        <Image
+          class="only-light"
+          src={ideaforgeLight}
+          width={880}
+          alt={IDEAFORGE_ALT}
+          loading="lazy"
+        />
+        <Image
+          class="only-dark"
+          src={ideaforgeDark}
+          width={880}
+          alt={IDEAFORGE_ALT}
+          loading="lazy"
+        />
+      </div>
+    </article>
+
+    <article class="card c-stride" id="project-stride">
+      <div class="cap">
+        <ul class="facts">
+          <li class="kind">Coach</li>
+          <li>{stride.language}</li>
+          <li>{stride.license}</li>
+        </ul>
+        <div class="name">
+          <h3>
+            <a class="main" href={projectHref(stride)} rel="noopener">
+              stride<span class="visually-hidden"> on GitHub</span>
+            </a>
+          </h3>
+          <p class="links" aria-hidden="true">
+            <span>Source</span>
+          </p>
+        </div>
+        <p class="what">
+          A running coach for your Strava history, as a web UI, a CLI, an HTTP API and an MCP
+          server.
+        </p>
+      </div>
+      <div class="shot">
+        <Image class="only-light" src={strideLight} width={1240} alt={STRIDE_ALT} loading="lazy" />
+        <Image class="only-dark" src={strideDark} width={1240} alt={STRIDE_ALT} loading="lazy" />
+      </div>
+    </article>
   </section>
 
-  <section aria-labelledby="writing">
-    <div class="section-head">
+  <!-- The rest: one line each, in columns that line up. -->
+  <section
+    class="band"
+    id="more"
+    aria-labelledby="more-h"
+    data-pagefind-body
+    data-pagefind-meta="title:Work"
+  >
+    <div class="band-head">
+      <h2 id="more-h">More projects</h2>
+      <p>Agents, local models, and the plumbing between them.</p>
+      <a href="https://github.com/jaypetez">Everything on GitHub</a>
+    </div>
+    <ul class="index">
+      {rest.map((project) => (
+        <li id={`project-${project.name}`}>
+          <h3>
+            <a href={projectHref(project)} rel="noopener">
+              {project.name}
+            </a>
+          </h3>
+          <p class="line">{project.tagline ?? project.description}</p>
+          <ul class="facts">
+            <li>{project.language}</li>
+            <li>{project.license}</li>
+            {project.stars !== undefined && (
+              <li>
+                {/* The glyph is decorative; the number needs the word for screen readers. */}
+                <span aria-hidden="true">&#9733;</span>
+                <span class="visually-hidden">GitHub stars:</span>
+                {project.stars}
+              </li>
+            )}
+            {project.docs && (
+              <li>
+                <a href={project.docs}>Docs</a>
+              </li>
+            )}
+            {project.live && (
+              <li>
+                <a href={project.live}>Try it</a>
+              </li>
+            )}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="writing">
+    <div class="band-head">
       <h2 id="writing">Writing</h2>
+      <p>Essays on building with agents, and on running the models yourself.</p>
       <a href="/writing/">{posts.length === 1 ? 'The one essay' : `All ${posts.length} essays`}</a>
     </div>
     {latest.length === 0 ? (
@@ -57,46 +293,536 @@ const latest = posts.slice(0, 3);
 </BaseLayout>
 
 <style>
+  /* ------------------------------------------------------------- the stage -- */
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-top: var(--space-1);
+  }
+
   .intro {
-    padding-block: var(--space-8) var(--space-6);
+    padding-block: var(--space-3) var(--space-2);
   }
 
   h1 {
-    max-width: 20em;
-    font-size: var(--text-display);
-    line-height: var(--leading-tight);
+    max-width: 13em;
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: var(--leading-hero);
+    letter-spacing: var(--tracking-hero);
   }
 
   .sub {
+    max-width: 30rem;
     margin-top: var(--space-2);
-    margin-bottom: var(--space-8);
     color: var(--color-muted);
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
+    line-height: 1.45;
   }
 
-  section + section {
-    margin-top: var(--space-8);
-  }
-
-  /* The section's name, with the way to see all of it at the far end. */
-  .section-head {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: var(--space-3);
-  }
-
-  .section-head a {
-    font-size: var(--text-sm);
+    gap: var(--space-1) var(--space-2);
+    align-items: center;
+    margin-top: var(--space-3);
     font-weight: 500;
   }
 
+  .button {
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+  }
+
+  /* -------------------------------------------------------------- one card -- */
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    /* Clear of the page top when a link elsewhere on the site jumps here. */
+    scroll-margin-top: var(--space-3);
+    transition: border-color var(--duration) var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--color-line);
+  }
+
+  /* "You are here": arrived from the stack map on the About page, or from a
+     project's own page. The border, not a tint, so the picture is unchanged. */
+  .card:target {
+    border-color: var(--color-accent);
+  }
+
+  /* The name is the link and the whole card is its target, so the ring for
+     keyboard focus goes round the card as well as the name. */
+  .card:has(.main:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .cap {
+    flex: none;
+    padding: 1.125rem var(--space-3) 0.875rem;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* The accent's one job inside a card: saying what kind of thing it is. */
+  .kind {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .card h3 {
+    margin-top: 0.125rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .main {
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  .main::after {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-base);
+    border-radius: inherit;
+    content: '';
+  }
+
+  .card:hover .main {
+    color: var(--color-accent);
+  }
+
+  /* Where else a card goes, always in view: its source, a hosted build, the
+     essay about it. "Source" on a card whose name already goes to GitHub is
+     the same destination, so there it is a label rather than a second link. */
+  .links {
+    display: flex;
+    flex: none;
+    gap: 0.875rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .links a {
+    position: relative;
+    z-index: var(--z-sticky);
+  }
+
+  .links span {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-faint);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .what {
+    margin-top: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  /* A screenshot sits on its panel at reading size and runs off the right and
+     bottom edges: a crop chosen for what stays in, not a thumbnail. */
+  .shot {
+    position: relative;
+    flex: none;
+    height: 13rem;
+    overflow: hidden;
+  }
+
+  .shot img {
+    position: absolute;
+    top: 0.375rem;
+    left: var(--space-3);
+    max-width: none;
+    border-top-left-radius: var(--radius-md);
+    box-shadow: var(--shadow-lift);
+    transition: transform var(--duration-slow) var(--ease);
+  }
+
+  .card:hover .shot img {
+    transform: translate(-3px, -3px);
+  }
+
+  .c-ideaforge .shot img {
+    width: clamp(20rem, 145%, 27.5rem);
+  }
+
+  .c-stride .shot img {
+    width: 38.75rem;
+  }
+
+  /* The game fills its card edge to edge; it is the picture on the page. */
+  .c-byrdman {
+    flex-direction: column-reverse;
+  }
+
+  .c-byrdman .links {
+    margin-top: var(--space-1);
+  }
+
+  .shot.full {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .shot.full img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-none);
+    box-shadow: none;
+    object-fit: cover;
+    object-position: 50% 30%;
+    image-rendering: pixelated;
+  }
+
+  .card:hover .shot.full img {
+    transform: scale(1.015);
+  }
+
+  /* ---------------------------------------------------------- jam's room --- */
+
+  /* A sheet of paper on the card, whole at every width: it grows with its
+     text instead of being cropped, so nothing in it is ever cut off. */
+  .room {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0.25rem var(--space-3) var(--space-3);
+    padding: 0.75rem var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-lift);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .room b {
+    margin-inline-end: 0.25rem;
+    font-weight: 700;
+  }
+
+  .room .claude {
+    color: var(--color-accent);
+  }
+
+  .tool {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--face-mono);
+    font-size: var(--text-xs);
+  }
+
+  .tool span {
+    color: var(--color-muted);
+  }
+
+  .tool .passed {
+    margin-inline-start: auto;
+  }
+
+  .ask {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--space-2);
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .ask b {
+    display: block;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+  }
+
+  .ask code {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .choices {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .choices span {
+    padding: 0.125rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .choices span:first-child {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* ------------------------------------------------------------- layouts --- */
+
+  /* From 44rem the interviewer and the coach sit side by side, narrow and
+     wide. From 60rem the game and the shared session do too. */
+  @media (min-width: 44rem) {
+    .stage {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .intro,
+    .c-byrdman,
+    .c-jam {
+      grid-column: 1 / -1;
+    }
+
+    .c-ideaforge {
+      grid-column: span 5;
+    }
+
+    .c-stride {
+      grid-column: span 7;
+    }
+
+    .c-jam .cap {
+      padding-bottom: 0.625rem;
+    }
+  }
+
+  @media (min-width: 60rem) and (max-width: 74.99rem) {
+    .c-byrdman {
+      grid-column: span 7;
+    }
+
+    .c-jam {
+      grid-column: span 5;
+    }
+
+    /* The game's picture takes whatever height the session's card needs. */
+    .shot.full {
+      flex: 1 1 auto;
+      min-height: 15rem;
+      aspect-ratio: auto;
+    }
+  }
+
+  /*
+   * The composition. One grid as tall as the screen, so the four cards are in
+   * view on a laptop without scrolling. Three rows: the sentence sets the
+   * first, the bottom pair is a fixed share of the height, and the middle
+   * takes what is left. The game spans the first two on the right; the shared
+   * session spans the last two on the left. If the session's card ever needs
+   * more room than that, the middle row grows and the stage gets taller,
+   * rather than anything being cut off.
+   */
+  @media (min-width: 75rem) {
+    .stage {
+      --stage: clamp(41rem, 100dvh - 5.75rem, 49rem);
+
+      grid-template-columns: minmax(0, 28fr) minmax(0, 15fr) minmax(0, 20fr);
+      grid-template-rows: auto 1fr calc(var(--stage) * 0.4);
+      min-height: var(--stage);
+    }
+
+    .intro {
+      grid-area: 1 / 1;
+      padding-block: var(--space-1) var(--space-2);
+    }
+
+    h1 {
+      font-size: var(--text-hero-column);
+    }
+
+    .c-byrdman {
+      grid-area: 1 / 2 / 3 / 4;
+    }
+
+    .c-jam {
+      grid-area: 2 / 1 / 4 / 2;
+    }
+
+    .c-ideaforge {
+      grid-area: 3 / 2;
+    }
+
+    .c-stride {
+      grid-area: 3 / 3;
+    }
+
+    /* The room fills what its caption leaves, and its lines share the slack. */
+    .c-jam .room {
+      flex: 1 1 auto;
+      align-content: space-between;
+    }
+
+    .shot,
+    .shot.full {
+      flex: 1 1 0;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+
+    /* Under the game its caption runs as one bar: name, sentence, links. */
+    .c-byrdman .cap {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-3);
+      align-items: center;
+      padding-block: 0.875rem;
+    }
+
+    .c-byrdman .what {
+      margin-top: 0;
+    }
+
+    .c-byrdman .links {
+      margin-top: 0;
+      flex-direction: column;
+      gap: 0.125rem;
+      align-items: flex-end;
+    }
+  }
+
+  /* ----------------------------------------------- the list and the essays -- */
+
+  .band {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-12);
+    scroll-margin-top: var(--space-3);
+  }
+
+  .band-head p {
+    max-width: 22rem;
+    margin-block: var(--space-1);
+    color: var(--color-muted);
+  }
+
+  .band-head a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .band-head h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 60rem) {
+    .band {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 12fr);
+    }
+  }
+
+  .index,
   .posts {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .index > li {
+    display: grid;
+    gap: 0.125rem var(--space-3);
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: var(--space-3);
+  }
+
+  .index > li:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* "You are here", after following a box in the stack map: the panel colour
+     behind the row, bled into the gutter so the text does not move. */
+  .index > li:target {
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  /* A repository name is the one thing here that is literally code. */
+  .index h3 {
+    font-family: var(--face-mono);
+    font-size: var(--text-base);
+    font-weight: 500;
+  }
+
+  .index h3 a {
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  .index h3 a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .line {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  /* Name, sentence, facts: three columns that hold across every row. */
+  @media (min-width: 44rem) {
+    .index > li {
+      grid-template-columns: 9.5rem minmax(0, 1fr) 13.5rem;
+      align-items: baseline;
+    }
   }
 
   .empty {

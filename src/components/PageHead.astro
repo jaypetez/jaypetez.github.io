@@ -1,0 +1,74 @@
+---
+/**
+ * The opening of a page that lists things: the writing index, the topic
+ * pages, and search. One headline in the home page's bold, tight setting, one
+ * sentence under it in graphite, and whatever the page adds beneath that (the
+ * slot), so every list on the site starts the same way.
+ */
+interface Props {
+  title: string;
+  /** A small ember label above the headline, linking up a level. */
+  crumb?: { href: string; label: string } | undefined;
+}
+
+const { title, crumb } = Astro.props;
+---
+
+<div class="head">
+  {crumb && (
+    <p class="crumb">
+      <a href={crumb.href}>{crumb.label}</a>
+    </p>
+  )}
+  <h1>{title}</h1>
+  {Astro.slots.has('lede') && (
+    <p class="lede">
+      <slot name="lede" />
+    </p>
+  )}
+  <slot />
+</div>
+
+<style>
+  .head {
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .head {
+      padding-block: var(--space-8) var(--space-6);
+    }
+  }
+
+  .crumb {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .crumb a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    text-decoration: none;
+  }
+
+  .crumb a:hover {
+    text-decoration: underline;
+  }
+
+  /* The home page's headline: 34px on a phone to 56px on a desk. */
+  h1 {
+    font-size: clamp(2.125rem, 1.587rem + 2.3913vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .lede {
+    max-width: 36rem;
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+</style>

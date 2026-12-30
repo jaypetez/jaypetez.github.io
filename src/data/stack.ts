@@ -1,16 +1,17 @@
 /**
- * The stack the home page draws: which projects call which, as deployed.
+ * The stack the About page draws: which projects call which, as deployed.
  *
  * Kept apart from projects.ts because it describes relationships, not
  * projects. Every `project` here must name an entry in projects.ts
  * (tests/components/stack-map.test.ts holds that), so the map can never point
- * at something the Work list does not have. gbrain-copilot, famlobster and
- * byrdman are deliberately absent: the first runs inside the Copilot CLI, the
- * second calls Anthropic's API directly, and the third is a game, so none of
- * them goes through agent-gpu.
+ * at something the home page does not have. gbrain-copilot, famlobster, jam
+ * and byrdman are deliberately absent: the first runs inside the Copilot CLI,
+ * the second calls Anthropic's API directly, the third is a room around
+ * Claude Code, and the fourth is a game, so none of them goes through
+ * agent-gpu.
  */
 
-/** A box that is one of my projects, and links to its row in the Work list. */
+/** A box that is one of my projects, and links to it on the home page. */
 export interface ProjectNode {
   readonly kind: 'project';
   readonly project: string;

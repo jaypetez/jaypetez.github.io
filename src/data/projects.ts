@@ -1,16 +1,17 @@
 /**
- * The projects listed on the home page.
+ * The projects shown on the home page: four as large cards, the rest in the
+ * "More projects" list.
  *
  * Hand-curated on purpose: descriptions here are edited for the page rather than
  * pulled from the GitHub API at build time, so the copy stays tight and in my
  * voice. Every field is asserted by tests/unit/projects.test.ts.
  *
- * Most are open source and link to their repository. A closed-source project
- * has no repository to link, so it links to the essay that writes it up
- * instead, and says "Closed source" where the licence would go.
+ * Everything here is open source, so every entry has a repository. A project
+ * can also have a page of its own under /work/, a hosted build, hosted docs,
+ * and an essay about how it is built.
  */
 
-export const LICENSES = ['MIT', 'Apache-2.0'] as const;
+export const LICENSES = ['MIT', 'Apache-2.0', 'GPL-3.0'] as const;
 export type License = (typeof LICENSES)[number];
 
 /**
@@ -20,58 +21,53 @@ export type License = (typeof LICENSES)[number];
 export const STATUSES = ['active', 'maintained', 'experimental', 'archived'] as const;
 export type Status = (typeof STATUSES)[number];
 
-/** What a closed-source project shows in place of a licence. */
-export const CLOSED_SOURCE = 'Closed source';
-
-interface ProjectBase {
+export interface Project {
   /** Repository name, used verbatim as the display label. */
   readonly name: string;
   /** One or two sentences saying what it actually does. */
   readonly description: string;
+  /** One line for the "More projects" list, where the description is too long. */
+  readonly tagline?: string;
+  /** The largest language in the repository, as GitHub reports it. */
   readonly language: string;
+  readonly license: License;
   readonly status: Status;
+  /** Canonical repository URL. */
+  readonly repo: string;
+  /** Root-relative path of its own page under /work/, when it has one. */
+  readonly page?: string;
+  /** Root-relative path of the essay about how it is built. */
+  readonly writeup?: string;
   /** Optional hosted documentation, shown as a secondary link. */
   readonly docs?: string;
-  /** Optional hosted build of the thing itself, shown as a "try it" link. */
+  /** Optional hosted build of the thing itself, shown as a "Try it" link. */
   readonly live?: string;
   /** Omitted when zero — an unadorned "0" is noise, not information. */
   readonly stars?: number;
 }
 
-export interface OpenProject extends ProjectBase {
-  readonly license: License;
-  /** Canonical repository URL. */
-  readonly repo: string;
-  readonly writeup?: never;
+/**
+ * The best page to send someone to: the project's own page on this site when
+ * it has one, otherwise its repository.
+ */
+export const projectHref = (project: Project): string => project.page ?? project.repo;
+
+/** Looks a project up by name, and fails the build rather than render a gap. */
+export function projectNamed(name: string): Project {
+  const found = projects.find((p) => p.name === name);
+  if (!found) throw new Error(`No project named ${name} in projects.ts`);
+  return found;
 }
 
-export interface ClosedProject extends ProjectBase {
-  readonly license: typeof CLOSED_SOURCE;
-  readonly repo?: never;
-  /** Root-relative path of the essay about how it is built. */
-  readonly writeup: string;
-  /**
-   * Root-relative path of its own page under /work/, when it has one: the
-   * public face of something whose code can't be shown. The name links here
-   * when it exists, and the writeup becomes a secondary link.
-   */
-  readonly page?: string;
-}
-
-export type Project = OpenProject | ClosedProject;
-
-export const isOpen = (project: Project): project is OpenProject => project.repo !== undefined;
-
-/** Where the project's name links: its repository, its page, or its writeup. */
-export const projectHref = (project: Project): string =>
-  isOpen(project) ? project.repo : (project.page ?? project.writeup);
+/** The four shown as large cards on the home page, in the order they are read. */
+export const FEATURED = ['byrdman', 'jam', 'ideaforge', 'stride'] as const;
 
 export const projects: readonly Project[] = [
   {
     name: 'ideaforge',
     description:
       'An interviewer for half-formed ideas. It asks one question at a time until it has the specifics only you know, then writes the LLM prompt you should have given in the first place. Runs in the browser on your own key.',
-    language: 'JavaScript',
+    language: 'Kotlin',
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/ideaforge',
@@ -85,7 +81,9 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/glean',
-    stars: 7,
+    stars: 8,
+    tagline:
+      'A self-hosted agent that pulls signal out of RSS, scraping, search and APIs, and delivers it on a schedule.',
   },
   {
     name: 'ollama-mobile',
@@ -95,12 +93,14 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/ollama-mobile',
+    tagline:
+      'An Android app for Ollama. Runs GGUF models on the phone, or talks to a server on your LAN.',
   },
   {
     name: 'stride',
     description:
       'An agentic Strava coach. It reads your training history and tells you what to run next, rather than just plotting what you already did.',
-    language: 'TypeScript',
+    language: 'Kotlin',
     license: 'Apache-2.0',
     status: 'active',
     repo: 'https://github.com/jaypetez/stride',
@@ -113,6 +113,7 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/sidekick',
+    tagline: 'An AI sidekick you point at your own work. It speaks MCP.',
   },
   {
     name: 'famlobster',
@@ -122,16 +123,28 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/famlobster',
+    tagline:
+      'A self-hosted Telegram assistant for the family group chat: calendar, lists, email, reminders.',
   },
   {
     name: 'byrdman',
     description:
-      "A one-thumb platformer for Android about a round bird who can't quite fly. Written almost entirely by agents, under a review loop with teeth.",
-    language: 'Android',
-    license: CLOSED_SOURCE,
+      "A side-scrolling platformer for phones about a round bird who can't quite fly. Written almost entirely by agents, under a review loop with teeth.",
+    language: 'Kotlin',
+    license: 'GPL-3.0',
     status: 'active',
+    repo: 'https://github.com/jaypetez/byrdman',
     writeup: '/writing/every-review-thread-gets-an-answer/',
     page: '/work/byrdman/',
+  },
+  {
+    name: 'jam',
+    description:
+      'Several people sharing one Claude Code session from any browser. Everyone sees the same transcript, and an owner approves anything risky.',
+    language: 'JavaScript',
+    license: 'MIT',
+    status: 'active',
+    repo: 'https://github.com/jaypetez/jam',
   },
   {
     name: 'agent-gpu',
@@ -142,6 +155,7 @@ export const projects: readonly Project[] = [
     status: 'active',
     repo: 'https://github.com/jaypetez/agent-gpu',
     docs: 'https://jaypetez.github.io/agent-gpu/',
+    tagline: 'One API in front of remote GPU-backed Ollama instances, anywhere on your network.',
   },
   {
     name: 'gbrain-copilot',
@@ -150,5 +164,6 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'maintained',
     repo: 'https://github.com/jaypetez/gbrain-copilot',
+    tagline: "Garry's Opinionated Agent Brain, ported to the GitHub Copilot CLI.",
   },
 ];
