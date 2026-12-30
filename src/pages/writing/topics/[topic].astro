@@ -2,7 +2,9 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
 import PostRow from '../../../components/PostRow.astro';
+import Tag from '../../../components/Tag.astro';
 import {
   postsByTopic,
   publishedPosts,
@@ -42,12 +44,11 @@ const count = topic.count === 1 ? 'One essay' : `${topic.count} essays`;
   title={`Writing on ${topic.name}`}
   description={`Essays by Jayson Petersen filed under ${topic.name}: ${topic.count === 1 ? 'one so far' : `${topic.count} so far`}.`}
 >
-  <div class="head">
-    <h1>{topic.name}</h1>
-    <p class="lede serif">
-      {count} filed under this topic. <a href="/writing/topics/">All topics</a>
-    </p>
-  </div>
+  <PageHead title={topic.name} crumb={{ href: '/writing/topics/', label: 'Topics' }}>
+    <Fragment slot="lede">
+      {count} filed under this topic. <a href="/writing/">All writing</a> has every essay by date.
+    </Fragment>
+  </PageHead>
 
   <ul class="posts">
     {posts.map((post) => (
@@ -63,7 +64,7 @@ const count = topic.count === 1 ? 'One essay' : `${topic.count} essays`;
       <ul>
         {nearby.map((t) => (
           <li>
-            <a href={`/writing/topics/${t.name}/`}>{t.name}</a>
+            <Tag name={t.name} count={t.count} />
           </li>
         ))}
       </ul>
@@ -72,21 +73,6 @@ const count = topic.count === 1 ? 'One essay' : `${topic.count} essays`;
 </BaseLayout>
 
 <style>
-  .head {
-    padding-block: var(--space-8) var(--space-4);
-  }
-
-  h1 {
-    font-size: var(--text-display);
-  }
-
-  .lede {
-    max-width: var(--measure);
-    margin-top: var(--space-2);
-    color: var(--color-muted);
-    font-size: var(--text-lg);
-  }
-
   .posts {
     margin: 0;
     padding: 0;
@@ -98,13 +84,13 @@ const count = topic.count === 1 ? 'One essay' : `${topic.count} essays`;
   }
 
   .nearby h2 {
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
   }
 
   .nearby ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;

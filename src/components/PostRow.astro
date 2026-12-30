@@ -1,6 +1,7 @@
 ---
 import { formatDateShort, toISODate } from '../lib/format';
 import { normalizeTags } from '../lib/posts';
+import Tag from './Tag.astro';
 
 /**
  * One line of the writing ledger, used by the home page, the writing index,
@@ -45,17 +46,15 @@ const tags = normalizeTags(post.data.tags);
   </time>
 
   <div class="entry">
-    <Heading class="title" style={`view-transition-name: post-${post.id}`}>
+    <Heading class="name" style={`view-transition-name: post-${post.id}`}>
       <a href={`/writing/${post.id}/`}>{post.data.title}</a>
     </Heading>
     <p class="excerpt serif">{post.data.description}</p>
     {tags.length > 0 && (
-      <p class="label tags">
+      <p class="tags">
         <span class="visually-hidden">Tagged</span>
         {tags.map((tag) => (
-          <a class="tag" href={`/writing/topics/${tag}/`}>
-            {tag}
-          </a>
+          <Tag name={tag} />
         ))}
       </p>
     )}
@@ -93,20 +92,26 @@ const tags = normalizeTags(post.data.tags);
     }
   }
 
-  .title {
+  /* The title is set like the essay's own headline, bold and tight in the
+     interface face, so it arrives on the essay page looking like itself. */
+  .name {
     margin-bottom: var(--space-1);
     font-size: var(--text-xl);
-    line-height: var(--leading-snug);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
-  .title a {
+  .name a {
     color: var(--color-fg);
-    text-decoration-color: var(--color-rule);
+    text-decoration: none;
   }
 
-  .title a:hover {
+  .name a:hover {
     color: var(--color-accent);
-    text-decoration-color: currentcolor;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
   }
 
   .excerpt {
@@ -114,12 +119,10 @@ const tags = normalizeTags(post.data.tags);
     color: var(--color-muted);
   }
 
-  /* Topics are keywords, printed as typed and spaced apart. Each is a link to
-     its topic page. */
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-2);
-    margin-top: var(--space-1);
+    gap: var(--space-1);
+    margin-top: var(--space-2);
   }
 </style>

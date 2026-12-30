@@ -610,6 +610,55 @@ describe('essay contents', () => {
       expect(links).toEqual(sections);
     },
   );
+  it.each(postPages)(
+    '%s: opens with a way back to the list, kept out of the search index',
+    (_slug, file) => {
+      const html = read(file);
+      const head = html.slice(html.indexOf('<article'), html.indexOf('<h1'));
+      expect(head).toMatch(
+        /<p class="crumb"[^>]*data-pagefind-ignore[^>]*>\s*<a href="\/writing\/"/,
+      );
+    },
+  );
+
+  it.each(postPages)('%s: sets its topics as pills that link to their pages', (_slug, file) => {
+    const html = read(file);
+    const start = html.indexOf('<header class="head"');
+    const header = html.slice(start, html.indexOf('</header>', start));
+    const tags = [...header.matchAll(/<a class="tag" href="\/writing\/topics\/([a-z0-9-]+)\/"/g)];
+    expect(tags.length).toBeGreaterThan(0);
+    for (const [, topic] of tags) expect(TOPICS).toContain(topic);
+  });
+
+  it.each(postPages)(
+    '%s: ends on the sources paragraph, straight after the closing rule',
+    (_slug, file) => {
+      // essay.css styles `hr + p:last-child`; this proves the built markup is
+      // that shape, so the rule is not silently matching nothing.
+      const html = read(file);
+      const body = html.slice(html.indexOf('essay-body'), html.indexOf('<div class="after"'));
+      expect(body).toMatch(/<hr>\s*<p>(?:(?!<\/p>)[\s\S])*<\/p>\s*<\/div>\s*$/);
+    },
+  );
+
+  it('tells a reader of the Byrdman essay, before it starts, that the game is now open source', () => {
+    const html = read('writing/every-review-thread-gets-an-answer/index.html');
+    const body = html.slice(html.indexOf('essay-body'));
+    const update = body.match(/<aside class="update">([\s\S]*?)<\/aside>/);
+    expect(update, 'no update note').not.toBeNull();
+    expect(update![1]).toMatch(/<strong>Update, 30 December 2026\.<\/strong>/);
+    expect(update![1]).toMatch(/GPL-3\.0/);
+    expect(update![1]).toContain('href="https://github.com/jaypetez/byrdman"');
+    // Before the first paragraph of the essay as written.
+    expect(body.indexOf('<aside class="update">')).toBeLessThan(
+      body.indexOf('The bird in the clip'),
+    );
+    // The dateline says so too, and the summary no longer calls it closed.
+    expect(html).toMatch(/Updated <time datetime="2026-12-30"/);
+    expect(html).not.toMatch(/<meta name="description" content="[^"]*closed-source/i);
+    // The essay itself is left as it was written.
+    expect(body).toContain('closed source, so there');
+  });
 });
 
 describe('page transitions', () => {

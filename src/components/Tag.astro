@@ -1,0 +1,65 @@
+---
+/**
+ * A topic, as a pill that links to its page: under an essay's title, on every
+ * row of the writing lists, and across the top of the writing index, where it
+ * also carries how many essays it gathers.
+ *
+ * The outline is what says it can be followed, so the name itself stays in
+ * graphite and is not underlined; the outline and the name both take the
+ * accent under the pointer. It is 28px tall with 8px between pills, which
+ * clears the 24px target size WCAG 2.2 asks for.
+ */
+interface Props {
+  name: string;
+  /** How many essays carry it, where that is worth saying. */
+  count?: number | undefined;
+}
+
+const { name, count } = Astro.props;
+---
+
+<a class="tag" href={`/writing/topics/${name}/`}>
+  {name}
+  {count !== undefined && (
+    <span class="count">
+      <span class="visually-hidden">, </span>
+      {count}
+      <span class="visually-hidden">{count === 1 ? ' essay' : ' essays'}</span>
+    </span>
+  )}
+</a>
+
+<style>
+  .tag {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+    min-height: 1.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-pill);
+    color: var(--color-muted);
+    font-family: var(--face-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      border-color var(--duration) var(--ease),
+      color var(--duration) var(--ease);
+  }
+
+  .tag:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .count {
+    color: var(--color-fg);
+    font-weight: 700;
+  }
+
+  .tag:hover .count {
+    color: inherit;
+  }
+</style>

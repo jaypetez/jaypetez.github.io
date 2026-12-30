@@ -38,6 +38,13 @@ describe('TableOfContents', () => {
     expect(html).not.toMatch(/<details[^>]*\sopen/);
   });
 
+  it('writes no numbers into the markup, so they cannot drift from the section counter', async () => {
+    // Both the list and the h2s are numbered by CSS counters over the same
+    // elements; a number typed here would be a second source of truth.
+    const html = await render({ headings });
+    expect(html).not.toMatch(/>\s*\d+\.?\s*</);
+  });
+
   it('adds no heading element, so the essay keeps one h1 and its own h2 count', async () => {
     expect(await render({ headings })).not.toMatch(/<h[1-6][\s>]/);
   });
