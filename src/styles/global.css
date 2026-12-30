@@ -80,6 +80,18 @@
   /* ---- Radius: nothing on the site is a rounded card. ---- */
   --radius-none: 0;
   --radius-chip: 2px;
+  /* Prototype (home B): pictures and the panels that hold them are rounded. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-pill: 999px;
+
+  /* One soft shadow, for a screenshot lifted off its panel. Never on text. */
+  --shadow-lift: 0 1px 2px light-dark(rgb(40 25 10 / 0.06), rgb(0 0 0 / 0.4)),
+    0 12px 32px -12px light-dark(rgb(40 25 10 / 0.22), rgb(0 0 0 / 0.6));
+
+  /* The home page is a composition of pictures, so it takes a wider page. */
+  --page-home: 82rem;
 
   /* ---- Z-index: a fixed scale, never arbitrary values ---- */
   --z-base: 10;
@@ -100,14 +112,16 @@
    * Each pair is light, then dark. Contrast against paper is in the comments
    * and recomputed by the token tests.
    */
-  --color-bg: light-dark(#f6f7f7, #121417); /* paper — cool white, not cream */
-  --color-fg: light-dark(#15171a, #e6e8eb); /* ink — 16.7:1 / 15.0:1 */
-  --color-muted: light-dark(#494e56, #a3a9b2); /* graphite — 7.8:1 / 7.8:1, AAA */
-  --color-line: light-dark(#80868f, #646b75); /* diagram lines — 3.4:1 / 3.4:1 */
-  --color-rule: light-dark(#d3d7dc, #33373d); /* hairline, drawn heavier */
-  --color-border: light-dark(#e3e6e9, #262a2f); /* hairline */
-  --color-surface: light-dark(#eceef0, #1b1e22); /* platen — code and chips */
-  --color-accent: light-dark(#1f4fbf, #7ea6ff); /* patch — 6.7:1 / 7.7:1 */
+  --color-bg: light-dark(#fbf9f6, #141210); /* paper — warm white / warm black */
+  --color-fg: light-dark(#1a1714, #ece8e3); /* ink — 17.0:1 / 15.3:1 */
+  --color-muted: light-dark(#504a44, #b3aca4); /* AAA on paper and on the panel surface */
+  --color-line: light-dark(#8a8279, #6f685f); /* non-text marks, 3:1 or better */
+  --color-rule: light-dark(#d9d3ca, #38332d); /* hairline, drawn heavier */
+  --color-border: light-dark(#e8e2d9, #2a2622); /* hairline */
+  --color-surface: light-dark(#f1ede7, #1e1b18); /* panels, code and chips */
+  --color-accent: light-dark(#a8320a, #ff9466); /* ember — 6.4:1 / 8.6:1 */
+  /* Text set on a solid accent fill (the one button). 6.7:1 / 8.6:1. */
+  --color-on-accent: light-dark(#ffffff, #141210);
 
   /* Derived tints, never used for text. */
   --color-accent-faint: color-mix(in oklab, var(--color-accent) 35%, transparent);
@@ -340,6 +354,35 @@ pre {
   .page {
     padding-inline: var(--space-2);
   }
+}
+
+/* The home page: the header and footer widen with the composition. */
+[data-width='home'] .page {
+  max-width: var(--page-home);
+}
+
+/* A screenshot that exists in both themes: both are in the markup, lazily
+   loaded, and only the one matching the scheme in force is displayed. */
+.only-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .only-dark {
+    display: block;
+  }
+
+  :root:not([data-theme='light']) .only-light {
+    display: none;
+  }
+}
+
+:root[data-theme='dark'] .only-dark {
+  display: block;
+}
+
+:root[data-theme='dark'] .only-light {
+  display: none;
 }
 
 /* Visible only to assistive technology, until focused. */

@@ -10,7 +10,7 @@
  * instead, and says "Closed source" where the licence would go.
  */
 
-export const LICENSES = ['MIT', 'Apache-2.0'] as const;
+export const LICENSES = ['MIT', 'Apache-2.0', 'GPL-3.0'] as const;
 export type License = (typeof LICENSES)[number];
 
 /**
@@ -36,13 +36,17 @@ interface ProjectBase {
   readonly live?: string;
   /** Omitted when zero — an unadorned "0" is noise, not information. */
   readonly stars?: number;
+  /** One line for the compact index on the home page. */
+  readonly tagline?: string;
 }
 
 export interface OpenProject extends ProjectBase {
   readonly license: License;
   /** Canonical repository URL. */
   readonly repo: string;
-  readonly writeup?: never;
+  /** An open project can still have an essay about it and a page of its own. */
+  readonly writeup?: string;
+  readonly page?: string;
 }
 
 export interface ClosedProject extends ProjectBase {
@@ -71,7 +75,7 @@ export const projects: readonly Project[] = [
     name: 'ideaforge',
     description:
       'An interviewer for half-formed ideas. It asks one question at a time until it has the specifics only you know, then writes the LLM prompt you should have given in the first place. Runs in the browser on your own key.',
-    language: 'JavaScript',
+    language: 'Kotlin',
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/ideaforge',
@@ -85,7 +89,9 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/glean',
-    stars: 7,
+    stars: 8,
+    tagline:
+      'A self-hosted agent that pulls signal out of RSS, scraping, search and APIs, and delivers it on a schedule.',
   },
   {
     name: 'ollama-mobile',
@@ -95,12 +101,14 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/ollama-mobile',
+    tagline:
+      'An Android app for Ollama. Runs GGUF models on the phone, or talks to a server on your LAN.',
   },
   {
     name: 'stride',
     description:
       'An agentic Strava coach. It reads your training history and tells you what to run next, rather than just plotting what you already did.',
-    language: 'TypeScript',
+    language: 'Kotlin',
     license: 'Apache-2.0',
     status: 'active',
     repo: 'https://github.com/jaypetez/stride',
@@ -113,6 +121,7 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/sidekick',
+    tagline: 'An AI sidekick you point at your own work. It speaks MCP.',
   },
   {
     name: 'famlobster',
@@ -122,16 +131,28 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'active',
     repo: 'https://github.com/jaypetez/famlobster',
+    tagline:
+      'A self-hosted Telegram assistant for the family group chat: calendar, lists, email, reminders.',
   },
   {
     name: 'byrdman',
     description:
-      "A one-thumb platformer for Android about a round bird who can't quite fly. Written almost entirely by agents, under a review loop with teeth.",
-    language: 'Android',
-    license: CLOSED_SOURCE,
+      "A side-scrolling platformer for phones about a round bird who can't quite fly. Written almost entirely by agents, under a review loop with teeth.",
+    language: 'Kotlin',
+    license: 'GPL-3.0',
     status: 'active',
+    repo: 'https://github.com/jaypetez/byrdman',
     writeup: '/writing/every-review-thread-gets-an-answer/',
     page: '/work/byrdman/',
+  },
+  {
+    name: 'jam',
+    description:
+      'Several people sharing one Claude Code session from any browser. Everyone sees the same transcript, and an owner approves anything risky.',
+    language: 'JavaScript',
+    license: 'MIT',
+    status: 'active',
+    repo: 'https://github.com/jaypetez/jam',
   },
   {
     name: 'agent-gpu',
@@ -142,6 +163,7 @@ export const projects: readonly Project[] = [
     status: 'active',
     repo: 'https://github.com/jaypetez/agent-gpu',
     docs: 'https://jaypetez.github.io/agent-gpu/',
+    tagline: 'One API in front of remote GPU-backed Ollama instances, anywhere on your network.',
   },
   {
     name: 'gbrain-copilot',
@@ -150,5 +172,6 @@ export const projects: readonly Project[] = [
     license: 'MIT',
     status: 'maintained',
     repo: 'https://github.com/jaypetez/gbrain-copilot',
+    tagline: "Garry's Opinionated Agent Brain, ported to the GitHub Copilot CLI.",
   },
 ];
