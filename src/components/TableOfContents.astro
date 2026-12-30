@@ -9,12 +9,12 @@ import type { MarkdownHeading } from 'astro';
  * Renders nothing for a post with fewer than two sections — a table of
  * contents with one entry is a heading repeated. The numbers come from a CSS
  * counter, so they always agree with the counter that numbers the h2s in
- * PostLayout; both count the same elements in the same order.
+ * essay.css; both count the same elements in the same order.
  *
- * One element serves every width. It is a disclosure, closed, above the text
- * on a phone, where an open list would be a screen of chrome before the first
- * sentence; from 64rem PostLayout puts it in a sticky rail beside the text and
- * the script below opens it. Without JavaScript the wide rail shows a closed
+ * One element serves every width. It is a disclosure, closed, in a panel
+ * above the text on a phone, where an open list would be a screen of chrome
+ * before the first sentence; from 64rem PostLayout puts it in a sticky rail
+ * beside the text and the script below opens it. Without JavaScript the wide rail shows a closed
  * "Contents" toggle, which still works.
  *
  * The section being read is marked in the list. Where the browser supports
@@ -36,7 +36,9 @@ const sections = headings.filter((heading) => heading.depth === 2);
       <ol>
         {sections.map((section) => (
           <li>
-            <a href={`#${section.slug}`}>{section.text}</a>
+            <a href={`#${section.slug}`}>
+              <span>{section.text}</span>
+            </a>
           </li>
         ))}
       </ol>
@@ -46,22 +48,43 @@ const sections = headings.filter((heading) => heading.depth === 2);
 
 <style>
   .contents {
+    font-family: var(--face-sans);
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
   }
 
+  /* Above the text on a phone the disclosure is a panel, the same surface and
+     corners as a figure, so it reads as something to open rather than as a
+     stray word. */
+  details {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
   summary {
-    width: fit-content;
-    padding-block: var(--space-1);
-    color: var(--color-muted);
-    font-weight: 600;
+    padding: 0.75rem var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--color-fg);
+    font-weight: 700;
     cursor: pointer;
   }
 
-  /* In the rail the list is always open, so the toggle reads as a plain label:
-     no disclosure triangle, nothing to click. */
+  summary::marker {
+    color: var(--color-accent);
+  }
+
+  /* In the rail the list is always open, so the panel falls away and the
+     toggle reads as a plain label: no disclosure triangle, nothing to click. */
   @media (min-width: 64rem) {
+    details {
+      border: 0;
+      border-radius: var(--radius-none);
+      background: none;
+    }
+
     summary {
+      padding: 0 0 var(--space-1);
       list-style: none;
       pointer-events: none;
     }
@@ -74,46 +97,74 @@ const sections = headings.filter((heading) => heading.depth === 2);
   /* The links' targets form a scroll-target group, so the browser itself
      tracks which section is on screen and matches it with :target-current. */
   ol {
-    margin: var(--space-1) 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 0 var(--space-2) var(--space-1);
     list-style: none;
     counter-reset: contents;
     scroll-target-group: auto;
   }
 
-  /* Number in a 3ch column, text beside it, so wrapped titles hang under
-     their own first line rather than under the number. */
+  /* In the rail the list hangs off a hairline, and the section being read is
+     marked on that line. */
+  @media (min-width: 64rem) {
+    ol {
+      padding: 0;
+      border-inline-start: 1px solid var(--color-rule);
+    }
+  }
+
   li {
-    display: grid;
-    grid-template-columns: 3ch minmax(0, 1fr);
-    column-gap: 1ch;
-    padding-block: 0.25rem;
     counter-increment: contents;
   }
 
-  li::before {
-    content: counter(contents) '.' / '';
-    color: var(--color-muted);
-    text-align: end;
-  }
-
+  /* Number in its own column, text beside it, so wrapped titles hang under
+     their own first line rather than under the number. The whole row is the
+     link: a taller target, and room for the marker on its leading edge. */
   a {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+    column-gap: 1ch;
+    padding-block: 0.4rem;
     color: var(--color-muted);
     text-decoration: none;
   }
 
-  a:hover {
-    color: var(--color-fg);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
+  a::before {
+    content: counter(contents) / '';
+    color: var(--color-muted);
+    text-align: end;
   }
 
-  /* "You are here" in blue: the section on screen. :is() takes a forgiving
-     list, so a browser that does not know :target-current still applies the
-     aria-current half of the rule. */
+  @media (min-width: 64rem) {
+    a {
+      margin-inline-start: -1px;
+      padding-inline-start: 0.75rem;
+      border-inline-start: 2px solid transparent;
+    }
+  }
+
+  a:hover {
+    color: var(--color-fg);
+  }
+
+  /* Drawn inside the row: the rail scrolls, and a ring standing off the link
+     would be cut by its edge. */
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* "You are here": the section on screen, in ink and bold with an ember
+     number and marker, so it is never signalled by colour alone. :is() takes
+     a forgiving list, so a browser that does not know :target-current still
+     applies the aria-current half of the rule. */
   a:is([aria-current='true'], :target-current) {
+    border-inline-start-color: var(--color-accent);
+    color: var(--color-fg);
+    font-weight: 700;
+  }
+
+  a:is([aria-current='true'], :target-current)::before {
     color: var(--color-accent);
-    font-weight: 600;
   }
 </style>
 

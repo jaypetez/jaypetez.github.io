@@ -61,13 +61,23 @@ describe('PostRow', () => {
 
   it('names the title for the page transition into the essay, on the heading itself', async () => {
     expect(await render({ post })).toMatch(
-      /<h2 class="title"[^>]*style="view-transition-name: post-the-moat-is-the-datacenter"/,
+      /<h2 class="name"[^>]*style="view-transition-name: post-the-moat-is-the-datacenter"/,
     );
+  });
+
+  it('sets the title in the interface face, like the essay headline it travels into', async () => {
+    // The serif `.title` utility is for running text; a title in the lists is
+    // the same bold sans as the h1 on the essay page.
+    expect(await render({ post })).not.toMatch(/<h[23] class="[^"]*\btitle\b/);
+  });
+
+  it('keeps the excerpt in the serif, since it is the essay speaking', async () => {
+    expect(await render({ post })).toMatch(/<p class="excerpt serif"/);
   });
 
   it('renders no tag list when there are no tags', async () => {
     const html = await render({ post: { ...post, data: { ...post.data, tags: [] } } });
-    expect(html).not.toContain('class="label tags"');
+    expect(html).not.toContain('class="tags"');
     expect(html).not.toContain('Tagged');
   });
 });

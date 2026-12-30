@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The reading devices an essay can use — numbered figures, margin notes, and
- * a pull quote — each come with a rule the layout cannot enforce on its own.
+ * The reading devices an essay can use — numbered figures, margin notes, a
+ * pull quote, a dated update, and the closing sources paragraph — each come
+ * with a rule the layout cannot enforce on its own.
  * A pull quote repeats the essay's own words, so these tests hold that it does
  * exactly that: lifted verbatim, hidden from screen readers (who have already
  * heard it), at most one per essay.
@@ -16,6 +17,22 @@ const posts = files.map((file) => [file, readFileSync(join(BLOG_DIR, file), 'utf
 
 const PULL = /<aside class="pull"([^>]*)>([\s\S]*?)<\/aside>/g;
 const NOTE = /<span class="note">([\s\S]*?)<\/span>/g;
+const UPDATE = /<aside class="update">([\s\S]*?)<\/aside>/g;
+
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 /** Text as a reader sees it: no tags, no link syntax, single spaces. */
 function plain(markdown: string): string {
@@ -89,5 +106,56 @@ describe('margin notes', () => {
       expect(note).not.toMatch(/^\s*\(|\)\s*$/);
       expect(note!.trim().length).toBeGreaterThan(20);
     }
+  });
+});
+
+describe('updates', () => {
+  it.each(posts)('%s has at most one, before the essay starts', (_file, raw) => {
+    const updates = [...raw.matchAll(UPDATE)];
+    expect(updates.length).toBeLessThanOrEqual(1);
+    for (const update of updates) {
+      // Straight after the frontmatter: a reader should know the facts moved
+      // before reading the paragraph that states the old ones.
+      expect(
+        raw
+          .slice(0, update.index)
+          .replace(/^---[\s\S]*?---/, '')
+          .trim(),
+      ).toBe('');
+    }
+  });
+
+  it.each(posts)('%s dates its update, and the frontmatter agrees', (_file, raw) => {
+    for (const [, body] of raw.matchAll(UPDATE)) {
+      // essay.css sets the bold opening as the label, so it has to be there.
+      const label = body!.trim().match(/^\*\*Update, (\d{1,2}) (\w+) (\d{4})\.\*\*/);
+      expect(label, 'an update opens with **Update, D Month YYYY.**').not.toBeNull();
+      const [, day, month, year] = label!;
+      const iso = `${year}-${String(MONTHS.indexOf(month!) + 1).padStart(2, '0')}-${day!.padStart(2, '0')}`;
+      expect(raw).toMatch(new RegExp(`^updatedDate: ${iso}$`, 'm'));
+    }
+  });
+
+  it.each(posts)(
+    '%s leaves blank lines inside the aside, so markdown is rendered in it',
+    (_file, raw) => {
+      for (const [, body] of raw.matchAll(UPDATE)) {
+        expect(body).toMatch(/^\n\n[\s\S]*\n\n$/);
+      }
+    },
+  );
+});
+
+describe('sources', () => {
+  it.each(posts)('%s closes on a rule and exactly one paragraph', (_file, raw) => {
+    // essay.css sets the paragraph after the final rule as reference matter
+    // (`hr + p:last-child`); two paragraphs there and the second would not be.
+    const body = raw.replace(/^---[\s\S]*?\n---\n/, '').trimEnd();
+    const rule = body.lastIndexOf('\n---\n');
+    expect(rule, 'no closing rule').toBeGreaterThan(-1);
+    const after = body.slice(rule + 5).trim();
+    expect(after.length).toBeGreaterThan(40);
+    expect(after.split(/\n\s*\n/)).toHaveLength(1);
+    expect(after, 'the sources paragraph carries links').toMatch(/\]\(https?:\/\//);
   });
 });

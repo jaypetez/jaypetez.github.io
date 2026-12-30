@@ -33,14 +33,14 @@ const href = (entry: Entry) => `/writing/${entry.id}/`;
       <div class="neighbours">
         {older && (
           <a class="neighbour older" href={href(older)} rel="prev">
-            <span class="label">Older</span>
-            <span class="title">{older.data.title}</span>
+            <span class="way">Older</span>
+            <span class="name">{older.data.title}</span>
           </a>
         )}
         {newer && (
           <a class="neighbour newer" href={href(newer)} rel="next">
-            <span class="label">Newer</span>
-            <span class="title">{newer.data.title}</span>
+            <span class="way">Newer</span>
+            <span class="name">{newer.data.title}</span>
           </a>
         )}
       </div>
@@ -54,9 +54,7 @@ const href = (entry: Entry) => `/writing/${entry.id}/`;
         <ul aria-labelledby="related-label">
           {related.map((entry) => (
             <li>
-              <a class="title" href={href(entry)}>
-                {entry.data.title}
-              </a>
+              <a href={href(entry)}>{entry.data.title}</a>
             </li>
           ))}
         </ul>
@@ -79,10 +77,12 @@ const href = (entry: Entry) => `/writing/${entry.id}/`;
   }
 
   /* Older on the left and newer on the right, the way the dates run in the
-     ledger; each a block link with its title in the serif. */
+     ledger. Each is a panel, built like a project on the home page: a small
+     ember label saying what it is, then the name, and the whole panel is the
+     link. */
   .neighbours {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   @media (min-width: 40rem) {
@@ -92,7 +92,6 @@ const href = (entry: Entry) => `/writing/${entry.id}/`;
 
     .newer {
       grid-column: 2;
-      text-align: end;
     }
   }
 
@@ -100,47 +99,70 @@ const href = (entry: Entry) => `/writing/${entry.id}/`;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
     color: var(--color-fg);
     text-decoration: none;
+    transition: border-color var(--duration) var(--ease);
   }
 
-  .neighbour .title {
-    font-size: var(--text-lg);
-    line-height: var(--leading-snug);
-    text-decoration: underline;
-    text-decoration-color: var(--color-rule);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+  .neighbour:hover {
+    border-color: var(--color-line);
   }
 
-  .neighbour:hover .title {
+  .way {
     color: var(--color-accent);
-    text-decoration-color: currentcolor;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .name {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .neighbour:hover .name {
+    color: var(--color-accent);
   }
 
   .neighbours + .related {
     margin-top: var(--space-6);
   }
 
+  /* Related essays are a short ruled list, like the lists they point into. */
   .related ul {
-    display: grid;
-    gap: var(--space-1);
     margin: var(--space-1) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Titles of essays are ink everywhere they are listed, turning blue only
-     under the pointer, so the footer reads like the ledger it points into. */
+  .related li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .related li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Titles of essays are ink everywhere they are listed, turning ember only
+     under the pointer. */
   .related a {
+    display: block;
+    padding-block: 0.75rem;
     color: var(--color-fg);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
+    font-weight: 600;
     line-height: var(--leading-snug);
-    text-decoration-color: var(--color-rule);
+    text-decoration: none;
   }
 
   .related a:hover {
     color: var(--color-accent);
-    text-decoration-color: currentcolor;
+    text-decoration: underline;
   }
 </style>

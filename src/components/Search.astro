@@ -72,18 +72,20 @@ const { mode = 'dialog' } = Astro.props;
     color: var(--color-fg);
   }
 
-  /* A sheet laid on the page, not a floating card: a line round it and the
-     page dimmed behind it, with no shadow and no blur. */
+  /* A panel laid over the page: rounded like every other panel on the site,
+     with the one soft shadow that lifts a thing off what is under it, and the
+     page dimmed behind. No blur. */
   .search {
     width: min(40rem, calc(100% - 2 * var(--space-2)));
     max-height: min(36rem, calc(100dvh - 2 * var(--space-6)));
     margin: var(--space-6) auto auto;
     padding: 0;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-chip);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-lg);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--color-bg);
+    box-shadow: var(--shadow-lift);
     color: var(--color-fg);
   }
 
@@ -113,6 +115,8 @@ const { mode = 'dialog' } = Astro.props;
 
   .bar h2 {
     font-size: var(--text-lg);
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   .close {
@@ -131,13 +135,19 @@ const { mode = 'dialog' } = Astro.props;
 
   input {
     width: 100%;
-    padding: var(--space-1) var(--space-2);
+    padding: 0.75rem var(--space-2);
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-chip);
+    border-radius: var(--radius-md);
     background: var(--color-bg);
     color: var(--color-fg);
     font: inherit;
     font-size: var(--text-lg);
+  }
+
+  /* The ring follows the field's corners rather than standing off them. */
+  input:focus-visible {
+    border-color: var(--color-accent);
+    outline-offset: 0;
   }
 
   .status:empty {
@@ -150,8 +160,9 @@ const { mode = 'dialog' } = Astro.props;
     list-style: none;
   }
 
-  /* Results read like the writing ledger: a rule between rows, the title in
-     the serif, the matching passage beneath with the match picked out. */
+  /* Results read like the writing lists: a rule between rows, the title bold
+     in the interface face, the matching passage beneath with the match picked
+     out. */
   .results :global(li) {
     border-top: 1px solid var(--color-border);
   }
@@ -165,9 +176,11 @@ const { mode = 'dialog' } = Astro.props;
   }
 
   .results :global(.title) {
-    font-family: var(--face-serif);
+    font-family: var(--face-sans);
     font-size: var(--text-lg);
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
   }
 
   .results :global(a:hover .title) {
@@ -180,6 +193,8 @@ const { mode = 'dialog' } = Astro.props;
   }
 
   .results :global(mark) {
+    padding-inline: 0.15em;
+    border-radius: var(--radius-chip);
     background: var(--color-selection);
     color: var(--color-fg);
   }

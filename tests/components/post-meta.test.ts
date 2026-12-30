@@ -50,6 +50,16 @@ describe('PostMeta', () => {
     expect(html).not.toMatch(/&middot;|·/);
   });
 
+  it('sets each tag as the same pill the writing lists use', async () => {
+    const html = await render({ pubDate, tags: ['astro', 'testing'] });
+    expect([...html.matchAll(/<a class="tag"/g)]).toHaveLength(2);
+  });
+
+  it('says "Tagged" to screen readers before the pills', async () => {
+    const html = await render({ pubDate, tags: ['astro'] });
+    expect(html).toMatch(/class="tags"[^>]*>\s*<span class="visually-hidden"[^>]*>Tagged/);
+  });
+
   it('renders no tag list when there are no tags', async () => {
     expect(await render({ pubDate, tags: [] })).not.toContain('class="tags"');
   });

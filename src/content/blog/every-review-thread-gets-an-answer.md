@@ -1,9 +1,19 @@
 ---
 title: 'Agents write my game. Every review thread gets an answer.'
-description: 'Byrdman is a closed-source Android game that agents build in parallel. My part is the loop: specs, gates, a two-model review, and no silent dismissals.'
+description: 'Byrdman is an Android game that agents build in parallel. My part is the loop: specs, gates, a two-model review, and no silent dismissals.'
 pubDate: 2026-11-28
+updatedDate: 2026-12-30
 tags: ['agents', 'harnesses', 'tools', 'games']
 ---
+<aside class="update">
+
+**Update, 30 December 2026.** Byrdman has since been open sourced, under
+GPL-3.0. The code is at
+[github.com/jaypetez/byrdman](https://github.com/jaypetez/byrdman). The essay
+below is as I wrote it, when the game was still closed source.
+
+</aside>
+
 The bird in the clip below is not being played by me. It's the autopilot, a
 small program that decides when to jump, slide, or throw. Players can't
 switch it on. It exists so that a test can prove every stage in the game can
