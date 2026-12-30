@@ -70,9 +70,10 @@ import '../styles/prose.css';
 
   h1 {
     margin-bottom: var(--space-3);
-    font-size: var(--text-display);
+    font-size: clamp(2.125rem, 1.587rem + 2.3913vw, 3.5rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
 
   /* The diagram takes the full page width; its heading and its one sentence
@@ -81,8 +82,12 @@ import '../styles/prose.css';
     margin-top: var(--space-8);
   }
 
+  /* The same setting as `.prose h2`, which this heading sits outside of. */
   .fit h2 {
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .fit p {
